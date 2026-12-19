@@ -1,0 +1,1306 @@
+{
+ "status": "linear small-signal nominal AC 1D; no nonlinear onset/slotting or playing validation",
+ "summary": {
+  "trumpet": {
+   "nominal": [
+    {
+     "partial": 2,
+     "target_count": 2,
+     "detuned_target": 11,
+     "same_mode_count": 13,
+     "within_100_cent_count": 11,
+     "other_mode": 2,
+     "outside_domain": 2,
+     "no_crossing": 4,
+     "longest_contiguous_samples": 2,
+     "min_neutral_mouth_Pa": 744.0794282771749
+    },
+    {
+     "partial": 3,
+     "target_count": 6,
+     "detuned_target": 5,
+     "same_mode_count": 11,
+     "within_100_cent_count": 11,
+     "other_mode": 9,
+     "outside_domain": 1,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 6,
+     "min_neutral_mouth_Pa": 633.2244103723726
+    },
+    {
+     "partial": 4,
+     "target_count": 5,
+     "detuned_target": 4,
+     "same_mode_count": 9,
+     "within_100_cent_count": 9,
+     "other_mode": 12,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 5,
+     "min_neutral_mouth_Pa": 663.6973092759115
+    },
+    {
+     "partial": 5,
+     "target_count": 4,
+     "detuned_target": 3,
+     "same_mode_count": 7,
+     "within_100_cent_count": 7,
+     "other_mode": 14,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 825.3310289992818
+    },
+    {
+     "partial": 6,
+     "target_count": 3,
+     "detuned_target": 2,
+     "same_mode_count": 5,
+     "within_100_cent_count": 5,
+     "other_mode": 16,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 3,
+     "min_neutral_mouth_Pa": 971.080202526001
+    },
+    {
+     "partial": 7,
+     "target_count": 2,
+     "detuned_target": 4,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 2,
+     "min_neutral_mouth_Pa": 1047.2069878040334
+    },
+    {
+     "partial": 8,
+     "target_count": 1,
+     "detuned_target": 4,
+     "same_mode_count": 5,
+     "within_100_cent_count": 5,
+     "other_mode": 16,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 1,
+     "min_neutral_mouth_Pa": 921.2815204172625
+    }
+   ],
+   "total_target": 103,
+   "total": 735,
+   "total_outside": 23
+  },
+  "C02": {
+   "nominal": [
+    {
+     "partial": 2,
+     "target_count": 0,
+     "detuned_target": 16,
+     "same_mode_count": 16,
+     "within_100_cent_count": 7,
+     "other_mode": 0,
+     "outside_domain": 0,
+     "no_crossing": 5,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 3,
+     "target_count": 5,
+     "detuned_target": 5,
+     "same_mode_count": 10,
+     "within_100_cent_count": 10,
+     "other_mode": 11,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 5,
+     "min_neutral_mouth_Pa": 805.2819042402892
+    },
+    {
+     "partial": 4,
+     "target_count": 0,
+     "detuned_target": 10,
+     "same_mode_count": 10,
+     "within_100_cent_count": 9,
+     "other_mode": 11,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 5,
+     "target_count": 3,
+     "detuned_target": 3,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 3,
+     "min_neutral_mouth_Pa": 961.7692520339133
+    },
+    {
+     "partial": 6,
+     "target_count": 5,
+     "detuned_target": 1,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 5,
+     "min_neutral_mouth_Pa": 868.251802803028
+    },
+    {
+     "partial": 7,
+     "target_count": 4,
+     "detuned_target": 2,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 809.0583482610247
+    },
+    {
+     "partial": 8,
+     "target_count": 3,
+     "detuned_target": 2,
+     "same_mode_count": 5,
+     "within_100_cent_count": 5,
+     "other_mode": 16,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 3,
+     "min_neutral_mouth_Pa": 859.6345011353708
+    }
+   ],
+   "total_target": 94,
+   "total": 735,
+   "total_outside": 31
+  },
+  "C02-NF-8x160": {
+   "nominal": [
+    {
+     "partial": 2,
+     "target_count": 0,
+     "detuned_target": 16,
+     "same_mode_count": 16,
+     "within_100_cent_count": 7,
+     "other_mode": 0,
+     "outside_domain": 0,
+     "no_crossing": 5,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 3,
+     "target_count": 6,
+     "detuned_target": 4,
+     "same_mode_count": 10,
+     "within_100_cent_count": 10,
+     "other_mode": 11,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 6,
+     "min_neutral_mouth_Pa": 584.3567859054147
+    },
+    {
+     "partial": 4,
+     "target_count": 0,
+     "detuned_target": 10,
+     "same_mode_count": 10,
+     "within_100_cent_count": 9,
+     "other_mode": 11,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 5,
+     "target_count": 3,
+     "detuned_target": 3,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 3,
+     "min_neutral_mouth_Pa": 845.04504537395
+    },
+    {
+     "partial": 6,
+     "target_count": 5,
+     "detuned_target": 1,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 5,
+     "min_neutral_mouth_Pa": 771.3665832773678
+    },
+    {
+     "partial": 7,
+     "target_count": 4,
+     "detuned_target": 2,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 722.6828441760222
+    },
+    {
+     "partial": 8,
+     "target_count": 3,
+     "detuned_target": 2,
+     "same_mode_count": 5,
+     "within_100_cent_count": 5,
+     "other_mode": 16,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 3,
+     "min_neutral_mouth_Pa": 772.3208023015243
+    }
+   ],
+   "total_target": 96,
+   "total": 735,
+   "total_outside": 22
+  },
+  "E2B-0.4": {
+   "nominal": [
+    {
+     "partial": 2,
+     "target_count": 0,
+     "detuned_target": 9,
+     "same_mode_count": 9,
+     "within_100_cent_count": 8,
+     "other_mode": 1,
+     "outside_domain": 3,
+     "no_crossing": 8,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 3,
+     "target_count": 5,
+     "detuned_target": 6,
+     "same_mode_count": 11,
+     "within_100_cent_count": 11,
+     "other_mode": 7,
+     "outside_domain": 1,
+     "no_crossing": 2,
+     "longest_contiguous_samples": 5,
+     "min_neutral_mouth_Pa": 827.4934811907513
+    },
+    {
+     "partial": 4,
+     "target_count": 4,
+     "detuned_target": 5,
+     "same_mode_count": 9,
+     "within_100_cent_count": 9,
+     "other_mode": 12,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 785.5055654323597
+    },
+    {
+     "partial": 5,
+     "target_count": 4,
+     "detuned_target": 3,
+     "same_mode_count": 7,
+     "within_100_cent_count": 7,
+     "other_mode": 14,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 811.6614083188708
+    },
+    {
+     "partial": 6,
+     "target_count": 3,
+     "detuned_target": 3,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 3,
+     "min_neutral_mouth_Pa": 906.090454843457
+    },
+    {
+     "partial": 7,
+     "target_count": 2,
+     "detuned_target": 4,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 2,
+     "min_neutral_mouth_Pa": 864.8888022556238
+    },
+    {
+     "partial": 8,
+     "target_count": 1,
+     "detuned_target": 4,
+     "same_mode_count": 5,
+     "within_100_cent_count": 5,
+     "other_mode": 16,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 1,
+     "min_neutral_mouth_Pa": 797.9032616675236
+    }
+   ],
+   "total_target": 80,
+   "total": 735,
+   "total_outside": 31
+  },
+  "E2B-1.0": {
+   "nominal": [
+    {
+     "partial": 2,
+     "target_count": 0,
+     "detuned_target": 8,
+     "same_mode_count": 8,
+     "within_100_cent_count": 7,
+     "other_mode": 1,
+     "outside_domain": 3,
+     "no_crossing": 9,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 3,
+     "target_count": 3,
+     "detuned_target": 7,
+     "same_mode_count": 10,
+     "within_100_cent_count": 9,
+     "other_mode": 7,
+     "outside_domain": 2,
+     "no_crossing": 2,
+     "longest_contiguous_samples": 3,
+     "min_neutral_mouth_Pa": 1107.7932514029994
+    },
+    {
+     "partial": 4,
+     "target_count": 4,
+     "detuned_target": 5,
+     "same_mode_count": 9,
+     "within_100_cent_count": 9,
+     "other_mode": 12,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 829.6682630023745
+    },
+    {
+     "partial": 5,
+     "target_count": 4,
+     "detuned_target": 3,
+     "same_mode_count": 7,
+     "within_100_cent_count": 7,
+     "other_mode": 14,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 871.170442687672
+    },
+    {
+     "partial": 6,
+     "target_count": 3,
+     "detuned_target": 3,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 3,
+     "min_neutral_mouth_Pa": 942.9984256599166
+    },
+    {
+     "partial": 7,
+     "target_count": 2,
+     "detuned_target": 4,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 2,
+     "min_neutral_mouth_Pa": 896.3276684072976
+    },
+    {
+     "partial": 8,
+     "target_count": 1,
+     "detuned_target": 4,
+     "same_mode_count": 5,
+     "within_100_cent_count": 5,
+     "other_mode": 16,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 1,
+     "min_neutral_mouth_Pa": 810.6245834095635
+    }
+   ],
+   "total_target": 78,
+   "total": 735,
+   "total_outside": 31
+  },
+  "C04": {
+   "nominal": [
+    {
+     "partial": 2,
+     "target_count": 0,
+     "detuned_target": 13,
+     "same_mode_count": 13,
+     "within_100_cent_count": 10,
+     "other_mode": 1,
+     "outside_domain": 3,
+     "no_crossing": 4,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 3,
+     "target_count": 5,
+     "detuned_target": 5,
+     "same_mode_count": 10,
+     "within_100_cent_count": 10,
+     "other_mode": 10,
+     "outside_domain": 1,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 5,
+     "min_neutral_mouth_Pa": 832.9474325255771
+    },
+    {
+     "partial": 4,
+     "target_count": 4,
+     "detuned_target": 5,
+     "same_mode_count": 9,
+     "within_100_cent_count": 9,
+     "other_mode": 12,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 788.8332364035075
+    },
+    {
+     "partial": 5,
+     "target_count": 4,
+     "detuned_target": 3,
+     "same_mode_count": 7,
+     "within_100_cent_count": 7,
+     "other_mode": 14,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 815.8650393345625
+    },
+    {
+     "partial": 6,
+     "target_count": 3,
+     "detuned_target": 3,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 3,
+     "min_neutral_mouth_Pa": 921.7286126396881
+    },
+    {
+     "partial": 7,
+     "target_count": 2,
+     "detuned_target": 4,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 2,
+     "min_neutral_mouth_Pa": 874.9671239496695
+    },
+    {
+     "partial": 8,
+     "target_count": 1,
+     "detuned_target": 3,
+     "same_mode_count": 4,
+     "within_100_cent_count": 4,
+     "other_mode": 17,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 1,
+     "min_neutral_mouth_Pa": 828.3025469640219
+    }
+   ],
+   "total_target": 82,
+   "total": 735,
+   "total_outside": 33
+  },
+  "C05": {
+   "nominal": [
+    {
+     "partial": 2,
+     "target_count": 0,
+     "detuned_target": 13,
+     "same_mode_count": 13,
+     "within_100_cent_count": 10,
+     "other_mode": 1,
+     "outside_domain": 3,
+     "no_crossing": 4,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 3,
+     "target_count": 4,
+     "detuned_target": 5,
+     "same_mode_count": 9,
+     "within_100_cent_count": 9,
+     "other_mode": 10,
+     "outside_domain": 2,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 886.3370684634056
+    },
+    {
+     "partial": 4,
+     "target_count": 4,
+     "detuned_target": 5,
+     "same_mode_count": 9,
+     "within_100_cent_count": 9,
+     "other_mode": 12,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 834.929159685059
+    },
+    {
+     "partial": 5,
+     "target_count": 4,
+     "detuned_target": 3,
+     "same_mode_count": 7,
+     "within_100_cent_count": 7,
+     "other_mode": 14,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 860.2082514236675
+    },
+    {
+     "partial": 6,
+     "target_count": 3,
+     "detuned_target": 3,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 3,
+     "min_neutral_mouth_Pa": 959.8906268627318
+    },
+    {
+     "partial": 7,
+     "target_count": 2,
+     "detuned_target": 4,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 2,
+     "min_neutral_mouth_Pa": 896.9472943890377
+    },
+    {
+     "partial": 8,
+     "target_count": 1,
+     "detuned_target": 3,
+     "same_mode_count": 4,
+     "within_100_cent_count": 4,
+     "other_mode": 17,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 1,
+     "min_neutral_mouth_Pa": 833.6561076192161
+    }
+   ],
+   "total_target": 84,
+   "total": 735,
+   "total_outside": 29
+  }
+ },
+ "c4_first_crossings": {
+  "trumpet": [
+   [
+    0.65,
+    "outside_domain",
+    60,
+    null
+   ],
+   [
+    0.675,
+    "detuned_target",
+    50,
+    1755
+   ],
+   [
+    0.7,
+    "target",
+    48,
+    1060
+   ],
+   [
+    0.725,
+    "target",
+    49,
+    744
+   ],
+   [
+    0.75,
+    "detuned_target",
+    51,
+    568
+   ],
+   [
+    0.775,
+    "detuned_target",
+    54,
+    456
+   ],
+   [
+    0.8,
+    "detuned_target",
+    58,
+    379
+   ],
+   [
+    0.825,
+    "detuned_target",
+    63,
+    325
+   ],
+   [
+    0.85,
+    "detuned_target",
+    70,
+    287
+   ],
+   [
+    0.875,
+    "detuned_target",
+    78,
+    262
+   ],
+   [
+    0.9,
+    "detuned_target",
+    87,
+    249
+   ],
+   [
+    0.925,
+    "detuned_target",
+    99,
+    252
+   ],
+   [
+    0.95,
+    "detuned_target",
+    113,
+    282
+   ],
+   [
+    0.975,
+    "detuned_target",
+    132,
+    389
+   ],
+   [
+    1.0,
+    "outside_domain",
+    777,
+    null
+   ],
+   [
+    1.025,
+    "other_mode",
+    773,
+    3350
+   ],
+   [
+    1.05,
+    "other_mode",
+    771,
+    2252
+   ]
+  ],
+  "C02": [
+   [
+    0.675,
+    "detuned_target",
+    81,
+    2816
+   ],
+   [
+    0.7,
+    "detuned_target",
+    77,
+    1430
+   ],
+   [
+    0.725,
+    "detuned_target",
+    77,
+    950
+   ],
+   [
+    0.75,
+    "detuned_target",
+    80,
+    708
+   ],
+   [
+    0.775,
+    "detuned_target",
+    83,
+    560
+   ],
+   [
+    0.8,
+    "detuned_target",
+    89,
+    461
+   ],
+   [
+    0.825,
+    "detuned_target",
+    95,
+    392
+   ],
+   [
+    0.85,
+    "detuned_target",
+    103,
+    342
+   ],
+   [
+    0.875,
+    "detuned_target",
+    112,
+    305
+   ],
+   [
+    0.9,
+    "detuned_target",
+    122,
+    280
+   ],
+   [
+    0.925,
+    "detuned_target",
+    134,
+    265
+   ],
+   [
+    0.95,
+    "detuned_target",
+    148,
+    260
+   ],
+   [
+    0.975,
+    "detuned_target",
+    163,
+    267
+   ],
+   [
+    1.0,
+    "detuned_target",
+    181,
+    296
+   ],
+   [
+    1.025,
+    "detuned_target",
+    201,
+    370
+   ],
+   [
+    1.05,
+    "detuned_target",
+    232,
+    659
+   ]
+  ],
+  "C02-NF-8x160": [
+   [
+    0.675,
+    "detuned_target",
+    81,
+    2173
+   ],
+   [
+    0.7,
+    "detuned_target",
+    77,
+    1120
+   ],
+   [
+    0.725,
+    "detuned_target",
+    78,
+    757
+   ],
+   [
+    0.75,
+    "detuned_target",
+    80,
+    572
+   ],
+   [
+    0.775,
+    "detuned_target",
+    84,
+    456
+   ],
+   [
+    0.8,
+    "detuned_target",
+    89,
+    377
+   ],
+   [
+    0.825,
+    "detuned_target",
+    95,
+    321
+   ],
+   [
+    0.85,
+    "detuned_target",
+    103,
+    280
+   ],
+   [
+    0.875,
+    "detuned_target",
+    112,
+    250
+   ],
+   [
+    0.9,
+    "detuned_target",
+    122,
+    230
+   ],
+   [
+    0.925,
+    "detuned_target",
+    134,
+    217
+   ],
+   [
+    0.95,
+    "detuned_target",
+    148,
+    213
+   ],
+   [
+    0.975,
+    "detuned_target",
+    163,
+    219
+   ],
+   [
+    1.0,
+    "detuned_target",
+    180,
+    243
+   ],
+   [
+    1.025,
+    "detuned_target",
+    201,
+    304
+   ],
+   [
+    1.05,
+    "detuned_target",
+    230,
+    526
+   ]
+  ],
+  "E2B-0.4": [
+   [
+    0.675,
+    "outside_domain",
+    68,
+    null
+   ],
+   [
+    0.7,
+    "detuned_target",
+    62,
+    1585
+   ],
+   [
+    0.725,
+    "detuned_target",
+    62,
+    1005
+   ],
+   [
+    0.75,
+    "detuned_target",
+    64,
+    737
+   ],
+   [
+    0.775,
+    "detuned_target",
+    67,
+    584
+   ],
+   [
+    0.8,
+    "detuned_target",
+    72,
+    488
+   ],
+   [
+    0.825,
+    "detuned_target",
+    79,
+    426
+   ],
+   [
+    0.85,
+    "detuned_target",
+    87,
+    392
+   ],
+   [
+    0.875,
+    "detuned_target",
+    99,
+    390
+   ],
+   [
+    0.9,
+    "detuned_target",
+    119,
+    495
+   ],
+   [
+    1.0,
+    "outside_domain",
+    787,
+    null
+   ],
+   [
+    1.025,
+    "outside_domain",
+    780,
+    null
+   ],
+   [
+    1.05,
+    "other_mode",
+    778,
+    2848
+   ]
+  ],
+  "E2B-1.0": [
+   [
+    0.675,
+    "outside_domain",
+    76,
+    null
+   ],
+   [
+    0.7,
+    "detuned_target",
+    67,
+    1855
+   ],
+   [
+    0.725,
+    "detuned_target",
+    66,
+    1124
+   ],
+   [
+    0.75,
+    "detuned_target",
+    68,
+    811
+   ],
+   [
+    0.775,
+    "detuned_target",
+    72,
+    639
+   ],
+   [
+    0.8,
+    "detuned_target",
+    77,
+    534
+   ],
+   [
+    0.825,
+    "detuned_target",
+    84,
+    470
+   ],
+   [
+    0.85,
+    "detuned_target",
+    94,
+    441
+   ],
+   [
+    0.875,
+    "detuned_target",
+    108,
+    469
+   ],
+   [
+    1.0,
+    "outside_domain",
+    790,
+    null
+   ],
+   [
+    1.025,
+    "outside_domain",
+    783,
+    null
+   ],
+   [
+    1.05,
+    "other_mode",
+    780,
+    3163
+   ]
+  ],
+  "C04": [
+   [
+    0.65,
+    "outside_domain",
+    79,
+    null
+   ],
+   [
+    0.675,
+    "detuned_target",
+    61,
+    2542
+   ],
+   [
+    0.7,
+    "detuned_target",
+    58,
+    1291
+   ],
+   [
+    0.725,
+    "detuned_target",
+    58,
+    859
+   ],
+   [
+    0.75,
+    "detuned_target",
+    60,
+    642
+   ],
+   [
+    0.775,
+    "detuned_target",
+    63,
+    509
+   ],
+   [
+    0.8,
+    "detuned_target",
+    68,
+    420
+   ],
+   [
+    0.825,
+    "detuned_target",
+    74,
+    359
+   ],
+   [
+    0.85,
+    "detuned_target",
+    81,
+    316
+   ],
+   [
+    0.875,
+    "detuned_target",
+    89,
+    288
+   ],
+   [
+    0.9,
+    "detuned_target",
+    99,
+    274
+   ],
+   [
+    0.925,
+    "detuned_target",
+    112,
+    276
+   ],
+   [
+    0.95,
+    "detuned_target",
+    126,
+    305
+   ],
+   [
+    0.975,
+    "detuned_target",
+    147,
+    412
+   ],
+   [
+    1.0,
+    "outside_domain",
+    786,
+    null
+   ],
+   [
+    1.025,
+    "outside_domain",
+    780,
+    null
+   ],
+   [
+    1.05,
+    "other_mode",
+    777,
+    2876
+   ]
+  ],
+  "C05": [
+   [
+    0.65,
+    "outside_domain",
+    83,
+    null
+   ],
+   [
+    0.675,
+    "detuned_target",
+    61,
+    2816
+   ],
+   [
+    0.7,
+    "detuned_target",
+    58,
+    1374
+   ],
+   [
+    0.725,
+    "detuned_target",
+    58,
+    905
+   ],
+   [
+    0.75,
+    "detuned_target",
+    60,
+    672
+   ],
+   [
+    0.775,
+    "detuned_target",
+    63,
+    531
+   ],
+   [
+    0.8,
+    "detuned_target",
+    67,
+    437
+   ],
+   [
+    0.825,
+    "detuned_target",
+    73,
+    373
+   ],
+   [
+    0.85,
+    "detuned_target",
+    80,
+    329
+   ],
+   [
+    0.875,
+    "detuned_target",
+    89,
+    301
+   ],
+   [
+    0.9,
+    "detuned_target",
+    99,
+    288
+   ],
+   [
+    0.925,
+    "detuned_target",
+    112,
+    293
+   ],
+   [
+    0.95,
+    "detuned_target",
+    127,
+    330
+   ],
+   [
+    0.975,
+    "detuned_target",
+    150,
+    483
+   ],
+   [
+    1.0,
+    "outside_domain",
+    790,
+    null
+   ],
+   [
+    1.025,
+    "outside_domain",
+    782,
+    null
+   ],
+   [
+    1.05,
+    "other_mode",
+    779,
+    3241
+   ]
+  ]
+ }
+}

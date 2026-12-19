@@ -25,6 +25,14 @@ FLOW = 2e-4
 N = 16
 E2B = json.load(open(os.path.join(HERE, "review/e05_broadband_results.json")))["results"][0]["main"]
 DC_CAP, QUIET = 150.0, -35.0
+# C05 (bell-like low end): also fit the trumpet's complex Z below the lowest
+# partial (trumpet: one strong ~80 Hz resonance, nothing in 100-200 Hz), where
+# the closed pipe keeps its own fundamental (~135-150 Hz) close to the lip
+# frequency used for C4.  F_LO=60 enables it; default 170 = C04 as published.
+F_LO = float(os.environ.get("F_LO", 170))
+W_LO = float(os.environ.get("W_LO", 0.6))
+START = os.environ.get("START")
+OUTFILE = os.environ.get("OUT", "c04_feel.json")
 
 
 def term_chain(w, t):
@@ -59,14 +67,17 @@ if __name__ == "__main__":
     dense = setup(np.arange(100., 3700.01, .5))
     pi = find_peaks(abs(dense.zt))[0]
     peaks = np.array([dense.f[pi[np.argmin(abs(dense.f[pi] - t))]] for t in E.TARGET])
-    f = np.unique(np.r_[np.arange(170, 3401, 6.), peaks, np.ravel(peaks[:, None] + np.array([-10, -5., 5., 10.])[None, :])])
+    f = np.unique(np.r_[np.arange(F_LO, 3401, 6.) if F_LO < 170 else np.arange(170, 3401, 6.), peaks, np.ravel(peaks[:, None] + np.array([-10, -5., 5., 10.])[None, :])])
     m = setup(f); idx = np.searchsorted(f, peaks)
     near = np.min(abs(f[:, None] - peaks), axis=1) <= 10
-    high = f > 1000; low = ~high; band = f <= 1600
+    high = f > 1000; sub = f < 170; low = ~high & ~sub; band = (f <= 1600) & ~sub
     scale = np.maximum(1e6, abs(m.zt))
     t0 = np.array([4.91, 162.4, 100.0, 8.0, 160.0])
     P0 = np.array(E2B)
     x0 = np.r_[P0, t0]
+    if START:
+        st = json.load(open(os.path.join(HERE, "results", START)))
+        x0 = np.r_[st["main"], list(st["termination"].values())]
     lo = np.r_[np.full(N, 3.6), 1.25, 3.5, 60, 40, 5.0, 60]
     hi = np.r_[np.full(N, 10.), 1.50, 7.0, 260, 130, 10.0, 220]
 
@@ -77,6 +88,7 @@ if __name__ == "__main__":
         er = (z - scale) / (z + scale) - (m.zt - scale) / (m.zt + scale)
         return np.r_[4 * np.log(abs(r)), 5 * np.angle(r), .9 * er[near].real, .9 * er[near].imag,
                      .4 * er[high].real, .4 * er[high].imag, .36 * er[low].real, .36 * er[low].imag,
+                     W_LO * er[sub].real, W_LO * er[sub].imag,
                      .3 * np.maximum(d[idx] - QUIET, 0), .05 * np.maximum(d[band] + 17, 0),
                      .16 * np.diff(p[:-1], 2), .07 * max(dc(p, t) - DC_CAP, 0)]
 
@@ -93,5 +105,6 @@ if __name__ == "__main__":
                target_transfer_dB=d[i].tolist(), band_worst_dB=float(d[bd].max()),
                band_worst_f=float(dense.f[bd][np.argmax(d[bd])]),
                main_cc=float(B.vol(p)), chamber_helmholtz_Hz=float(A.C / 2 / np.pi * np.sqrt(np.pi * (t[3] * 5e-4) ** 2 / (t[2] * 1e-6 * (t[4] + .7 * t[3]) * 1e-3))))
-    json.dump(res, open(os.path.join(HERE, "results/c04_feel.json"), "w"), indent=1)
+    res.update(f_lo=F_LO, w_lo=W_LO, start=START)
+    json.dump(res, open(os.path.join(HERE, "results", OUTFILE), "w"), indent=1)
     print(json.dumps({k: (np.round(v, 3).tolist() if isinstance(v, (list, float)) else v) for k, v in res.items() if k != "main"}, indent=0))
