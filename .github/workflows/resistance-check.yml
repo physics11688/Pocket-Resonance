@@ -1,0 +1,46 @@
+name: Resistance model regression (not physical validation)
+on:
+  push:
+    branches: [develop]
+    paths:
+      - 'sim/review/resistance_check.py'
+      - 'sim/review/resistance_lip_check.py'
+      - 'sim/review/c02_3d_portfix.csv'
+      - 'sim/review/c02_geometry.py'
+      - 'sim/acoustics.py'
+      - 'sim/lip_sim.py'
+      - 'sim/opt_v02_bore.py'
+      - 'cad/stl_v02/design.json'
+      - 'cad/stl_v02/centerline.csv'
+      - '.github/workflows/resistance-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  model-screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 matplotlib
+      - name: Recalculate pressure-flow curves and AC resistance
+        run: python sim/review/resistance_check.py
+      - name: DC-aware one-dimensional lip model screening
+        run: python sim/review/resistance_lip_check.py --workers 2
+      - name: State physical status
+        run: echo 'Numerical regression only — physical resistance and playing validation NOT completed.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Resistance-model-screening-NOT-physical-validation
+          path: |
+            sim/review/resistance_check.json
+            sim/review/resistance_check.csv
+            sim/review/resistance_check.png
+            sim/review/resistance_lip_check.json
+          retention-days: 30

@@ -1,0 +1,1 @@
+test_id,design_revision,mode,configuration,mouthpiece_id,instrument_id,valve_setting,foam_id,foam_state,repeat,flow_Lps,receiver_gauge_Pa,cup_mean_gauge_Pa,mouth_mean_gauge_Pa,cup_ac_rms_Pa,freq_Hz,Z_real_Pa_s_m3,Z_imag_Pa_s_m3,attack_s,played_freq_Hz,SPL_dBA_1m,subjective_resistance_vs_trumpet,stop_reason,notes
