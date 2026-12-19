@@ -1,35 +1,64 @@
 # Pocket Resonance
 
-トランペットのマウスピースに装着する、3Dプリント可能な小型共鳴練習器の開発プロジェクト。
+トランペットのマウスピースに装着する、3Dプリント可能な小型共鳴練習器の開発プロジェクト。単に呼気抵抗を加えるのではなく、唇へ戻る周波数依存の圧力フィードバックと、外部への放射音の低減を両立させる。
 
-単なる呼気抵抗ではなく、音響インピーダンスによる唇への圧力フィードバックを重視し、楽器に近い共鳴感と静音性の両立を目指す。
+## 2つの試作設計
 
-## A01 — 並列3空洞型（試作設計）
+現在はいずれも計算・CAD段階で、実物を印刷しての吹奏・音量・衛生・耐久性の検証は未実施。以下の数値は各モデルにおける**計算値**であり、モデル条件が異なるため性能の直接比較には使わない。
+
+| 項目 | A01（ChatGPT） | v0.1 閉管型（Claude） |
+|---|---|---|
+| 基本構造 | 共通圧力室＋並列3空洞 | らせん状主管＋息抜き管＋消音室 |
+| 外形 | φ66 × 約94 mm（MP・金具なし） | φ94 × 163 mm |
+| 解析 | 3D有限体積固有モード | 1D伝達行列（粘性・熱損失の近似を含む） |
+| 共鳴 | 230.76 / 349.93 / 466.53 Hz | 第2〜8倍音、目標から±21 cent以内 |
+| 静音性 | 未計算 | 固定入力音圧の近似モデルで放射音−28〜−62 dB（基準トランペットモデル比。実測ではない） |
+| CAD | OpenSCAD、STL 9種 | Python、STL 3種 |
+
+### A01（ChatGPT）
 
 ![A01 CAD preview](prototypes/A01/ResonanceTrainer-A01-preview.png)
 
-- 外径約66 mm、長さ約94 mm（マウスピース・固定金具を除く）
-- 3D有限体積法での固有モード推定：230.76、349.93、466.53 Hz
 - [設計・印刷・組立手順](prototypes/A01/README.md)
-- [OpenSCAD CADソース](prototypes/A01/model.scad)
-- [STL（9ファイル）](prototypes/A01/stl/)
-- [音響解析コード・結果](prototypes/A01/simulation/)
+- [OpenSCAD](prototypes/A01/model.scad)・[STL](prototypes/A01/stl/)
+- [3D音響解析コード・結果](prototypes/A01/simulation/)
 
-**現状はCADと数値計算による試作設計。実機の吹奏感、音量、Q値、唇との相互作用、耐久性・衛生性は未検証。**
+### v0.1 閉管型（Claude）
 
-## 次の開発課題
+![Closed-pipe impedance and SPL simulation](figures/impedance_spl.png)
 
-A02：分岐管構造も候補に加え、入力音響インピーダンス（振幅・位相）、共鳴ピーク、平均圧力損失、外部への音響放射を比較する。Yamaha TROVAの公開資料を参考にしつつ、Pocket Resonance独自の練習器として設計する。
+- [設計メモ・計算結果](docs/design-notes.md)
+- [調査記録](docs/research.md)・[印刷・組立ガイド](docs/build-guide-v0.1.md)
+- [CAD生成](cad/cad.py)・[STL](cad/stl/)・[1D音響計算](sim/)
+- 既存のパスを維持し、A01とは独立した試作として保存。
+
+## 共同開発
+
+- [AGENTS.md](AGENTS.md)：人間・ChatGPT・Claude共通の作業ルール
+- [docs/worklog.md](docs/worklog.md)：唯一の共通作業ログ・引き継ぎ（着手前に必ず読む）
+- `main`：レビュー済みの設計基準（製品としての実証済みを意味しない）
+- `develop`：両AIの設計・比較・改良を共有する開発ブランチ
+- Claudeの元の分岐は履歴保存のため保持。通常の新規作業は最新の `develop` から開始する。
+
+[次の開発課題：分岐管型共鳴器・独立レビュー（Issue #1）](https://github.com/physics11688/Pocket-Resonance/issues/1)
+
+Yamaha TROVAの公開資料を参考に、独自の分岐管・空洞型を検討する。
 
 - [Yamaha TROVA 公式発表](https://www.yamaha.com/ja/news_release/2026/26012301/)
 - [分岐管の研究資料](https://conforg.fr/cfa2018/cdrom/data/articles/000232.pdf)
 
-## 開発方針
+## 再現
 
-- `main`：レビュー済みの設計・計算結果（実機で検証済みとは限らない）
-- `develop`：次期設計・解析
-- ChatGPTとClaudeは共通の[開発ルール](AGENTS.md)と[引き継ぎ記録](docs/HANDOFF.md)を参照する。
-- 実測値と数値モデルによる推定を明確に区別する。
-- 消音性能を実測し、実用上の吹奏抵抗や衛生・清掃性も確認する。
+```sh
+python -m pip install -r requirements.txt
+# A01
+(cd prototypes/A01 && python validate_mesh.py)
+(cd prototypes/A01/simulation && python recompute_final.py 1.5 1.0)
+# Claude v0.1（リポジトリルートから）
+python cad/cad.py
+python sim/report_plot.py
+```
 
-※ 公開リポジトリだが、ライセンスは未決定。
+計算結果を再生成する場合は既存データの差分を確認し、意図しない上書きをコミットしないこと。
+
+公開リポジトリだがライセンスは未決定。

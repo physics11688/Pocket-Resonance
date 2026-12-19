@@ -4,3 +4,5 @@ __pycache__/
 .env
 .DS_Store
 prototypes/*/simulation/recomputed_voxel.json
+*.pyc
+*.npy

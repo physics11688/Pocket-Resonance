@@ -1,5 +1,7 @@
 # Claude Code — Pocket Resonance
 
-このプロジェクトではChatGPTとClaudeがGitHubを介して協働する。必ず共通の [AGENTS.md](AGENTS.md) と [docs/HANDOFF.md](docs/HANDOFF.md) を最初に読み、そこに記載された開発・検証・引き継ぎ方針を適用する。
+共同開発のルールは [AGENTS.md](AGENTS.md) にあります。ChatGPTと共通です。
 
-他の担当の設計と結果を独立にレビューし、改善や反証を提案する。未検証を実測済みと扱わず、着手前後にIssueと引き継ぎ記録を更新する。
+- 作業前に最新の `develop` と [docs/worklog.md](docs/worklog.md) を確認し、着手するIssue・担当範囲を記録してください。
+- A01とClaude v0.1は独立した比較基準です。既存結果を上書きせず、相互レビューの結果と再現方法をログへ追記してください。
+- 作業終了後は `docs/worklog.md` とIssueを更新してください。
