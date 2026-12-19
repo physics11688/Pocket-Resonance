@@ -4,6 +4,22 @@
 
 
 
+## 2026-12-20 — ChatGPT：独立のG系列（再合流・干渉型）と発音後の保持範囲
+
+オーナー指示：Claudeと同じ構造への収束を避ける。Claudeの「一度鳴った音が唇を動かしても外れない」気づきを重視。Claudeの最新スラー評価も確認し、保持と移行を別指標とする。既存C/F系列・mainは無変更。**以下は1D探索・一質点唇のみ、実機/CAD/3D未検証。**
+
+- G系列は盲枝や消音室を持つ長い単一主管でなく、全経路に平均流量がある分岐・再合流セルを直列に置く。Herschel–Quincke干渉原理（Karlsson et al. JASA 2008 [DOI](https://doi.org/10.1121/1.2940580)）を利用。2端子Y行列を並列加算（分岐/合流で圧力連続、体積速度保存）しT行列に戻す。平均流量は枝の圧損を等しくして解く。粘熱損失と局所損失の線形化を含むが音響の平均流移流、曲管3D、分岐の形状・乱流・流れ音は未モデル。単一経路対照と2×2並列セル2初期値を比較。単一枝・同一2枝の行列恒等式、対称なDC流量分配、正の入力Re(Z)、py_compile確認。
+- [g01](../sim/review/g01_interferometer.py) / [結果](../sim/review/g01_interferometer_results.json)。G2x2-73は最短経路706/最長1116 mm、内部空気187.8 cc、DC22.24 Pa@0.2 L/s（ストレス例36.10 Pa）、枝名目流量0.069/0.131, 0.111/0.089 L/s。G2x2-42は1249/1795 mm、245.3 cc、DC10.83 Pa。対照G2x1-42は1518 mm、139.4 cc、DC174.44 Pa。低いDCは興味深いが両再合流案の7通常音同一f |Z|比は0.177–0.918 / 0.143–1.155、最大位相62.15°/69.60°、170–1600 Hz最悪出口体積速度比+1.28/+10.25 dB（基準と同じ入力体積速度、SPLではない）。両案とも不合格。G73は閉管型とは異なる小容積・低DC構想として保留、設計変更で反射と漏れ改善が必要。探索は局所的な2試行に限る。
+- [g02](../sim/review/g02_retention.py) / [結果](../sim/review/g02_retention_summary.json)：Claudeの連続グライドと相補的な局所摂動試験。DC補正付き既存1D唇式で0.8秒の発音後に、初期質量一定・Q5の唇固有振動数を50 centずつ片方向へ±400 centまで移動し、50 msランプと250 ms保持を繰り返して同じ経路で戻す。変位・速度・過去音響流量を保持。3部分音(2/3/4)・過去3基準で共通発音した絶対圧6条件×2方向。尾部150 msの周期性・持続評価を使用。初期目標音が得られない/流量範囲外は別分類。保持幅は途切れずに満たした最後の変化幅（50 cent刻み、400で打切り）。同じ共鳴域（幾何平均境界）、初期実音±30 cent保持、復帰時の音程誤差を区別。±30 centは設計上の暫定値で、主観的ツボの閾値ではない。
+- 基準3モデル共通12方向条件：同一共鳴域保持幅中央値 基準400 / C04 375 / NF-CAD 375 cent、初期実音±30 cent保持幅中央値250 / 200 / 200 cent。G73は12/12初期目標音なし、G42は11/12初期目標音なし・1/12流量範囲外で保持幅比較不能。発音失敗を保持幅成功と混ぜない。基準モデルにも復帰後に無音となる条件がある。最大幅だけを追わず、Claudeのスラー遷移時間・無音時間と両立させる。方向、圧力、音域で異なり、刻み・保持時間・唇モデル・3D・実試奏による検証は未実施。
+- 再現:
+  ```sh
+  OPENBLAS_NUM_THREADS=1 python sim/review/g01_interferometer.py --stages 2 --paths 2 --seed 73 --out /tmp/g73.json
+  OPENBLAS_NUM_THREADS=1 python sim/review/g01_interferometer.py --stages 2 --paths 2 --seed 42 --out /tmp/g42.json
+  OPENBLAS_NUM_THREADS=1 python sim/review/g01_interferometer.py --stages 2 --paths 1 --seed 42 --out /tmp/gcontrol.json
+  OPENBLAS_NUM_THREADS=1 python sim/review/g02_retention.py --candidates /tmp/g73.json /tmp/g42.json --out /tmp/g02_with_g.json --workers 7
+  ```
+
 ## 2026-12-20 — Claude：「他の音に移りやすい」の評価（リップスラーの乗り移り）
 
 **オーナーのコメント：**「でも他の音に移りやすいというのが名器」。ツボの深さと移りやすさの両方を見る。
