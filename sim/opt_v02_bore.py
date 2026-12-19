@@ -17,6 +17,26 @@ import numpy as np
 from scipy.optimize import differential_evolution
 import acoustics as A
 
+
+
+def _darcy(Re, rough_rel=0.0):
+    """Churchill (1977) all-regime Darcy factor; same as sim/review/physics_review.py
+    (copied, not imported: importing that audit switches acoustics.RADIATION to legacy)."""
+    a = (2.457 * np.log(1 / ((7 / Re) ** .9 + .27 * rough_rel))) ** 16
+    b = (37530 / Re) ** 16
+    return 8 * ((8 / Re) ** 12 + (a + b) ** (-1.5)) ** (1 / 12)
+
+
+def pipe_drop(q, d, length, k=0.0):
+    """Darcy-Weisbach + local loss K, smooth straight pipe."""
+    v = q / (np.pi * d * d / 4)
+    Re = A.RHO * v * d / A.ETA
+    return (_darcy(Re) * length / d + k) * A.RHO * v * v / 2
+
+DC_FLOW = 2e-4          # m3/s
+DC_LIMIT = 1000.0       # Pa, soft limit on added mean-flow loss (MP excluded)
+R_FOAM = 2e6            # assumed, unmeasured
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = np.linspace(170, 1050, 900)
 W = 2 * np.pi * F
@@ -37,6 +57,12 @@ def peaks(Z):
 
 TF, TM, _ = peaks(ZT)
 TREF = np.array([TM[np.argmin(abs(TF - t))] for t in TGT])
+# Tune to the reference trumpet's own peak frequencies (not the ideal harmonic
+# series): the lips play relative to the peaks, so matching them should give the
+# same played pitch as on the trumpet.  Set TUNE_TO = "harmonic" for the old aim.
+TUNE_TO = os.environ.get("TUNE_TO", "trumpet")
+TPEAK = np.array([TF[np.argmin(abs(TF - t))] for t in TGT])
+AIM = TPEAK if TUNE_TO == "trumpet" else TGT
 
 
 def muffler_end(w, bleed_d, bleed_L, U0=2e-4):
@@ -72,13 +98,22 @@ def evaluate(x):
     Z = zin(x)
     pf, pm, _ = peaks(Z)
     cents, ratio = [], []
-    for t, h in zip(TGT, TREF):
+    for t, h, aim in zip(TGT, TREF, AIM):
         j = np.argmin(abs(pf - t))
-        cents.append(1200 * np.log2(pf[j] / t)); ratio.append(pm[j] / h)
+        cents.append(1200 * np.log2(pf[j] / aim)); ratio.append(pm[j] / h)
     # strong peaks that are not near any target (wolf notes)
     spur = [m / 1e6 for f, m in zip(pf, pm)
             if np.min(abs(1200 * np.log2(f / TGT))) > 120 and m > 20e6]
     return np.array(cents), np.array(ratio), spur
+
+
+def dc_drop(x, q=DC_FLOW):
+    """mean-flow loss: bore friction + bleed (K=1) + 7 holes (K=1) + assumed foam."""
+    rs, dl = profile(x)
+    d = sum(pipe_drop(q, 2 * a, dl) for a in rs)
+    d += pipe_drop(q, x[NCTRL + 1] * 1e-3, x[NCTRL + 2] * 1e-3, k=1)
+    d += pipe_drop(q / 7, 2.5e-3, 2.5e-3, k=1)
+    return d + R_FOAM * q
 
 
 def cost(x):
@@ -90,6 +125,7 @@ def cost(x):
     j += 400 * np.sum(np.clip(0.9 - r, 0, None) ** 2)          # want >= 0.9x trumpet
     j += 20 * np.sum(np.clip(r - 2.0, 0, None) ** 2)            # avoid huge peaks
     j += sum(spur)
+    j += 0.05 * max(0.0, dc_drop(x) - DC_LIMIT)
     return j
 
 
@@ -112,9 +148,12 @@ if __name__ == "__main__":
     print("ratio", np.round(r, 2), "spurious MOhm", np.round(spur, 1))
     vol = np.sum(np.pi * rs**2 * dl) * 1e6
     print(f"air volume of bore {vol:.0f} cc")
+    print(f"mean-flow loss at 0.2 L/s: {dc_drop(x):.0f} Pa (incl. assumed foam {R_FOAM*DC_FLOW:.0f} Pa)")
     os.makedirs(os.path.join(ROOT, "sim/results"), exist_ok=True)
     json.dump(dict(x=list(map(float, x)), cents=list(map(float, c)), ratio=list(map(float, r)),
-                   bore_air_cc=float(vol), nctrl=NCTRL),
+                   bore_air_cc=float(vol), nctrl=NCTRL, tune_to=TUNE_TO,
+                   cents_vs="trumpet peaks" if TUNE_TO == "trumpet" else "harmonic series",
+                   dc_drop_Pa_0p2Lps=float(dc_drop(x)), radiation=A.RADIATION),
               open(os.path.join(ROOT, "sim/results/v02_bore.json"), "w"), indent=1)
 
 

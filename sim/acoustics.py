@@ -36,12 +36,33 @@ def series_R(R):
     return np.array([[1, R], [0, 1]], dtype=complex)  # broadcasts in mm()
 
 
-def z_rad(w, a):
-    """unflanged-ish radiation impedance, rational form valid for all ka"""
+def z_rad_legacy(w, a):
+    """Original v0.1 rational form. Its low-ka real part is 0.626 (ka)^2, not the
+    correct 0.25 (ka)^2 (found in the ChatGPT review 2026-12-20). Kept only so
+    earlier results stay reproducible; do not use for new work."""
     ka = w / C * a
     Zc = RHO * C / (np.pi * a**2)
     num = 0.25 * ka**2 + 1j * 0.6133 * ka
     return Zc * num / (1 + num)
+
+
+# "silva" (correct, default since 2026-12-20) or "legacy" (v0.1 results)
+RADIATION = "silva"
+
+
+def z_rad(w, a, flanged=False):
+    """Radiation impedance of an open circular pipe end.
+    With RADIATION == "legacy" returns z_rad_legacy (to reproduce v0.1 numbers).
+    Silva et al. (2009) JSV 322, Eq. 15 (reflection coefficient), conjugated for
+    exp(+j w t); same formula as sim/review/physics_review.py. Low-ka limit:
+    Re = 0.25 (ka)^2, end correction 0.6133 a (unflanged)."""
+    if RADIATION == "legacy":
+        return z_rad_legacy(w, a)
+    beta, eta = (1.0, 0.8216) if flanged else (0.5, 0.6133)
+    alpha, expo = eta / beta, 2 * eta * eta / beta
+    ka = w * a / C
+    R = -(1 + 1j * ka / alpha) ** (-expo)
+    return RHO * C / (np.pi * a**2) * (1 + R) / (1 - R)
 
 
 def mm(A, B):

@@ -19,6 +19,7 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "sim"))
 import acoustics as original
+original.RADIATION = "legacy"  # keep this audit's "legacy" baseline = v0.1 model (Claude, 2026-12-20)
 
 RHO, C, ETA = original.RHO, original.C, original.ETA
 GAMMA, PR = 1.4, 0.71  # dry-air approximations; same rho/c/eta as v0.1
