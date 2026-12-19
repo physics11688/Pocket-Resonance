@@ -1,0 +1,4625 @@
+{
+  "status": "1D screening only; no CAD or measurements",
+  "gates": {
+    "max_abs_cents": 25,
+    "min_Z_ratio": 0.45,
+    "max_Z_ratio": 1.4,
+    "worst_equal_pressure_dB": -20
+  },
+  "cases": [
+    {
+      "diameter_mm": 3,
+      "length_mm": 100.0,
+      "acoustic_mass_relative": 1.0,
+      "peaks_found": 7,
+      "max_abs_cents": 21.964932324262797,
+      "min_relative_peak_z": 0.5436418064747064,
+      "max_relative_peak_z": 1.024738270525719,
+      "worst_equal_pressure_dB": -28.719313898208743,
+      "worst_equal_flow_dB": -33.47047768361125,
+      "estimated_total_Pa_0p2_Lps": 1499.3935810389453,
+      "estimated_total_Pa_0p4_Lps": 4788.239047075872,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 232.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 37.65653325686138,
+            "q_3dB": 17.00418346977309
+          },
+          "relative_peak_z": 0.5436418064747064,
+          "phase_device_at_target_deg": 4.868620588022699,
+          "relative_outlet_transfer_same_pressure_dB": -28.719313898208743,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -33.47047768361125
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 348.75,
+            "cents": -3.7190863906638736,
+            "z_MPa_s_m3": 47.63306533333398,
+            "q_3dB": 24.462583485449187
+          },
+          "relative_peak_z": 0.6300771874043243,
+          "phase_device_at_target_deg": 9.078419018668967,
+          "relative_outlet_transfer_same_pressure_dB": -38.94716303067143,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -41.013970785339644
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 468.25,
+            "cents": 8.33884750651823,
+            "z_MPa_s_m3": 60.615276143524746,
+            "q_3dB": 29.379525310818913
+          },
+          "relative_peak_z": 0.6539653509278923,
+          "phase_device_at_target_deg": 31.11616539760291,
+          "relative_outlet_transfer_same_pressure_dB": -47.70898266126103,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -51.19209501971035
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 588.0,
+            "cents": 16.269726353666194,
+            "z_MPa_s_m3": 83.78882026225024,
+            "q_3dB": 33.33285760391824
+          },
+          "relative_peak_z": 0.7720993567363341,
+          "phase_device_at_target_deg": 41.32854474638523,
+          "relative_outlet_transfer_same_pressure_dB": -53.265015441730526,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -56.57611097007984
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 703.75,
+            "cents": 11.724673910586432,
+            "z_MPa_s_m3": 119.86890401094655,
+            "q_3dB": 36.27626837786435
+          },
+          "relative_peak_z": 0.9720992833215355,
+          "phase_device_at_target_deg": 30.529859002892294,
+          "relative_outlet_transfer_same_pressure_dB": -58.80503982299879,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -59.910325833247875
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 813.0,
+            "cents": -5.315429564227947,
+            "z_MPa_s_m3": 143.66256281983578,
+            "q_3dB": 37.77319528055042
+          },
+          "relative_peak_z": 1.0122704278028007,
+          "phase_device_at_target_deg": -16.010106273632548,
+          "relative_outlet_transfer_same_pressure_dB": -61.501570921588396,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -57.456101998331434
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 920.25,
+            "cents": -21.964932324262797,
+            "z_MPa_s_m3": 116.12606815124971,
+            "q_3dB": 38.8289322196939
+          },
+          "relative_peak_z": 1.024738270525719,
+          "phase_device_at_target_deg": -54.176420927955505,
+          "relative_outlet_transfer_same_pressure_dB": -62.591751563949515,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -58.97512088032978
+        }
+      ]
+    },
+    {
+      "diameter_mm": 3.5,
+      "length_mm": 81.6666666666667,
+      "acoustic_mass_relative": 0.6,
+      "peaks_found": 7,
+      "max_abs_cents": 22.14828564907329,
+      "min_relative_peak_z": 0.4662951616201518,
+      "max_relative_peak_z": 1.0238126687330222,
+      "worst_equal_pressure_dB": -24.350507484077838,
+      "worst_equal_flow_dB": -30.870156522754797,
+      "estimated_total_Pa_0p2_Lps": 930.2798427522216,
+      "estimated_total_Pa_0p4_Lps": 2761.4637394241936,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 236.0,
+            "cents": 22.14828564907329,
+            "z_MPa_s_m3": 32.29894951406713,
+            "q_3dB": 15.041399281226617
+          },
+          "relative_peak_z": 0.4662951616201518,
+          "phase_device_at_target_deg": 31.710538930113323,
+          "relative_outlet_transfer_same_pressure_dB": -24.350507484077838,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -30.870156522754797
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 350.5,
+            "cents": 4.946386362223946,
+            "z_MPa_s_m3": 45.43514341435989,
+            "q_3dB": 23.51670431474467
+          },
+          "relative_peak_z": 0.6010036761543066,
+          "phase_device_at_target_deg": 22.83717209673963,
+          "relative_outlet_transfer_same_pressure_dB": -34.61058257650822,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -37.094302428778576
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 469.25,
+            "cents": 12.032148211912773,
+            "z_MPa_s_m3": 59.729865270494344,
+            "q_3dB": 29.015424682141884
+          },
+          "relative_peak_z": 0.6444128409149762,
+          "phase_device_at_target_deg": 36.064885579406315,
+          "relative_outlet_transfer_same_pressure_dB": -43.514679659236826,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -47.38639445164832
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 588.5,
+            "cents": 17.74123859616207,
+            "z_MPa_s_m3": 83.37340771547446,
+            "q_3dB": 33.18498012181691
+          },
+          "relative_peak_z": 0.7682714026114055,
+          "phase_device_at_target_deg": 43.248497082940695,
+          "relative_outlet_transfer_same_pressure_dB": -49.31933918515665,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -52.86250087983855
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 704.25,
+            "cents": 12.9542435993933,
+            "z_MPa_s_m3": 119.63951944440268,
+            "q_3dB": 36.22374515060893
+          },
+          "relative_peak_z": 0.9702390463019165,
+          "phase_device_at_target_deg": 31.8667434318582,
+          "relative_outlet_transfer_same_pressure_dB": -55.19174281655246,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -56.42141541399715
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 813.25,
+            "cents": -4.783151604903009,
+            "z_MPa_s_m3": 143.499160267708,
+            "q_3dB": 37.75561383286958
+          },
+          "relative_peak_z": 1.0111190661112104,
+          "phase_device_at_target_deg": -14.913306089077377,
+          "relative_outlet_transfer_same_pressure_dB": -58.30358884472898,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -54.22768580268092
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 920.5,
+            "cents": -21.494679965248537,
+            "z_MPa_s_m3": 116.02117649261724,
+            "q_3dB": 38.8362156193934
+          },
+          "relative_peak_z": 1.0238126687330222,
+          "phase_device_at_target_deg": -53.812525769306795,
+          "relative_outlet_transfer_same_pressure_dB": -59.909585324852756,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -56.24053497587038
+        }
+      ]
+    },
+    {
+      "diameter_mm": 3.5,
+      "length_mm": 108.88888888888893,
+      "acoustic_mass_relative": 0.8,
+      "peaks_found": 7,
+      "max_abs_cents": 21.964932324262797,
+      "min_relative_peak_z": 0.5361454248834965,
+      "max_relative_peak_z": 1.0242318192244242,
+      "worst_equal_pressure_dB": -26.5063153528633,
+      "worst_equal_flow_dB": -31.333224923212143,
+      "estimated_total_Pa_0p2_Lps": 1007.1430002605813,
+      "estimated_total_Pa_0p4_Lps": 3012.496261690131,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 233.75,
+            "cents": 5.5636921448625465,
+            "z_MPa_s_m3": 37.13728006600389,
+            "q_3dB": 17.079668641644403
+          },
+          "relative_peak_z": 0.5361454248834965,
+          "phase_device_at_target_deg": 17.279615377611453,
+          "relative_outlet_transfer_same_pressure_dB": -26.5063153528633,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -31.333224923212143
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 349.25,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 47.54076347014091,
+            "q_3dB": 24.532612422739167
+          },
+          "relative_peak_z": 0.6288562435505981,
+          "phase_device_at_target_deg": 13.451428911134641,
+          "relative_outlet_transfer_same_pressure_dB": -36.71933464847563,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -38.74749398875497
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 468.5,
+            "cents": 9.262911605887815,
+            "z_MPa_s_m3": 60.593525707862355,
+            "q_3dB": 29.421347944930606
+          },
+          "relative_peak_z": 0.6537306900932686,
+          "phase_device_at_target_deg": 32.210087396222946,
+          "relative_outlet_transfer_same_pressure_dB": -45.420905057385,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -48.95965909116893
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 588.0,
+            "cents": 16.269726353666194,
+            "z_MPa_s_m3": 83.75300742192893,
+            "q_3dB": 33.34366388289799
+          },
+          "relative_peak_z": 0.7717693476624691,
+          "phase_device_at_target_deg": 41.453436961238005,
+          "relative_outlet_transfer_same_pressure_dB": -50.882123898796216,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -54.20858395760075
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 703.75,
+            "cents": 11.724673910586432,
+            "z_MPa_s_m3": 119.78418305171922,
+            "q_3dB": 36.27631074958525
+          },
+          "relative_peak_z": 0.971412222866393,
+          "phase_device_at_target_deg": 30.33171556652214,
+          "relative_outlet_transfer_same_pressure_dB": -56.27887001255949,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -57.37446228870165
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 812.75,
+            "cents": -5.847871225834207,
+            "z_MPa_s_m3": 143.55768998691664,
+            "q_3dB": 37.75299525299867
+          },
+          "relative_peak_z": 1.0115314762947654,
+          "phase_device_at_target_deg": -16.431438606726438,
+          "relative_outlet_transfer_same_pressure_dB": -58.769033047702244,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -54.7462426564701
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 920.25,
+            "cents": -21.964932324262797,
+            "z_MPa_s_m3": 116.06867574186964,
+            "q_3dB": 38.80975552710143
+          },
+          "relative_peak_z": 1.0242318192244242,
+          "phase_device_at_target_deg": -54.42258967164323,
+          "relative_outlet_transfer_same_pressure_dB": -59.569355512623055,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -55.99716798973871
+        }
+      ]
+    },
+    {
+      "diameter_mm": 3.5,
+      "length_mm": 136.11111111111114,
+      "acoustic_mass_relative": 1.0,
+      "peaks_found": 7,
+      "max_abs_cents": 22.90582041756691,
+      "min_relative_peak_z": 0.5791793191330026,
+      "max_relative_peak_z": 1.019649405997993,
+      "worst_equal_pressure_dB": -28.144186501171266,
+      "worst_equal_flow_dB": -32.34117090096524,
+      "estimated_total_Pa_0p2_Lps": 1084.0061577689412,
+      "estimated_total_Pa_0p4_Lps": 3263.5287839560683,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 232.25,
+            "cents": -5.581629925952817,
+            "z_MPa_s_m3": 40.11811643781846,
+            "q_3dB": 18.27301900713987
+          },
+          "relative_peak_z": 0.5791793191330026,
+          "phase_device_at_target_deg": 4.4487408332654965,
+          "relative_outlet_transfer_same_pressure_dB": -28.144186501171266,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -32.34117090096524
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 348.5,
+            "cents": -4.9605594084160165,
+            "z_MPa_s_m3": 48.59338754289783,
+            "q_3dB": 25.02169130485562
+          },
+          "relative_peak_z": 0.6427800674849907,
+          "phase_device_at_target_deg": 6.744889416182005,
+          "relative_outlet_transfer_same_pressure_dB": -38.189488377014804,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -40.13008492232881
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 468.0,
+            "cents": 7.414289914949293,
+            "z_MPa_s_m3": 60.95547334087159,
+            "q_3dB": 29.58952304957219
+          },
+          "relative_peak_z": 0.6576356662956032,
+          "phase_device_at_target_deg": 29.22794866331122,
+          "relative_outlet_transfer_same_pressure_dB": -46.566227520555366,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -49.92236984325763
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 587.5,
+            "cents": 14.796962292863297,
+            "z_MPa_s_m3": 83.80624347400887,
+            "q_3dB": 33.371640781032816
+          },
+          "relative_peak_z": 0.7722599085921665,
+          "phase_device_at_target_deg": 39.921428595407335,
+          "relative_outlet_transfer_same_pressure_dB": -51.52900238358286,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -54.707350933374684
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 703.5,
+            "cents": 11.109561433315596,
+            "z_MPa_s_m3": 119.57612551891714,
+            "q_3dB": 36.24410762923386
+          },
+          "relative_peak_z": 0.9697249414134143,
+          "phase_device_at_target_deg": 28.868212167952574,
+          "relative_outlet_transfer_same_pressure_dB": -56.217009175822795,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -57.216319755543886
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 812.5,
+            "cents": -6.38047669044616,
+            "z_MPa_s_m3": 143.17793567233082,
+            "q_3dB": 37.67581553440321
+          },
+          "relative_peak_z": 1.0088556639262514,
+          "phase_device_at_target_deg": -17.978724567904848,
+          "relative_outlet_transfer_same_pressure_dB": -57.701055214066685,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -53.767847907041705
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 919.75,
+            "cents": -22.90582041756691,
+            "z_MPa_s_m3": 115.54938447898283,
+            "q_3dB": 38.6035851705188
+          },
+          "relative_peak_z": 1.019649405997993,
+          "phase_device_at_target_deg": -55.1011591241449,
+          "relative_outlet_transfer_same_pressure_dB": -57.006050916537916,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -53.58691590966123
+        }
+      ]
+    },
+    {
+      "diameter_mm": 3.5,
+      "length_mm": 163.3333333333334,
+      "acoustic_mass_relative": 1.2,
+      "peaks_found": 7,
+      "max_abs_cents": 24.78913205182932,
+      "min_relative_peak_z": 0.606719281850811,
+      "max_relative_peak_z": 0.9967284091243827,
+      "worst_equal_pressure_dB": -29.420542653731232,
+      "worst_equal_flow_dB": -33.55843303129952,
+      "estimated_total_Pa_0p2_Lps": 1160.8693152773012,
+      "estimated_total_Pa_0p4_Lps": 3514.561306222005,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 231.0,
+            "cents": -14.924523885867146,
+            "z_MPa_s_m3": 42.02573191114046,
+            "q_3dB": 18.98826668341356
+          },
+          "relative_peak_z": 0.606719281850811,
+          "phase_device_at_target_deg": -5.570600975134505,
+          "relative_outlet_transfer_same_pressure_dB": -29.420542653731232,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -33.55843303129952
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 347.75,
+            "cents": -8.69032899983669,
+            "z_MPa_s_m3": 49.17100533751538,
+            "q_3dB": 25.266545544614797
+          },
+          "relative_peak_z": 0.650420638018935,
+          "phase_device_at_target_deg": 1.698458699589531,
+          "relative_outlet_transfer_same_pressure_dB": -39.2043193818374,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -41.206640561363756
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 467.5,
+            "cents": 5.5636921448625465,
+            "z_MPa_s_m3": 61.06962105977077,
+            "q_3dB": 29.634842627248137
+          },
+          "relative_peak_z": 0.6588671818111106,
+          "phase_device_at_target_deg": 26.639166858748727,
+          "relative_outlet_transfer_same_pressure_dB": -47.13082158638018,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -50.37833342745384
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 587.25,
+            "cents": 14.060110164664978,
+            "z_MPa_s_m3": 83.61264604101099,
+            "q_3dB": 33.32274819805976
+          },
+          "relative_peak_z": 0.7704759420317636,
+          "phase_device_at_target_deg": 38.36464119710307,
+          "relative_outlet_transfer_same_pressure_dB": -51.3936297454123,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -54.454317658468185
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 703.0,
+            "cents": 9.878680436518701,
+            "z_MPa_s_m3": 118.87988575066196,
+            "q_3dB": 36.08979305133687
+          },
+          "relative_peak_z": 0.9640786548695829,
+          "phase_device_at_target_deg": 27.069607206039745,
+          "relative_outlet_transfer_same_pressure_dB": -54.998537401339725,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -55.92182316471312
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 812.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 141.4568219689628,
+            "q_3dB": 37.32328602524796
+          },
+          "relative_peak_z": 0.9967284091243827,
+          "phase_device_at_target_deg": -20.16175373474013,
+          "relative_outlet_transfer_same_pressure_dB": -54.6724433227464,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -50.95557295151867
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 918.75,
+            "cents": -24.78913205182932,
+            "z_MPa_s_m3": 110.77810106227005,
+            "q_3dB": 37.07135427923847
+          },
+          "relative_peak_z": 0.9775458818326682,
+          "phase_device_at_target_deg": -55.6315858198965,
+          "relative_outlet_transfer_same_pressure_dB": -50.38188148629331,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -47.46765710592995
+        }
+      ]
+    },
+    {
+      "diameter_mm": 4,
+      "length_mm": 106.66666666666667,
+      "acoustic_mass_relative": 0.6,
+      "peaks_found": 7,
+      "max_abs_cents": 23.981249344985535,
+      "min_relative_peak_z": 0.5056846463989956,
+      "max_relative_peak_z": 1.024052107678958,
+      "worst_equal_pressure_dB": -23.94473481805988,
+      "worst_equal_flow_dB": -29.967758081107938,
+      "estimated_total_Pa_0p2_Lps": 755.1925203901419,
+      "estimated_total_Pa_0p4_Lps": 2110.1410985366247,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 236.25,
+            "cents": 23.981249344985535,
+            "z_MPa_s_m3": 35.027347929861484,
+            "q_3dB": 16.5078243159904
+          },
+          "relative_peak_z": 0.5056846463989956,
+          "phase_device_at_target_deg": 34.36707439718506,
+          "relative_outlet_transfer_same_pressure_dB": -23.94473481805988,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -29.967758081107938
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 350.25,
+            "cents": 3.7111140664578945,
+            "z_MPa_s_m3": 46.787195233984775,
+            "q_3dB": 24.30612050042793
+          },
+          "relative_peak_z": 0.6188882485993636,
+          "phase_device_at_target_deg": 21.548789306414342,
+          "relative_outlet_transfer_same_pressure_dB": -34.14609792108122,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -36.35715616984284
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 469.0,
+            "cents": 11.109561433315596,
+            "z_MPa_s_m3": 60.31964910466474,
+            "q_3dB": 29.351443550057514
+          },
+          "relative_peak_z": 0.6507758935417033,
+          "phase_device_at_target_deg": 34.74845385533427,
+          "relative_outlet_transfer_same_pressure_dB": -42.87409997285239,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -46.58691461091554
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 588.25,
+            "cents": 17.005638819185997,
+            "z_MPa_s_m3": 83.6182204379316,
+            "q_3dB": 33.318223443798374
+          },
+          "relative_peak_z": 0.7705273091265995,
+          "phase_device_at_target_deg": 42.22673230678873,
+          "relative_outlet_transfer_same_pressure_dB": -48.3960161156245,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -51.810668573133434
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 703.75,
+            "cents": 11.724673910586432,
+            "z_MPa_s_m3": 119.68815940740119,
+            "q_3dB": 36.261878876399436
+          },
+          "relative_peak_z": 0.9706335011737764,
+          "phase_device_at_target_deg": 30.662903523394647,
+          "relative_outlet_transfer_same_pressure_dB": -53.87006943085783,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -54.99807551814756
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 812.75,
+            "cents": -5.847871225834207,
+            "z_MPa_s_m3": 143.48310696261387,
+            "q_3dB": 37.75027057885321
+          },
+          "relative_peak_z": 1.011005951840545,
+          "phase_device_at_target_deg": -16.359052518351838,
+          "relative_outlet_transfer_same_pressure_dB": -56.449820361323184,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -52.42850361722702
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 920.25,
+            "cents": -21.964932324262797,
+            "z_MPa_s_m3": 116.04831035123611,
+            "q_3dB": 38.81268854555998
+          },
+          "relative_peak_z": 1.024052107678958,
+          "phase_device_at_target_deg": -54.477535379972146,
+          "relative_outlet_transfer_same_pressure_dB": -57.357278377798664,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -53.79511568519638
+        }
+      ]
+    },
+    {
+      "diameter_mm": 4,
+      "length_mm": 142.22222222222223,
+      "acoustic_mass_relative": 0.8,
+      "peaks_found": 7,
+      "max_abs_cents": 23.84722014118079,
+      "min_relative_peak_z": 0.5663629571044597,
+      "max_relative_peak_z": 1.016570954915162,
+      "worst_equal_pressure_dB": -26.05553552394108,
+      "worst_equal_flow_dB": -30.40099969915904,
+      "estimated_total_Pa_0p2_Lps": 808.8613093385195,
+      "estimated_total_Pa_0p4_Lps": 2284.7383627495487,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 233.5,
+            "cents": 3.7111140664578945,
+            "z_MPa_s_m3": 39.23036322014488,
+            "q_3dB": 18.14706421599838
+          },
+          "relative_peak_z": 0.5663629571044597,
+          "phase_device_at_target_deg": 16.387944794019155,
+          "relative_outlet_transfer_same_pressure_dB": -26.05553552394108,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -30.40099969915904
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 348.75,
+            "cents": -3.7190863906638736,
+            "z_MPa_s_m3": 48.32668273600181,
+            "q_3dB": 24.9788563278061
+          },
+          "relative_peak_z": 0.6392521690929748,
+          "phase_device_at_target_deg": 10.3476784198873,
+          "relative_outlet_transfer_same_pressure_dB": -36.04626093313539,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -37.962042194328674
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 468.0,
+            "cents": 7.414289914949293,
+            "z_MPa_s_m3": 60.82824998225725,
+            "q_3dB": 29.56722368916947
+          },
+          "relative_peak_z": 0.656263080478037,
+          "phase_device_at_target_deg": 29.744090607127895,
+          "relative_outlet_transfer_same_pressure_dB": -44.35274216308861,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -47.74657810082074
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 587.5,
+            "cents": 14.796962292863297,
+            "z_MPa_s_m3": 83.67005645736863,
+            "q_3dB": 33.356336191290254
+          },
+          "relative_peak_z": 0.7710049689998122,
+          "phase_device_at_target_deg": 39.61176772592085,
+          "relative_outlet_transfer_same_pressure_dB": -49.21462470969011,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -52.37792113876702
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 703.25,
+            "cents": 10.49423032711592,
+            "z_MPa_s_m3": 119.35447636507628,
+            "q_3dB": 36.215900898092485
+          },
+          "relative_peak_z": 0.9679274361690362,
+          "phase_device_at_target_deg": 28.139518858116563,
+          "relative_outlet_transfer_same_pressure_dB": -53.73903881544741,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -54.70249586771283
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 812.25,
+            "cents": -6.913246058881167,
+            "z_MPa_s_m3": 142.8812418251639,
+            "q_3dB": 37.633279168952036
+          },
+          "relative_peak_z": 1.00676510949298,
+          "phase_device_at_target_deg": -19.052671989740173,
+          "relative_outlet_transfer_same_pressure_dB": -54.95095716792975,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -51.08658660110477
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 919.25,
+            "cents": -23.84722014118079,
+            "z_MPa_s_m3": 115.20052620899578,
+            "q_3dB": 38.484956511749104
+          },
+          "relative_peak_z": 1.016570954915162,
+          "phase_device_at_target_deg": -55.70580768262093,
+          "relative_outlet_transfer_same_pressure_dB": -53.769236070640396,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -50.48226394330602
+        }
+      ]
+    },
+    {
+      "diameter_mm": 4,
+      "length_mm": 177.77777777777777,
+      "acoustic_mass_relative": 1.0,
+      "peaks_found": 7,
+      "max_abs_cents": 29.50639395972731,
+      "min_relative_peak_z": 0.6015161723490081,
+      "max_relative_peak_z": 0.9725118108191798,
+      "worst_equal_pressure_dB": -27.585393482096173,
+      "worst_equal_flow_dB": -31.53561997318778,
+      "estimated_total_Pa_0p2_Lps": 862.5300982868969,
+      "estimated_total_Pa_0p4_Lps": 2459.335626962473,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 231.75,
+            "cents": -9.312739234499483,
+            "z_MPa_s_m3": 41.665327204106866,
+            "q_3dB": 19.03504882477143
+          },
+          "relative_peak_z": 0.6015161723490081,
+          "phase_device_at_target_deg": 0.9578877145758087,
+          "relative_outlet_transfer_same_pressure_dB": -27.585393482096173,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -31.53561997318778
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 348.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 49.031602485857135,
+            "q_3dB": 25.282032594264958
+          },
+          "relative_peak_z": 0.6485766551453932,
+          "phase_device_at_target_deg": 2.2841619888710114,
+          "relative_outlet_transfer_same_pressure_dB": -37.20487173108224,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -39.208889533826614
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 467.25,
+            "cents": 4.63765090905351,
+            "z_MPa_s_m3": 60.90288507646501,
+            "q_3dB": 29.592590805263356
+          },
+          "relative_peak_z": 0.6570683026708644,
+          "phase_device_at_target_deg": 25.4366635689171,
+          "relative_outlet_transfer_same_pressure_dB": -44.86927558624103,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -48.102980778413894
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 586.75,
+            "cents": 12.585464377833352,
+            "z_MPa_s_m3": 83.24302156871825,
+            "q_3dB": 33.2295278553173
+          },
+          "relative_peak_z": 0.767069917022723,
+          "phase_device_at_target_deg": 36.818717897223685,
+          "relative_outlet_transfer_same_pressure_dB": -48.70251476495041,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -51.67399914275631
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 702.5,
+            "cents": 8.646923679422544,
+            "z_MPa_s_m3": 117.82005275604804,
+            "q_3dB": 35.8985488698659
+          },
+          "relative_peak_z": 0.9554837410926903,
+          "phase_device_at_target_deg": 24.573846126681563,
+          "relative_outlet_transfer_same_pressure_dB": -51.54107915071154,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -52.385495273820894
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 811.0,
+            "cents": -9.579554993533694,
+            "z_MPa_s_m3": 138.01997497654855,
+            "q_3dB": 36.70650742807087
+          },
+          "relative_peak_z": 0.9725118108191798,
+          "phase_device_at_target_deg": -23.728812811223467,
+          "relative_outlet_transfer_same_pressure_dB": -49.57616525242983,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -46.30512841724059
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 916.25,
+            "cents": -29.50639395972731,
+            "z_MPa_s_m3": 90.50492077125666,
+            "q_3dB": 28.51775353442424
+          },
+          "relative_peak_z": 0.7986480336560564,
+          "phase_device_at_target_deg": -49.977658727101975,
+          "relative_outlet_transfer_same_pressure_dB": -41.31595397125858,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -39.697947578399436
+        }
+      ]
+    },
+    {
+      "diameter_mm": 4,
+      "length_mm": 213.33333333333334,
+      "acoustic_mass_relative": 1.2,
+      "peaks_found": 7,
+      "max_abs_cents": 18.675845069930702,
+      "min_relative_peak_z": 0.6229687288234028,
+      "max_relative_peak_z": 0.9846272685979874,
+      "worst_equal_pressure_dB": -28.70466550252367,
+      "worst_equal_flow_dB": -32.892422106729555,
+      "estimated_total_Pa_0p2_Lps": 916.1988872352744,
+      "estimated_total_Pa_0p4_Lps": 2633.9328911753964,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 230.75,
+            "cents": -16.79916841020727,
+            "z_MPa_s_m3": 43.15128523143589,
+            "q_3dB": 19.566151165359802
+          },
+          "relative_peak_z": 0.6229687288234028,
+          "phase_device_at_target_deg": -10.561466178131894,
+          "relative_outlet_transfer_same_pressure_dB": -28.70466550252367,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -32.892422106729555
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 347.0,
+            "cents": -12.428151356610607,
+            "z_MPa_s_m3": 49.3321479334999,
+            "q_3dB": 25.37450003897321
+          },
+          "relative_peak_z": 0.6525521882968447,
+          "phase_device_at_target_deg": -3.96917189129328,
+          "relative_outlet_transfer_same_pressure_dB": -37.79886440438568,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -40.0579117981356
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 466.75,
+            "cents": 2.7840810863061107,
+            "z_MPa_s_m3": 60.644419642292476,
+            "q_3dB": 29.495986937233702
+          },
+          "relative_peak_z": 0.6542797739514513,
+          "phase_device_at_target_deg": 21.056616697079214,
+          "relative_outlet_transfer_same_pressure_dB": -44.53918308503303,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -47.717880707471664
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 586.0,
+            "cents": 10.371137856726326,
+            "z_MPa_s_m3": 81.81394898934238,
+            "q_3dB": 32.79071394192367
+          },
+          "relative_peak_z": 0.7539012625911156,
+          "phase_device_at_target_deg": 32.75514031632125,
+          "relative_outlet_transfer_same_pressure_dB": -46.69917114329997,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -49.52386736175349
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 700.5,
+            "cents": 3.7111140664578945,
+            "z_MPa_s_m3": 108.92407269072278,
+            "q_3dB": 33.83753284861096
+          },
+          "relative_peak_z": 0.8833401278904237,
+          "phase_device_at_target_deg": 15.791024763843641,
+          "relative_outlet_transfer_same_pressure_dB": -45.838520772907934,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -46.97096447926866
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 818.25,
+            "cents": 5.828184399454679,
+            "z_MPa_s_m3": 103.09822824451233,
+            "q_3dB": 26.101490287365067
+          },
+          "relative_peak_z": 0.7264473469101558,
+          "phase_device_at_target_deg": -2.1692385779899825,
+          "relative_outlet_transfer_same_pressure_dB": -41.31546605457601,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -40.0559535305959
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 922.0,
+            "cents": -18.675845069930702,
+            "z_MPa_s_m3": 111.58058265758798,
+            "q_3dB": 37.85521295308888
+          },
+          "relative_peak_z": 0.9846272685979874,
+          "phase_device_at_target_deg": -50.62981288917055,
+          "relative_outlet_transfer_same_pressure_dB": -52.43800962423035,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -48.55671906835756
+        }
+      ]
+    },
+    {
+      "diameter_mm": 4.5,
+      "length_mm": 135.0,
+      "acoustic_mass_relative": 0.6,
+      "peaks_found": 7,
+      "max_abs_cents": 23.84722014118079,
+      "min_relative_peak_z": 0.533365683005743,
+      "max_relative_peak_z": 1.0200980722526782,
+      "worst_equal_pressure_dB": -23.590638788843577,
+      "worst_equal_flow_dB": -29.173464437741963,
+      "estimated_total_Pa_0p2_Lps": 655.2851635305464,
+      "estimated_total_Pa_0p4_Lps": 1742.2260311879022,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 236.0,
+            "cents": 22.14828564907329,
+            "z_MPa_s_m3": 36.944735193224716,
+            "q_3dB": 17.516686832833916
+          },
+          "relative_peak_z": 0.533365683005743,
+          "phase_device_at_target_deg": 34.34558986538115,
+          "relative_outlet_transfer_same_pressure_dB": -23.590638788843577,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -29.173464437741963
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 349.75,
+            "cents": 1.2379221471802502,
+            "z_MPa_s_m3": 47.58136455204058,
+            "q_3dB": 24.762212383903996
+          },
+          "relative_peak_z": 0.6293933035804303,
+          "phase_device_at_target_deg": 18.39132042251702,
+          "relative_outlet_transfer_same_pressure_dB": -33.61050904617799,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -35.63544954852938
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 468.5,
+            "cents": 9.262911605887815,
+            "z_MPa_s_m3": 60.5775810955555,
+            "q_3dB": 29.513250976359235
+          },
+          "relative_peak_z": 0.6535586670547532,
+          "phase_device_at_target_deg": 32.18949899124835,
+          "relative_outlet_transfer_same_pressure_dB": -42.02773414645751,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -45.5672490584714
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 587.75,
+            "cents": 15.533500933654496,
+            "z_MPa_s_m3": 83.57041450404465,
+            "q_3dB": 33.347399228405145
+          },
+          "relative_peak_z": 0.7700867857884409,
+          "phase_device_at_target_deg": 40.312921875320306,
+          "relative_outlet_transfer_same_pressure_dB": -47.08010025566411,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -50.31532027220188
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 703.25,
+            "cents": 10.49423032711592,
+            "z_MPa_s_m3": 119.35516668857551,
+            "q_3dB": 36.23070560609195
+          },
+          "relative_peak_z": 0.9679330344764905,
+          "phase_device_at_target_deg": 28.41198159458648,
+          "relative_outlet_transfer_same_pressure_dB": -51.87608507828428,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -52.85871632525665
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 812.25,
+            "cents": -6.913246058881167,
+            "z_MPa_s_m3": 143.0265499311626,
+            "q_3dB": 37.679695268492836
+          },
+          "relative_peak_z": 1.007788974693039,
+          "phase_device_at_target_deg": -19.020520684306266,
+          "relative_outlet_transfer_same_pressure_dB": -53.482735524176334,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -49.60751613915323
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 919.25,
+            "cents": -23.84722014118079,
+            "z_MPa_s_m3": 115.60022853308654,
+            "q_3dB": 38.61673059251982
+          },
+          "relative_peak_z": 1.0200980722526782,
+          "phase_device_at_target_deg": -55.77987573847816,
+          "relative_outlet_transfer_same_pressure_dB": -52.94293155109241,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -49.638128614611794
+        }
+      ]
+    },
+    {
+      "diameter_mm": 4.5,
+      "length_mm": 180.00000000000003,
+      "acoustic_mass_relative": 0.8,
+      "peaks_found": 7,
+      "max_abs_cents": 34.23654457737669,
+      "min_relative_peak_z": 0.5853810244925101,
+      "max_relative_peak_z": 0.9648197794435748,
+      "worst_equal_pressure_dB": -25.573140715407096,
+      "worst_equal_flow_dB": -29.60164704368031,
+      "estimated_total_Pa_0p2_Lps": 694.3677100473726,
+      "estimated_total_Pa_0p4_Lps": 1869.0497790378415,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 233.0,
+            "cents": 0.0,
+            "z_MPa_s_m3": 40.54769106092172,
+            "q_3dB": 18.812677778896415
+          },
+          "relative_peak_z": 0.5853810244925101,
+          "phase_device_at_target_deg": 12.53286354444065,
+          "relative_outlet_transfer_same_pressure_dB": -25.573140715407096,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -29.60164704368031
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 348.25,
+            "cents": -6.202923329020164,
+            "z_MPa_s_m3": 48.70552786309757,
+            "q_3dB": 25.219122039168468
+          },
+          "relative_peak_z": 0.6442634290333525,
+          "phase_device_at_target_deg": 5.041718662123812,
+          "relative_outlet_transfer_same_pressure_dB": -35.159448355573964,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -37.12856588150497
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 467.25,
+            "cents": 4.63765090905351,
+            "z_MPa_s_m3": 60.73875444807711,
+            "q_3dB": 29.56769130538398
+          },
+          "relative_peak_z": 0.6552975321519351,
+          "phase_device_at_target_deg": 25.26498826214275,
+          "relative_outlet_transfer_same_pressure_dB": -42.80477830569719,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -46.05659380344477
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 586.5,
+            "cents": 11.847670184239139,
+            "z_MPa_s_m3": 83.03944452298143,
+            "q_3dB": 33.19870298275422
+          },
+          "relative_peak_z": 0.7651939900724721,
+          "phase_device_at_target_deg": 35.886925981865524,
+          "relative_outlet_transfer_same_pressure_dB": -46.60900553081882,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -49.52981659851855
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 702.0,
+            "cents": 7.414289914949293,
+            "z_MPa_s_m3": 117.4059571698195,
+            "q_3dB": 35.85798477101073
+          },
+          "relative_peak_z": 0.9521255555322166,
+          "phase_device_at_target_deg": 22.884948475639906,
+          "relative_outlet_transfer_same_pressure_dB": -49.365715013836535,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -50.15001604129825
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 810.25,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 136.9283131929394,
+            "q_3dB": 36.60956239061585
+          },
+          "relative_peak_z": 0.9648197794435748,
+          "phase_device_at_target_deg": -26.165396866207853,
+          "relative_outlet_transfer_same_pressure_dB": -47.14061471634335,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -44.124180798973065
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 913.75,
+            "cents": -34.23654457737669,
+            "z_MPa_s_m3": 82.38038237249302,
+            "q_3dB": 24.44019972976404
+          },
+          "relative_peak_z": 0.7269541792087916,
+          "phase_device_at_target_deg": -46.67236899322754,
+          "relative_outlet_transfer_same_pressure_dB": -37.845840060463324,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -37.0081463718762
+        }
+      ]
+    },
+    {
+      "diameter_mm": 4.5,
+      "length_mm": 225.0,
+      "acoustic_mass_relative": 1.0,
+      "peaks_found": 7,
+      "max_abs_cents": 19.14533227255481,
+      "min_relative_peak_z": 0.6141087920995674,
+      "max_relative_peak_z": 0.9968125347997289,
+      "worst_equal_pressure_dB": -26.90835943416152,
+      "worst_equal_flow_dB": -30.93104874378301,
+      "estimated_total_Pa_0p2_Lps": 733.450256564199,
+      "estimated_total_Pa_0p4_Lps": 1995.8735268877806,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 231.25,
+            "cents": -13.051907100726886,
+            "z_MPa_s_m3": 42.537582425799435,
+            "q_3dB": 19.48815206050136
+          },
+          "relative_peak_z": 0.6141087920995674,
+          "phase_device_at_target_deg": -5.452362856444823,
+          "relative_outlet_transfer_same_pressure_dB": -26.90835943416152,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -30.93104874378301
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 347.0,
+            "cents": -12.428151356610607,
+            "z_MPa_s_m3": 49.082664212945545,
+            "q_3dB": 25.337053730612823
+          },
+          "relative_peak_z": 0.6492520857346851,
+          "phase_device_at_target_deg": -4.78609763653341,
+          "relative_outlet_transfer_same_pressure_dB": -35.80845702979171,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -38.168058632466874
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 466.25,
+            "cents": 0.9285245859837402,
+            "z_MPa_s_m3": 60.29922825054702,
+            "q_3dB": 29.39694287428321
+          },
+          "relative_peak_z": 0.6505555772802096,
+          "phase_device_at_target_deg": 18.11194702570042,
+          "relative_outlet_transfer_same_pressure_dB": -42.220679924428936,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -45.42195115826007
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 585.0,
+            "cents": 7.414289914949293,
+            "z_MPa_s_m3": 80.5859160206158,
+            "q_3dB": 32.482344639635535
+          },
+          "relative_peak_z": 0.742585153088235,
+          "phase_device_at_target_deg": 28.5570728258967,
+          "relative_outlet_transfer_same_pressure_dB": -43.68546606607862,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -46.40881490433026
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 697.5,
+            "cents": -3.7190863906638736,
+            "z_MPa_s_m3": 97.50627582751345,
+            "q_3dB": 31.295948593556897
+          },
+          "relative_peak_z": 0.7907453699803733,
+          "phase_device_at_target_deg": 5.264418729373177,
+          "relative_outlet_transfer_same_pressure_dB": -40.57178870366645,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -42.66692832267222
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 817.5,
+            "cents": 4.240624408272518,
+            "z_MPa_s_m3": 123.13385659115065,
+            "q_3dB": 34.29907731762033
+          },
+          "relative_peak_z": 0.8676217327742314,
+          "phase_device_at_target_deg": 1.4024721109621916,
+          "relative_outlet_transfer_same_pressure_dB": -43.420988931081574,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -40.59477376868749
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 921.75,
+            "cents": -19.14533227255481,
+            "z_MPa_s_m3": 112.96144945458835,
+            "q_3dB": 38.29331235401168
+          },
+          "relative_peak_z": 0.9968125347997289,
+          "phase_device_at_target_deg": -51.18851285975562,
+          "relative_outlet_transfer_same_pressure_dB": -52.35311154965765,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -48.47142039327266
+        }
+      ]
+    },
+    {
+      "diameter_mm": 4.5,
+      "length_mm": 270.0,
+      "acoustic_mass_relative": 1.2,
+      "peaks_found": 7,
+      "max_abs_cents": 24.31811203829489,
+      "min_relative_peak_z": 0.594906541738876,
+      "max_relative_peak_z": 1.0161715400392817,
+      "worst_equal_pressure_dB": -27.767827541964188,
+      "worst_equal_flow_dB": -32.45816635362884,
+      "estimated_total_Pa_0p2_Lps": 772.5328030810251,
+      "estimated_total_Pa_0p4_Lps": 2122.69727473772,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 229.75,
+            "cents": -24.31811203829489,
+            "z_MPa_s_m3": 43.66452079323113,
+            "q_3dB": 19.821711410793046
+          },
+          "relative_peak_z": 0.6303782347930099,
+          "phase_device_at_target_deg": -18.125141976313177,
+          "relative_outlet_transfer_same_pressure_dB": -27.767827541964188,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -32.45816635362884
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 345.75,
+            "cents": -18.675845069930702,
+            "z_MPa_s_m3": 48.982654717453514,
+            "q_3dB": 25.242674673240966
+          },
+          "relative_peak_z": 0.6479291874246061,
+          "phase_device_at_target_deg": -12.710439220558206,
+          "relative_outlet_transfer_same_pressure_dB": -35.68889971243347,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -38.6952411384881
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 464.75,
+            "cents": -4.6501076817583415,
+            "z_MPa_s_m3": 58.69830028896441,
+            "q_3dB": 28.76147653912555
+          },
+          "relative_peak_z": 0.6332835052413448,
+          "phase_device_at_target_deg": 8.753786539907617,
+          "relative_outlet_transfer_same_pressure_dB": -40.08587151359105,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -43.63268476216166
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 579.75,
+            "cents": -8.192561874766824,
+            "z_MPa_s_m3": 64.55971872492798,
+            "q_3dB": 27.03112461816873
+          },
+          "relative_peak_z": 0.594906541738876,
+          "phase_device_at_target_deg": 8.878214919931336,
+          "relative_outlet_transfer_same_pressure_dB": -35.814711223228386,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -40.46025035240049
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 707.25,
+            "cents": 20.313379224979528,
+            "z_MPa_s_m3": 107.28958673061159,
+            "q_3dB": 33.882690341641066
+          },
+          "relative_peak_z": 0.8700849584740245,
+          "phase_device_at_target_deg": 39.262823418462105,
+          "relative_outlet_transfer_same_pressure_dB": -43.393093754270055,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -46.46624101735493
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 813.75,
+            "cents": -3.7190863906638736,
+            "z_MPa_s_m3": 141.03334848391938,
+            "q_3dB": 37.46372956657905
+          },
+          "relative_peak_z": 0.993744544174085,
+          "phase_device_at_target_deg": -11.854996303814008,
+          "relative_outlet_transfer_same_pressure_dB": -52.6272151564413,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -48.607642982615985
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 920.5,
+            "cents": -21.494679965248537,
+            "z_MPa_s_m3": 115.15526345222052,
+            "q_3dB": 38.695611046239
+          },
+          "relative_peak_z": 1.0161715400392817,
+          "phase_device_at_target_deg": -53.78039050825506,
+          "relative_outlet_transfer_same_pressure_dB": -55.682142802163995,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -52.06215403546018
+        }
+      ]
+    },
+    {
+      "diameter_mm": 5,
+      "length_mm": 166.6666666666667,
+      "acoustic_mass_relative": 0.6,
+      "peaks_found": 7,
+      "max_abs_cents": 29.50639395972731,
+      "min_relative_peak_z": 0.5515835407866206,
+      "max_relative_peak_z": 0.9902200943729635,
+      "worst_equal_pressure_dB": -23.211096084552445,
+      "worst_equal_flow_dB": -28.356187982989013,
+      "estimated_total_Pa_0p2_Lps": 593.6991430740043,
+      "estimated_total_Pa_0p4_Lps": 1519.3939363924414,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 235.5,
+            "cents": 18.476525950203722,
+            "z_MPa_s_m3": 38.20663477347031,
+            "q_3dB": 18.180799121529837
+          },
+          "relative_peak_z": 0.5515835407866206,
+          "phase_device_at_target_deg": 31.9371695866831,
+          "relative_outlet_transfer_same_pressure_dB": -23.211096084552445,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -28.356187982989013
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 349.25,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 48.02018467387093,
+            "q_3dB": 25.038619365811503
+          },
+          "relative_peak_z": 0.6351978963817632,
+          "phase_device_at_target_deg": 13.084627915069275,
+          "relative_outlet_transfer_same_pressure_dB": -32.92710387989322,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -34.869594190006005
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 467.75,
+            "cents": 6.489238303804472,
+            "z_MPa_s_m3": 60.57189726499633,
+            "q_3dB": 29.553038884487187
+          },
+          "relative_peak_z": 0.6534973454130363,
+          "phase_device_at_target_deg": 27.8585783747046,
+          "relative_outlet_transfer_same_pressure_dB": -40.85986854428412,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -44.21578407186438
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 586.75,
+            "cents": 12.585464377833352,
+            "z_MPa_s_m3": 83.15550187011185,
+            "q_3dB": 33.26348764507921
+          },
+          "relative_peak_z": 0.7662634382731206,
+          "phase_device_at_target_deg": 36.84800995783767,
+          "relative_outlet_transfer_same_pressure_dB": -45.15449014174255,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -48.137245779694354
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 702.25,
+            "cents": 8.030716501154266,
+            "z_MPa_s_m3": 118.17503171378111,
+            "q_3dB": 36.04941783339894
+          },
+          "relative_peak_z": 0.9583625093041276,
+          "phase_device_at_target_deg": 23.888322001490472,
+          "relative_outlet_transfer_same_pressure_dB": -48.748111475241956,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -49.53203606381482
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 810.75,
+            "cents": -10.113309907293567,
+            "z_MPa_s_m3": 140.53315458607136,
+            "q_3dB": 37.28521264225955
+          },
+          "relative_peak_z": 0.9902200943729635,
+          "phase_device_at_target_deg": -24.729890486651307,
+          "relative_outlet_transfer_same_pressure_dB": -48.285610644644734,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -44.909818000335704
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 916.25,
+            "cents": -29.50639395972731,
+            "z_MPa_s_m3": 108.72993459898096,
+            "q_3dB": 36.88539037831144
+          },
+          "relative_peak_z": 0.9594721229191572,
+          "phase_device_at_target_deg": -58.49672743979467,
+          "relative_outlet_transfer_same_pressure_dB": -43.29568161030622,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -41.19559989948789
+        }
+      ]
+    },
+    {
+      "diameter_mm": 5,
+      "length_mm": 222.22222222222229,
+      "acoustic_mass_relative": 0.8,
+      "peaks_found": 7,
+      "max_abs_cents": 17.737252447826123,
+      "min_relative_peak_z": 0.5963248534222297,
+      "max_relative_peak_z": 0.9879968058988118,
+      "worst_equal_pressure_dB": -24.984177641430584,
+      "worst_equal_flow_dB": -28.902293719139607,
+      "estimated_total_Pa_0p2_Lps": 622.9483194380336,
+      "estimated_total_Pa_0p4_Lps": 1614.721532641429,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 232.25,
+            "cents": -5.581629925952817,
+            "z_MPa_s_m3": 41.305739196920925,
+            "q_3dB": 19.203842315907806
+          },
+          "relative_peak_z": 0.5963248534222297,
+          "phase_device_at_target_deg": 5.499591370726662,
+          "relative_outlet_transfer_same_pressure_dB": -24.984177641430584,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -28.902293719139607
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 347.25,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 48.74321275511662,
+            "q_3dB": 25.26852821972797
+          },
+          "relative_peak_z": 0.6447619144993799,
+          "phase_device_at_target_deg": -2.9282784333614695,
+          "relative_outlet_transfer_same_pressure_dB": -33.93672424952306,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -36.25013031547386
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 466.0,
+            "cents": 0.0,
+            "z_MPa_s_m3": 60.172969273346965,
+            "q_3dB": 29.385921001970335
+          },
+          "relative_peak_z": 0.6491933959690676,
+          "phase_device_at_target_deg": 17.224876512965796,
+          "relative_outlet_transfer_same_pressure_dB": -40.49401282862423,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -43.710626775347315
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 584.75,
+            "cents": 6.67428817294209,
+            "z_MPa_s_m3": 80.66854276639512,
+            "q_3dB": 32.591594559469314
+          },
+          "relative_peak_z": 0.7433465441314047,
+          "phase_device_at_target_deg": 26.95334577480334,
+          "relative_outlet_transfer_same_pressure_dB": -42.25551770052242,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -44.90454814383505
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 697.25,
+            "cents": -4.339711616549236,
+            "z_MPa_s_m3": 101.30813667697012,
+            "q_3dB": 32.69901444869259
+          },
+          "relative_peak_z": 0.8215772711939485,
+          "phase_device_at_target_deg": 2.6406183926266342,
+          "relative_outlet_transfer_same_pressure_dB": -39.96738637106306,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -41.76304664575007
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 820.0,
+            "cents": 9.526839352274118,
+            "z_MPa_s_m3": 113.91893466250663,
+            "q_3dB": 33.05498196417487
+          },
+          "relative_peak_z": 0.8026918527847178,
+          "phase_device_at_target_deg": 7.922380649399037,
+          "relative_outlet_transfer_same_pressure_dB": -39.647697069605016,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -37.8929800919602
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 922.5,
+            "cents": -17.737252447826123,
+            "z_MPa_s_m3": 111.9624275925224,
+            "q_3dB": 38.19876668130731
+          },
+          "relative_peak_z": 0.9879968058988118,
+          "phase_device_at_target_deg": -50.0321121300374,
+          "relative_outlet_transfer_same_pressure_dB": -49.85495822657762,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -45.87621426022882
+        }
+      ]
+    },
+    {
+      "diameter_mm": 5,
+      "length_mm": 277.7777777777778,
+      "acoustic_mass_relative": 1.0,
+      "peaks_found": 7,
+      "max_abs_cents": 21.494679965248537,
+      "min_relative_peak_z": 0.536722721598878,
+      "max_relative_peak_z": 1.0154729941026608,
+      "worst_equal_pressure_dB": -26.020988186579142,
+      "worst_equal_flow_dB": -30.578168467459747,
+      "estimated_total_Pa_0p2_Lps": 652.197495802063,
+      "estimated_total_Pa_0p4_Lps": 1710.0491288904163,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 230.25,
+            "cents": -20.554558275533534,
+            "z_MPa_s_m3": 42.8835486593866,
+            "q_3dB": 19.675831672810542
+          },
+          "relative_peak_z": 0.6191034554936626,
+          "phase_device_at_target_deg": -14.69689842438373,
+          "relative_outlet_transfer_same_pressure_dB": -26.020988186579142,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -30.578168467459747
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 345.5,
+            "cents": -19.92809398461342,
+            "z_MPa_s_m3": 48.646370658006006,
+            "q_3dB": 25.170429787766448
+          },
+          "relative_peak_z": 0.6434809136705902,
+          "phase_device_at_target_deg": -14.863611986241722,
+          "relative_outlet_transfer_same_pressure_dB": -33.76584418512018,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -37.061241711295274
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 463.75,
+            "cents": -8.379207775337548,
+            "z_MPa_s_m3": 58.002592810723186,
+            "q_3dB": 28.569476061346165
+          },
+          "relative_peak_z": 0.625777664897173,
+          "phase_device_at_target_deg": 3.100850514733247,
+          "relative_outlet_transfer_same_pressure_dB": -37.79406686456686,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -41.661920560808774
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 576.0,
+            "cents": -19.427085719196313,
+            "z_MPa_s_m3": 58.245565494068316,
+            "q_3dB": 25.30645991676183
+          },
+          "relative_peak_z": 0.536722721598878,
+          "phase_device_at_target_deg": 0.17282509278468397,
+          "relative_outlet_transfer_same_pressure_dB": -31.907966304506303,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -38.56947410274357
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 707.25,
+            "cents": 20.313379224979528,
+            "z_MPa_s_m3": 109.72138157768036,
+            "q_3dB": 34.626666064065425
+          },
+          "relative_peak_z": 0.8898060533445062,
+          "phase_device_at_target_deg": 40.41032529009179,
+          "relative_outlet_transfer_same_pressure_dB": -42.99069359611827,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -45.965158163507965
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 813.75,
+            "cents": -3.7190863906638736,
+            "z_MPa_s_m3": 141.1218964620204,
+            "q_3dB": 37.53457234073825
+          },
+          "relative_peak_z": 0.994368468026716,
+          "phase_device_at_target_deg": -11.959589968700904,
+          "relative_outlet_transfer_same_pressure_dB": -51.32664108352302,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -47.304799127572785
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 920.5,
+            "cents": -21.494679965248537,
+            "z_MPa_s_m3": 115.07610236750648,
+            "q_3dB": 38.70172065549488
+          },
+          "relative_peak_z": 1.0154729941026608,
+          "phase_device_at_target_deg": -54.070557520202456,
+          "relative_outlet_transfer_same_pressure_dB": -53.824575879048794,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -50.256983423137314
+        }
+      ]
+    },
+    {
+      "diameter_mm": 5,
+      "length_mm": 333.3333333333334,
+      "acoustic_mass_relative": 1.2,
+      "peaks_found": 7,
+      "max_abs_cents": 33.76294751545255,
+      "min_relative_peak_z": 0.5139882607924459,
+      "max_relative_peak_z": 0.9981597070685985,
+      "worst_equal_pressure_dB": -26.48009436566289,
+      "worst_equal_flow_dB": -32.313341199504535,
+      "estimated_total_Pa_0p2_Lps": 681.4466721660923,
+      "estimated_total_Pa_0p4_Lps": 1805.3767251394038,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 228.5,
+            "cents": -33.76294751545255,
+            "z_MPa_s_m3": 43.61823761012293,
+            "q_3dB": 19.83900280018679
+          },
+          "relative_peak_z": 0.6297100513173112,
+          "phase_device_at_target_deg": -27.70873303979002,
+          "relative_outlet_transfer_same_pressure_dB": -26.48009436566289,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -32.313341199504535
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 343.75,
+            "cents": -28.719290491262605,
+            "z_MPa_s_m3": 47.629764542516384,
+            "q_3dB": 24.72385114731619
+          },
+          "relative_peak_z": 0.6300335254442969,
+          "phase_device_at_target_deg": -24.506660400797482,
+          "relative_outlet_transfer_same_pressure_dB": -32.37756084771206,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -37.21790644425422
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 458.25,
+            "cents": -29.034088937273385,
+            "z_MPa_s_m3": 47.6409649506024,
+            "q_3dB": 24.506978993753446
+          },
+          "relative_peak_z": 0.5139882607924459,
+          "phase_device_at_target_deg": -13.941420791020793,
+          "relative_outlet_transfer_same_pressure_dB": -30.684375369958104,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -38.97449750018987
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 592.0,
+            "cents": 28.006951304768744,
+            "z_MPa_s_m3": 73.52924381194384,
+            "q_3dB": 30.971913766379178
+          },
+          "relative_peak_z": 0.6775591501446239,
+          "phase_device_at_target_deg": 50.88833086679551,
+          "relative_outlet_transfer_same_pressure_dB": -38.35634321059674,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -44.05355092873752
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 704.25,
+            "cents": 12.9542435993933,
+            "z_MPa_s_m3": 117.50545161792681,
+            "q_3dB": 35.99368693635707
+          },
+          "relative_peak_z": 0.9529324243569348,
+          "phase_device_at_target_deg": 32.390267624966576,
+          "relative_outlet_transfer_same_pressure_dB": -49.458603019939474,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -50.88749714111253
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 812.5,
+            "cents": -6.38047669044616,
+            "z_MPa_s_m3": 141.65995339034703,
+            "q_3dB": 37.5829788809541
+          },
+          "relative_peak_z": 0.9981597070685985,
+          "phase_device_at_target_deg": -18.387680363583947,
+          "relative_outlet_transfer_same_pressure_dB": -52.240955271754,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -48.419781309081614
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 918.5,
+            "cents": -25.260280251516985,
+            "z_MPa_s_m3": 112.36301143247113,
+            "q_3dB": 38.041929079416136
+          },
+          "relative_peak_z": 0.9915317020499064,
+          "phase_device_at_target_deg": -56.61187276630871,
+          "relative_outlet_transfer_same_pressure_dB": -48.47435651859644,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -45.61939931795975
+        }
+      ]
+    }
+  ],
+  "feasible_sorted": [
+    {
+      "diameter_mm": 5,
+      "length_mm": 222.22222222222229,
+      "acoustic_mass_relative": 0.8,
+      "peaks_found": 7,
+      "max_abs_cents": 17.737252447826123,
+      "min_relative_peak_z": 0.5963248534222297,
+      "max_relative_peak_z": 0.9879968058988118,
+      "worst_equal_pressure_dB": -24.984177641430584,
+      "worst_equal_flow_dB": -28.902293719139607,
+      "estimated_total_Pa_0p2_Lps": 622.9483194380336,
+      "estimated_total_Pa_0p4_Lps": 1614.721532641429,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 232.25,
+            "cents": -5.581629925952817,
+            "z_MPa_s_m3": 41.305739196920925,
+            "q_3dB": 19.203842315907806
+          },
+          "relative_peak_z": 0.5963248534222297,
+          "phase_device_at_target_deg": 5.499591370726662,
+          "relative_outlet_transfer_same_pressure_dB": -24.984177641430584,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -28.902293719139607
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 347.25,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 48.74321275511662,
+            "q_3dB": 25.26852821972797
+          },
+          "relative_peak_z": 0.6447619144993799,
+          "phase_device_at_target_deg": -2.9282784333614695,
+          "relative_outlet_transfer_same_pressure_dB": -33.93672424952306,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -36.25013031547386
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 466.0,
+            "cents": 0.0,
+            "z_MPa_s_m3": 60.172969273346965,
+            "q_3dB": 29.385921001970335
+          },
+          "relative_peak_z": 0.6491933959690676,
+          "phase_device_at_target_deg": 17.224876512965796,
+          "relative_outlet_transfer_same_pressure_dB": -40.49401282862423,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -43.710626775347315
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 584.75,
+            "cents": 6.67428817294209,
+            "z_MPa_s_m3": 80.66854276639512,
+            "q_3dB": 32.591594559469314
+          },
+          "relative_peak_z": 0.7433465441314047,
+          "phase_device_at_target_deg": 26.95334577480334,
+          "relative_outlet_transfer_same_pressure_dB": -42.25551770052242,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -44.90454814383505
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 697.25,
+            "cents": -4.339711616549236,
+            "z_MPa_s_m3": 101.30813667697012,
+            "q_3dB": 32.69901444869259
+          },
+          "relative_peak_z": 0.8215772711939485,
+          "phase_device_at_target_deg": 2.6406183926266342,
+          "relative_outlet_transfer_same_pressure_dB": -39.96738637106306,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -41.76304664575007
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 820.0,
+            "cents": 9.526839352274118,
+            "z_MPa_s_m3": 113.91893466250663,
+            "q_3dB": 33.05498196417487
+          },
+          "relative_peak_z": 0.8026918527847178,
+          "phase_device_at_target_deg": 7.922380649399037,
+          "relative_outlet_transfer_same_pressure_dB": -39.647697069605016,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -37.8929800919602
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 922.5,
+            "cents": -17.737252447826123,
+            "z_MPa_s_m3": 111.9624275925224,
+            "q_3dB": 38.19876668130731
+          },
+          "relative_peak_z": 0.9879968058988118,
+          "phase_device_at_target_deg": -50.0321121300374,
+          "relative_outlet_transfer_same_pressure_dB": -49.85495822657762,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -45.87621426022882
+        }
+      ]
+    },
+    {
+      "diameter_mm": 5,
+      "length_mm": 277.7777777777778,
+      "acoustic_mass_relative": 1.0,
+      "peaks_found": 7,
+      "max_abs_cents": 21.494679965248537,
+      "min_relative_peak_z": 0.536722721598878,
+      "max_relative_peak_z": 1.0154729941026608,
+      "worst_equal_pressure_dB": -26.020988186579142,
+      "worst_equal_flow_dB": -30.578168467459747,
+      "estimated_total_Pa_0p2_Lps": 652.197495802063,
+      "estimated_total_Pa_0p4_Lps": 1710.0491288904163,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 230.25,
+            "cents": -20.554558275533534,
+            "z_MPa_s_m3": 42.8835486593866,
+            "q_3dB": 19.675831672810542
+          },
+          "relative_peak_z": 0.6191034554936626,
+          "phase_device_at_target_deg": -14.69689842438373,
+          "relative_outlet_transfer_same_pressure_dB": -26.020988186579142,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -30.578168467459747
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 345.5,
+            "cents": -19.92809398461342,
+            "z_MPa_s_m3": 48.646370658006006,
+            "q_3dB": 25.170429787766448
+          },
+          "relative_peak_z": 0.6434809136705902,
+          "phase_device_at_target_deg": -14.863611986241722,
+          "relative_outlet_transfer_same_pressure_dB": -33.76584418512018,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -37.061241711295274
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 463.75,
+            "cents": -8.379207775337548,
+            "z_MPa_s_m3": 58.002592810723186,
+            "q_3dB": 28.569476061346165
+          },
+          "relative_peak_z": 0.625777664897173,
+          "phase_device_at_target_deg": 3.100850514733247,
+          "relative_outlet_transfer_same_pressure_dB": -37.79406686456686,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -41.661920560808774
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 576.0,
+            "cents": -19.427085719196313,
+            "z_MPa_s_m3": 58.245565494068316,
+            "q_3dB": 25.30645991676183
+          },
+          "relative_peak_z": 0.536722721598878,
+          "phase_device_at_target_deg": 0.17282509278468397,
+          "relative_outlet_transfer_same_pressure_dB": -31.907966304506303,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -38.56947410274357
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 707.25,
+            "cents": 20.313379224979528,
+            "z_MPa_s_m3": 109.72138157768036,
+            "q_3dB": 34.626666064065425
+          },
+          "relative_peak_z": 0.8898060533445062,
+          "phase_device_at_target_deg": 40.41032529009179,
+          "relative_outlet_transfer_same_pressure_dB": -42.99069359611827,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -45.965158163507965
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 813.75,
+            "cents": -3.7190863906638736,
+            "z_MPa_s_m3": 141.1218964620204,
+            "q_3dB": 37.53457234073825
+          },
+          "relative_peak_z": 0.994368468026716,
+          "phase_device_at_target_deg": -11.959589968700904,
+          "relative_outlet_transfer_same_pressure_dB": -51.32664108352302,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -47.304799127572785
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 920.5,
+            "cents": -21.494679965248537,
+            "z_MPa_s_m3": 115.07610236750648,
+            "q_3dB": 38.70172065549488
+          },
+          "relative_peak_z": 1.0154729941026608,
+          "phase_device_at_target_deg": -54.070557520202456,
+          "relative_outlet_transfer_same_pressure_dB": -53.824575879048794,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -50.256983423137314
+        }
+      ]
+    },
+    {
+      "diameter_mm": 4.5,
+      "length_mm": 135.0,
+      "acoustic_mass_relative": 0.6,
+      "peaks_found": 7,
+      "max_abs_cents": 23.84722014118079,
+      "min_relative_peak_z": 0.533365683005743,
+      "max_relative_peak_z": 1.0200980722526782,
+      "worst_equal_pressure_dB": -23.590638788843577,
+      "worst_equal_flow_dB": -29.173464437741963,
+      "estimated_total_Pa_0p2_Lps": 655.2851635305464,
+      "estimated_total_Pa_0p4_Lps": 1742.2260311879022,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 236.0,
+            "cents": 22.14828564907329,
+            "z_MPa_s_m3": 36.944735193224716,
+            "q_3dB": 17.516686832833916
+          },
+          "relative_peak_z": 0.533365683005743,
+          "phase_device_at_target_deg": 34.34558986538115,
+          "relative_outlet_transfer_same_pressure_dB": -23.590638788843577,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -29.173464437741963
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 349.75,
+            "cents": 1.2379221471802502,
+            "z_MPa_s_m3": 47.58136455204058,
+            "q_3dB": 24.762212383903996
+          },
+          "relative_peak_z": 0.6293933035804303,
+          "phase_device_at_target_deg": 18.39132042251702,
+          "relative_outlet_transfer_same_pressure_dB": -33.61050904617799,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -35.63544954852938
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 468.5,
+            "cents": 9.262911605887815,
+            "z_MPa_s_m3": 60.5775810955555,
+            "q_3dB": 29.513250976359235
+          },
+          "relative_peak_z": 0.6535586670547532,
+          "phase_device_at_target_deg": 32.18949899124835,
+          "relative_outlet_transfer_same_pressure_dB": -42.02773414645751,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -45.5672490584714
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 587.75,
+            "cents": 15.533500933654496,
+            "z_MPa_s_m3": 83.57041450404465,
+            "q_3dB": 33.347399228405145
+          },
+          "relative_peak_z": 0.7700867857884409,
+          "phase_device_at_target_deg": 40.312921875320306,
+          "relative_outlet_transfer_same_pressure_dB": -47.08010025566411,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -50.31532027220188
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 703.25,
+            "cents": 10.49423032711592,
+            "z_MPa_s_m3": 119.35516668857551,
+            "q_3dB": 36.23070560609195
+          },
+          "relative_peak_z": 0.9679330344764905,
+          "phase_device_at_target_deg": 28.41198159458648,
+          "relative_outlet_transfer_same_pressure_dB": -51.87608507828428,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -52.85871632525665
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 812.25,
+            "cents": -6.913246058881167,
+            "z_MPa_s_m3": 143.0265499311626,
+            "q_3dB": 37.679695268492836
+          },
+          "relative_peak_z": 1.007788974693039,
+          "phase_device_at_target_deg": -19.020520684306266,
+          "relative_outlet_transfer_same_pressure_dB": -53.482735524176334,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -49.60751613915323
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 919.25,
+            "cents": -23.84722014118079,
+            "z_MPa_s_m3": 115.60022853308654,
+            "q_3dB": 38.61673059251982
+          },
+          "relative_peak_z": 1.0200980722526782,
+          "phase_device_at_target_deg": -55.77987573847816,
+          "relative_outlet_transfer_same_pressure_dB": -52.94293155109241,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -49.638128614611794
+        }
+      ]
+    },
+    {
+      "diameter_mm": 4.5,
+      "length_mm": 225.0,
+      "acoustic_mass_relative": 1.0,
+      "peaks_found": 7,
+      "max_abs_cents": 19.14533227255481,
+      "min_relative_peak_z": 0.6141087920995674,
+      "max_relative_peak_z": 0.9968125347997289,
+      "worst_equal_pressure_dB": -26.90835943416152,
+      "worst_equal_flow_dB": -30.93104874378301,
+      "estimated_total_Pa_0p2_Lps": 733.450256564199,
+      "estimated_total_Pa_0p4_Lps": 1995.8735268877806,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 231.25,
+            "cents": -13.051907100726886,
+            "z_MPa_s_m3": 42.537582425799435,
+            "q_3dB": 19.48815206050136
+          },
+          "relative_peak_z": 0.6141087920995674,
+          "phase_device_at_target_deg": -5.452362856444823,
+          "relative_outlet_transfer_same_pressure_dB": -26.90835943416152,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -30.93104874378301
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 347.0,
+            "cents": -12.428151356610607,
+            "z_MPa_s_m3": 49.082664212945545,
+            "q_3dB": 25.337053730612823
+          },
+          "relative_peak_z": 0.6492520857346851,
+          "phase_device_at_target_deg": -4.78609763653341,
+          "relative_outlet_transfer_same_pressure_dB": -35.80845702979171,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -38.168058632466874
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 466.25,
+            "cents": 0.9285245859837402,
+            "z_MPa_s_m3": 60.29922825054702,
+            "q_3dB": 29.39694287428321
+          },
+          "relative_peak_z": 0.6505555772802096,
+          "phase_device_at_target_deg": 18.11194702570042,
+          "relative_outlet_transfer_same_pressure_dB": -42.220679924428936,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -45.42195115826007
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 585.0,
+            "cents": 7.414289914949293,
+            "z_MPa_s_m3": 80.5859160206158,
+            "q_3dB": 32.482344639635535
+          },
+          "relative_peak_z": 0.742585153088235,
+          "phase_device_at_target_deg": 28.5570728258967,
+          "relative_outlet_transfer_same_pressure_dB": -43.68546606607862,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -46.40881490433026
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 697.5,
+            "cents": -3.7190863906638736,
+            "z_MPa_s_m3": 97.50627582751345,
+            "q_3dB": 31.295948593556897
+          },
+          "relative_peak_z": 0.7907453699803733,
+          "phase_device_at_target_deg": 5.264418729373177,
+          "relative_outlet_transfer_same_pressure_dB": -40.57178870366645,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -42.66692832267222
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 817.5,
+            "cents": 4.240624408272518,
+            "z_MPa_s_m3": 123.13385659115065,
+            "q_3dB": 34.29907731762033
+          },
+          "relative_peak_z": 0.8676217327742314,
+          "phase_device_at_target_deg": 1.4024721109621916,
+          "relative_outlet_transfer_same_pressure_dB": -43.420988931081574,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -40.59477376868749
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 921.75,
+            "cents": -19.14533227255481,
+            "z_MPa_s_m3": 112.96144945458835,
+            "q_3dB": 38.29331235401168
+          },
+          "relative_peak_z": 0.9968125347997289,
+          "phase_device_at_target_deg": -51.18851285975562,
+          "relative_outlet_transfer_same_pressure_dB": -52.35311154965765,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -48.47142039327266
+        }
+      ]
+    },
+    {
+      "diameter_mm": 4,
+      "length_mm": 106.66666666666667,
+      "acoustic_mass_relative": 0.6,
+      "peaks_found": 7,
+      "max_abs_cents": 23.981249344985535,
+      "min_relative_peak_z": 0.5056846463989956,
+      "max_relative_peak_z": 1.024052107678958,
+      "worst_equal_pressure_dB": -23.94473481805988,
+      "worst_equal_flow_dB": -29.967758081107938,
+      "estimated_total_Pa_0p2_Lps": 755.1925203901419,
+      "estimated_total_Pa_0p4_Lps": 2110.1410985366247,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 236.25,
+            "cents": 23.981249344985535,
+            "z_MPa_s_m3": 35.027347929861484,
+            "q_3dB": 16.5078243159904
+          },
+          "relative_peak_z": 0.5056846463989956,
+          "phase_device_at_target_deg": 34.36707439718506,
+          "relative_outlet_transfer_same_pressure_dB": -23.94473481805988,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -29.967758081107938
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 350.25,
+            "cents": 3.7111140664578945,
+            "z_MPa_s_m3": 46.787195233984775,
+            "q_3dB": 24.30612050042793
+          },
+          "relative_peak_z": 0.6188882485993636,
+          "phase_device_at_target_deg": 21.548789306414342,
+          "relative_outlet_transfer_same_pressure_dB": -34.14609792108122,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -36.35715616984284
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 469.0,
+            "cents": 11.109561433315596,
+            "z_MPa_s_m3": 60.31964910466474,
+            "q_3dB": 29.351443550057514
+          },
+          "relative_peak_z": 0.6507758935417033,
+          "phase_device_at_target_deg": 34.74845385533427,
+          "relative_outlet_transfer_same_pressure_dB": -42.87409997285239,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -46.58691461091554
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 588.25,
+            "cents": 17.005638819185997,
+            "z_MPa_s_m3": 83.6182204379316,
+            "q_3dB": 33.318223443798374
+          },
+          "relative_peak_z": 0.7705273091265995,
+          "phase_device_at_target_deg": 42.22673230678873,
+          "relative_outlet_transfer_same_pressure_dB": -48.3960161156245,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -51.810668573133434
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 703.75,
+            "cents": 11.724673910586432,
+            "z_MPa_s_m3": 119.68815940740119,
+            "q_3dB": 36.261878876399436
+          },
+          "relative_peak_z": 0.9706335011737764,
+          "phase_device_at_target_deg": 30.662903523394647,
+          "relative_outlet_transfer_same_pressure_dB": -53.87006943085783,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -54.99807551814756
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 812.75,
+            "cents": -5.847871225834207,
+            "z_MPa_s_m3": 143.48310696261387,
+            "q_3dB": 37.75027057885321
+          },
+          "relative_peak_z": 1.011005951840545,
+          "phase_device_at_target_deg": -16.359052518351838,
+          "relative_outlet_transfer_same_pressure_dB": -56.449820361323184,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -52.42850361722702
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 920.25,
+            "cents": -21.964932324262797,
+            "z_MPa_s_m3": 116.04831035123611,
+            "q_3dB": 38.81268854555998
+          },
+          "relative_peak_z": 1.024052107678958,
+          "phase_device_at_target_deg": -54.477535379972146,
+          "relative_outlet_transfer_same_pressure_dB": -57.357278377798664,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -53.79511568519638
+        }
+      ]
+    },
+    {
+      "diameter_mm": 4.5,
+      "length_mm": 270.0,
+      "acoustic_mass_relative": 1.2,
+      "peaks_found": 7,
+      "max_abs_cents": 24.31811203829489,
+      "min_relative_peak_z": 0.594906541738876,
+      "max_relative_peak_z": 1.0161715400392817,
+      "worst_equal_pressure_dB": -27.767827541964188,
+      "worst_equal_flow_dB": -32.45816635362884,
+      "estimated_total_Pa_0p2_Lps": 772.5328030810251,
+      "estimated_total_Pa_0p4_Lps": 2122.69727473772,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 229.75,
+            "cents": -24.31811203829489,
+            "z_MPa_s_m3": 43.66452079323113,
+            "q_3dB": 19.821711410793046
+          },
+          "relative_peak_z": 0.6303782347930099,
+          "phase_device_at_target_deg": -18.125141976313177,
+          "relative_outlet_transfer_same_pressure_dB": -27.767827541964188,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -32.45816635362884
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 345.75,
+            "cents": -18.675845069930702,
+            "z_MPa_s_m3": 48.982654717453514,
+            "q_3dB": 25.242674673240966
+          },
+          "relative_peak_z": 0.6479291874246061,
+          "phase_device_at_target_deg": -12.710439220558206,
+          "relative_outlet_transfer_same_pressure_dB": -35.68889971243347,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -38.6952411384881
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 464.75,
+            "cents": -4.6501076817583415,
+            "z_MPa_s_m3": 58.69830028896441,
+            "q_3dB": 28.76147653912555
+          },
+          "relative_peak_z": 0.6332835052413448,
+          "phase_device_at_target_deg": 8.753786539907617,
+          "relative_outlet_transfer_same_pressure_dB": -40.08587151359105,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -43.63268476216166
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 579.75,
+            "cents": -8.192561874766824,
+            "z_MPa_s_m3": 64.55971872492798,
+            "q_3dB": 27.03112461816873
+          },
+          "relative_peak_z": 0.594906541738876,
+          "phase_device_at_target_deg": 8.878214919931336,
+          "relative_outlet_transfer_same_pressure_dB": -35.814711223228386,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -40.46025035240049
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 707.25,
+            "cents": 20.313379224979528,
+            "z_MPa_s_m3": 107.28958673061159,
+            "q_3dB": 33.882690341641066
+          },
+          "relative_peak_z": 0.8700849584740245,
+          "phase_device_at_target_deg": 39.262823418462105,
+          "relative_outlet_transfer_same_pressure_dB": -43.393093754270055,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -46.46624101735493
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 813.75,
+            "cents": -3.7190863906638736,
+            "z_MPa_s_m3": 141.03334848391938,
+            "q_3dB": 37.46372956657905
+          },
+          "relative_peak_z": 0.993744544174085,
+          "phase_device_at_target_deg": -11.854996303814008,
+          "relative_outlet_transfer_same_pressure_dB": -52.6272151564413,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -48.607642982615985
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 920.5,
+            "cents": -21.494679965248537,
+            "z_MPa_s_m3": 115.15526345222052,
+            "q_3dB": 38.695611046239
+          },
+          "relative_peak_z": 1.0161715400392817,
+          "phase_device_at_target_deg": -53.78039050825506,
+          "relative_outlet_transfer_same_pressure_dB": -55.682142802163995,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -52.06215403546018
+        }
+      ]
+    },
+    {
+      "diameter_mm": 4,
+      "length_mm": 142.22222222222223,
+      "acoustic_mass_relative": 0.8,
+      "peaks_found": 7,
+      "max_abs_cents": 23.84722014118079,
+      "min_relative_peak_z": 0.5663629571044597,
+      "max_relative_peak_z": 1.016570954915162,
+      "worst_equal_pressure_dB": -26.05553552394108,
+      "worst_equal_flow_dB": -30.40099969915904,
+      "estimated_total_Pa_0p2_Lps": 808.8613093385195,
+      "estimated_total_Pa_0p4_Lps": 2284.7383627495487,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 233.5,
+            "cents": 3.7111140664578945,
+            "z_MPa_s_m3": 39.23036322014488,
+            "q_3dB": 18.14706421599838
+          },
+          "relative_peak_z": 0.5663629571044597,
+          "phase_device_at_target_deg": 16.387944794019155,
+          "relative_outlet_transfer_same_pressure_dB": -26.05553552394108,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -30.40099969915904
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 348.75,
+            "cents": -3.7190863906638736,
+            "z_MPa_s_m3": 48.32668273600181,
+            "q_3dB": 24.9788563278061
+          },
+          "relative_peak_z": 0.6392521690929748,
+          "phase_device_at_target_deg": 10.3476784198873,
+          "relative_outlet_transfer_same_pressure_dB": -36.04626093313539,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -37.962042194328674
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 468.0,
+            "cents": 7.414289914949293,
+            "z_MPa_s_m3": 60.82824998225725,
+            "q_3dB": 29.56722368916947
+          },
+          "relative_peak_z": 0.656263080478037,
+          "phase_device_at_target_deg": 29.744090607127895,
+          "relative_outlet_transfer_same_pressure_dB": -44.35274216308861,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -47.74657810082074
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 587.5,
+            "cents": 14.796962292863297,
+            "z_MPa_s_m3": 83.67005645736863,
+            "q_3dB": 33.356336191290254
+          },
+          "relative_peak_z": 0.7710049689998122,
+          "phase_device_at_target_deg": 39.61176772592085,
+          "relative_outlet_transfer_same_pressure_dB": -49.21462470969011,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -52.37792113876702
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 703.25,
+            "cents": 10.49423032711592,
+            "z_MPa_s_m3": 119.35447636507628,
+            "q_3dB": 36.215900898092485
+          },
+          "relative_peak_z": 0.9679274361690362,
+          "phase_device_at_target_deg": 28.139518858116563,
+          "relative_outlet_transfer_same_pressure_dB": -53.73903881544741,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -54.70249586771283
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 812.25,
+            "cents": -6.913246058881167,
+            "z_MPa_s_m3": 142.8812418251639,
+            "q_3dB": 37.633279168952036
+          },
+          "relative_peak_z": 1.00676510949298,
+          "phase_device_at_target_deg": -19.052671989740173,
+          "relative_outlet_transfer_same_pressure_dB": -54.95095716792975,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -51.08658660110477
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 919.25,
+            "cents": -23.84722014118079,
+            "z_MPa_s_m3": 115.20052620899578,
+            "q_3dB": 38.484956511749104
+          },
+          "relative_peak_z": 1.016570954915162,
+          "phase_device_at_target_deg": -55.70580768262093,
+          "relative_outlet_transfer_same_pressure_dB": -53.769236070640396,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -50.48226394330602
+        }
+      ]
+    },
+    {
+      "diameter_mm": 4,
+      "length_mm": 213.33333333333334,
+      "acoustic_mass_relative": 1.2,
+      "peaks_found": 7,
+      "max_abs_cents": 18.675845069930702,
+      "min_relative_peak_z": 0.6229687288234028,
+      "max_relative_peak_z": 0.9846272685979874,
+      "worst_equal_pressure_dB": -28.70466550252367,
+      "worst_equal_flow_dB": -32.892422106729555,
+      "estimated_total_Pa_0p2_Lps": 916.1988872352744,
+      "estimated_total_Pa_0p4_Lps": 2633.9328911753964,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 230.75,
+            "cents": -16.79916841020727,
+            "z_MPa_s_m3": 43.15128523143589,
+            "q_3dB": 19.566151165359802
+          },
+          "relative_peak_z": 0.6229687288234028,
+          "phase_device_at_target_deg": -10.561466178131894,
+          "relative_outlet_transfer_same_pressure_dB": -28.70466550252367,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -32.892422106729555
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 347.0,
+            "cents": -12.428151356610607,
+            "z_MPa_s_m3": 49.3321479334999,
+            "q_3dB": 25.37450003897321
+          },
+          "relative_peak_z": 0.6525521882968447,
+          "phase_device_at_target_deg": -3.96917189129328,
+          "relative_outlet_transfer_same_pressure_dB": -37.79886440438568,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -40.0579117981356
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 466.75,
+            "cents": 2.7840810863061107,
+            "z_MPa_s_m3": 60.644419642292476,
+            "q_3dB": 29.495986937233702
+          },
+          "relative_peak_z": 0.6542797739514513,
+          "phase_device_at_target_deg": 21.056616697079214,
+          "relative_outlet_transfer_same_pressure_dB": -44.53918308503303,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -47.717880707471664
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 586.0,
+            "cents": 10.371137856726326,
+            "z_MPa_s_m3": 81.81394898934238,
+            "q_3dB": 32.79071394192367
+          },
+          "relative_peak_z": 0.7539012625911156,
+          "phase_device_at_target_deg": 32.75514031632125,
+          "relative_outlet_transfer_same_pressure_dB": -46.69917114329997,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -49.52386736175349
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 700.5,
+            "cents": 3.7111140664578945,
+            "z_MPa_s_m3": 108.92407269072278,
+            "q_3dB": 33.83753284861096
+          },
+          "relative_peak_z": 0.8833401278904237,
+          "phase_device_at_target_deg": 15.791024763843641,
+          "relative_outlet_transfer_same_pressure_dB": -45.838520772907934,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -46.97096447926866
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 818.25,
+            "cents": 5.828184399454679,
+            "z_MPa_s_m3": 103.09822824451233,
+            "q_3dB": 26.101490287365067
+          },
+          "relative_peak_z": 0.7264473469101558,
+          "phase_device_at_target_deg": -2.1692385779899825,
+          "relative_outlet_transfer_same_pressure_dB": -41.31546605457601,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -40.0559535305959
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 922.0,
+            "cents": -18.675845069930702,
+            "z_MPa_s_m3": 111.58058265758798,
+            "q_3dB": 37.85521295308888
+          },
+          "relative_peak_z": 0.9846272685979874,
+          "phase_device_at_target_deg": -50.62981288917055,
+          "relative_outlet_transfer_same_pressure_dB": -52.43800962423035,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -48.55671906835756
+        }
+      ]
+    },
+    {
+      "diameter_mm": 3.5,
+      "length_mm": 81.6666666666667,
+      "acoustic_mass_relative": 0.6,
+      "peaks_found": 7,
+      "max_abs_cents": 22.14828564907329,
+      "min_relative_peak_z": 0.4662951616201518,
+      "max_relative_peak_z": 1.0238126687330222,
+      "worst_equal_pressure_dB": -24.350507484077838,
+      "worst_equal_flow_dB": -30.870156522754797,
+      "estimated_total_Pa_0p2_Lps": 930.2798427522216,
+      "estimated_total_Pa_0p4_Lps": 2761.4637394241936,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 236.0,
+            "cents": 22.14828564907329,
+            "z_MPa_s_m3": 32.29894951406713,
+            "q_3dB": 15.041399281226617
+          },
+          "relative_peak_z": 0.4662951616201518,
+          "phase_device_at_target_deg": 31.710538930113323,
+          "relative_outlet_transfer_same_pressure_dB": -24.350507484077838,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -30.870156522754797
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 350.5,
+            "cents": 4.946386362223946,
+            "z_MPa_s_m3": 45.43514341435989,
+            "q_3dB": 23.51670431474467
+          },
+          "relative_peak_z": 0.6010036761543066,
+          "phase_device_at_target_deg": 22.83717209673963,
+          "relative_outlet_transfer_same_pressure_dB": -34.61058257650822,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -37.094302428778576
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 469.25,
+            "cents": 12.032148211912773,
+            "z_MPa_s_m3": 59.729865270494344,
+            "q_3dB": 29.015424682141884
+          },
+          "relative_peak_z": 0.6444128409149762,
+          "phase_device_at_target_deg": 36.064885579406315,
+          "relative_outlet_transfer_same_pressure_dB": -43.514679659236826,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -47.38639445164832
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 588.5,
+            "cents": 17.74123859616207,
+            "z_MPa_s_m3": 83.37340771547446,
+            "q_3dB": 33.18498012181691
+          },
+          "relative_peak_z": 0.7682714026114055,
+          "phase_device_at_target_deg": 43.248497082940695,
+          "relative_outlet_transfer_same_pressure_dB": -49.31933918515665,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -52.86250087983855
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 704.25,
+            "cents": 12.9542435993933,
+            "z_MPa_s_m3": 119.63951944440268,
+            "q_3dB": 36.22374515060893
+          },
+          "relative_peak_z": 0.9702390463019165,
+          "phase_device_at_target_deg": 31.8667434318582,
+          "relative_outlet_transfer_same_pressure_dB": -55.19174281655246,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -56.42141541399715
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 813.25,
+            "cents": -4.783151604903009,
+            "z_MPa_s_m3": 143.499160267708,
+            "q_3dB": 37.75561383286958
+          },
+          "relative_peak_z": 1.0111190661112104,
+          "phase_device_at_target_deg": -14.913306089077377,
+          "relative_outlet_transfer_same_pressure_dB": -58.30358884472898,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -54.22768580268092
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 920.5,
+            "cents": -21.494679965248537,
+            "z_MPa_s_m3": 116.02117649261724,
+            "q_3dB": 38.8362156193934
+          },
+          "relative_peak_z": 1.0238126687330222,
+          "phase_device_at_target_deg": -53.812525769306795,
+          "relative_outlet_transfer_same_pressure_dB": -59.909585324852756,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -56.24053497587038
+        }
+      ]
+    },
+    {
+      "diameter_mm": 3.5,
+      "length_mm": 108.88888888888893,
+      "acoustic_mass_relative": 0.8,
+      "peaks_found": 7,
+      "max_abs_cents": 21.964932324262797,
+      "min_relative_peak_z": 0.5361454248834965,
+      "max_relative_peak_z": 1.0242318192244242,
+      "worst_equal_pressure_dB": -26.5063153528633,
+      "worst_equal_flow_dB": -31.333224923212143,
+      "estimated_total_Pa_0p2_Lps": 1007.1430002605813,
+      "estimated_total_Pa_0p4_Lps": 3012.496261690131,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 233.75,
+            "cents": 5.5636921448625465,
+            "z_MPa_s_m3": 37.13728006600389,
+            "q_3dB": 17.079668641644403
+          },
+          "relative_peak_z": 0.5361454248834965,
+          "phase_device_at_target_deg": 17.279615377611453,
+          "relative_outlet_transfer_same_pressure_dB": -26.5063153528633,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -31.333224923212143
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 349.25,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 47.54076347014091,
+            "q_3dB": 24.532612422739167
+          },
+          "relative_peak_z": 0.6288562435505981,
+          "phase_device_at_target_deg": 13.451428911134641,
+          "relative_outlet_transfer_same_pressure_dB": -36.71933464847563,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -38.74749398875497
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 468.5,
+            "cents": 9.262911605887815,
+            "z_MPa_s_m3": 60.593525707862355,
+            "q_3dB": 29.421347944930606
+          },
+          "relative_peak_z": 0.6537306900932686,
+          "phase_device_at_target_deg": 32.210087396222946,
+          "relative_outlet_transfer_same_pressure_dB": -45.420905057385,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -48.95965909116893
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 588.0,
+            "cents": 16.269726353666194,
+            "z_MPa_s_m3": 83.75300742192893,
+            "q_3dB": 33.34366388289799
+          },
+          "relative_peak_z": 0.7717693476624691,
+          "phase_device_at_target_deg": 41.453436961238005,
+          "relative_outlet_transfer_same_pressure_dB": -50.882123898796216,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -54.20858395760075
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 703.75,
+            "cents": 11.724673910586432,
+            "z_MPa_s_m3": 119.78418305171922,
+            "q_3dB": 36.27631074958525
+          },
+          "relative_peak_z": 0.971412222866393,
+          "phase_device_at_target_deg": 30.33171556652214,
+          "relative_outlet_transfer_same_pressure_dB": -56.27887001255949,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -57.37446228870165
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 812.75,
+            "cents": -5.847871225834207,
+            "z_MPa_s_m3": 143.55768998691664,
+            "q_3dB": 37.75299525299867
+          },
+          "relative_peak_z": 1.0115314762947654,
+          "phase_device_at_target_deg": -16.431438606726438,
+          "relative_outlet_transfer_same_pressure_dB": -58.769033047702244,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -54.7462426564701
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 920.25,
+            "cents": -21.964932324262797,
+            "z_MPa_s_m3": 116.06867574186964,
+            "q_3dB": 38.80975552710143
+          },
+          "relative_peak_z": 1.0242318192244242,
+          "phase_device_at_target_deg": -54.42258967164323,
+          "relative_outlet_transfer_same_pressure_dB": -59.569355512623055,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -55.99716798973871
+        }
+      ]
+    },
+    {
+      "diameter_mm": 3.5,
+      "length_mm": 136.11111111111114,
+      "acoustic_mass_relative": 1.0,
+      "peaks_found": 7,
+      "max_abs_cents": 22.90582041756691,
+      "min_relative_peak_z": 0.5791793191330026,
+      "max_relative_peak_z": 1.019649405997993,
+      "worst_equal_pressure_dB": -28.144186501171266,
+      "worst_equal_flow_dB": -32.34117090096524,
+      "estimated_total_Pa_0p2_Lps": 1084.0061577689412,
+      "estimated_total_Pa_0p4_Lps": 3263.5287839560683,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 232.25,
+            "cents": -5.581629925952817,
+            "z_MPa_s_m3": 40.11811643781846,
+            "q_3dB": 18.27301900713987
+          },
+          "relative_peak_z": 0.5791793191330026,
+          "phase_device_at_target_deg": 4.4487408332654965,
+          "relative_outlet_transfer_same_pressure_dB": -28.144186501171266,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -32.34117090096524
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 348.5,
+            "cents": -4.9605594084160165,
+            "z_MPa_s_m3": 48.59338754289783,
+            "q_3dB": 25.02169130485562
+          },
+          "relative_peak_z": 0.6427800674849907,
+          "phase_device_at_target_deg": 6.744889416182005,
+          "relative_outlet_transfer_same_pressure_dB": -38.189488377014804,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -40.13008492232881
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 468.0,
+            "cents": 7.414289914949293,
+            "z_MPa_s_m3": 60.95547334087159,
+            "q_3dB": 29.58952304957219
+          },
+          "relative_peak_z": 0.6576356662956032,
+          "phase_device_at_target_deg": 29.22794866331122,
+          "relative_outlet_transfer_same_pressure_dB": -46.566227520555366,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -49.92236984325763
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 587.5,
+            "cents": 14.796962292863297,
+            "z_MPa_s_m3": 83.80624347400887,
+            "q_3dB": 33.371640781032816
+          },
+          "relative_peak_z": 0.7722599085921665,
+          "phase_device_at_target_deg": 39.921428595407335,
+          "relative_outlet_transfer_same_pressure_dB": -51.52900238358286,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -54.707350933374684
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 703.5,
+            "cents": 11.109561433315596,
+            "z_MPa_s_m3": 119.57612551891714,
+            "q_3dB": 36.24410762923386
+          },
+          "relative_peak_z": 0.9697249414134143,
+          "phase_device_at_target_deg": 28.868212167952574,
+          "relative_outlet_transfer_same_pressure_dB": -56.217009175822795,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -57.216319755543886
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 812.5,
+            "cents": -6.38047669044616,
+            "z_MPa_s_m3": 143.17793567233082,
+            "q_3dB": 37.67581553440321
+          },
+          "relative_peak_z": 1.0088556639262514,
+          "phase_device_at_target_deg": -17.978724567904848,
+          "relative_outlet_transfer_same_pressure_dB": -57.701055214066685,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -53.767847907041705
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 919.75,
+            "cents": -22.90582041756691,
+            "z_MPa_s_m3": 115.54938447898283,
+            "q_3dB": 38.6035851705188
+          },
+          "relative_peak_z": 1.019649405997993,
+          "phase_device_at_target_deg": -55.1011591241449,
+          "relative_outlet_transfer_same_pressure_dB": -57.006050916537916,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -53.58691590966123
+        }
+      ]
+    },
+    {
+      "diameter_mm": 3.5,
+      "length_mm": 163.3333333333334,
+      "acoustic_mass_relative": 1.2,
+      "peaks_found": 7,
+      "max_abs_cents": 24.78913205182932,
+      "min_relative_peak_z": 0.606719281850811,
+      "max_relative_peak_z": 0.9967284091243827,
+      "worst_equal_pressure_dB": -29.420542653731232,
+      "worst_equal_flow_dB": -33.55843303129952,
+      "estimated_total_Pa_0p2_Lps": 1160.8693152773012,
+      "estimated_total_Pa_0p4_Lps": 3514.561306222005,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 231.0,
+            "cents": -14.924523885867146,
+            "z_MPa_s_m3": 42.02573191114046,
+            "q_3dB": 18.98826668341356
+          },
+          "relative_peak_z": 0.606719281850811,
+          "phase_device_at_target_deg": -5.570600975134505,
+          "relative_outlet_transfer_same_pressure_dB": -29.420542653731232,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -33.55843303129952
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 347.75,
+            "cents": -8.69032899983669,
+            "z_MPa_s_m3": 49.17100533751538,
+            "q_3dB": 25.266545544614797
+          },
+          "relative_peak_z": 0.650420638018935,
+          "phase_device_at_target_deg": 1.698458699589531,
+          "relative_outlet_transfer_same_pressure_dB": -39.2043193818374,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -41.206640561363756
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 467.5,
+            "cents": 5.5636921448625465,
+            "z_MPa_s_m3": 61.06962105977077,
+            "q_3dB": 29.634842627248137
+          },
+          "relative_peak_z": 0.6588671818111106,
+          "phase_device_at_target_deg": 26.639166858748727,
+          "relative_outlet_transfer_same_pressure_dB": -47.13082158638018,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -50.37833342745384
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 587.25,
+            "cents": 14.060110164664978,
+            "z_MPa_s_m3": 83.61264604101099,
+            "q_3dB": 33.32274819805976
+          },
+          "relative_peak_z": 0.7704759420317636,
+          "phase_device_at_target_deg": 38.36464119710307,
+          "relative_outlet_transfer_same_pressure_dB": -51.3936297454123,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -54.454317658468185
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 703.0,
+            "cents": 9.878680436518701,
+            "z_MPa_s_m3": 118.87988575066196,
+            "q_3dB": 36.08979305133687
+          },
+          "relative_peak_z": 0.9640786548695829,
+          "phase_device_at_target_deg": 27.069607206039745,
+          "relative_outlet_transfer_same_pressure_dB": -54.998537401339725,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -55.92182316471312
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 812.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 141.4568219689628,
+            "q_3dB": 37.32328602524796
+          },
+          "relative_peak_z": 0.9967284091243827,
+          "phase_device_at_target_deg": -20.16175373474013,
+          "relative_outlet_transfer_same_pressure_dB": -54.6724433227464,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -50.95557295151867
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 918.75,
+            "cents": -24.78913205182932,
+            "z_MPa_s_m3": 110.77810106227005,
+            "q_3dB": 37.07135427923847
+          },
+          "relative_peak_z": 0.9775458818326682,
+          "phase_device_at_target_deg": -55.6315858198965,
+          "relative_outlet_transfer_same_pressure_dB": -50.38188148629331,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -47.46765710592995
+        }
+      ]
+    },
+    {
+      "diameter_mm": 3,
+      "length_mm": 100.0,
+      "acoustic_mass_relative": 1.0,
+      "peaks_found": 7,
+      "max_abs_cents": 21.964932324262797,
+      "min_relative_peak_z": 0.5436418064747064,
+      "max_relative_peak_z": 1.024738270525719,
+      "worst_equal_pressure_dB": -28.719313898208743,
+      "worst_equal_flow_dB": -33.47047768361125,
+      "estimated_total_Pa_0p2_Lps": 1499.3935810389453,
+      "estimated_total_Pa_0p4_Lps": 4788.239047075872,
+      "rows": [
+        {
+          "target_Hz": 233.0,
+          "trumpet": {
+            "f_hz": 231.5,
+            "cents": -11.181313672852653,
+            "z_MPa_s_m3": 69.26717704263496,
+            "q_3dB": 28.165913724368256
+          },
+          "device": {
+            "f_hz": 232.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 37.65653325686138,
+            "q_3dB": 17.00418346977309
+          },
+          "relative_peak_z": 0.5436418064747064,
+          "phase_device_at_target_deg": 4.868620588022699,
+          "relative_outlet_transfer_same_pressure_dB": -28.719313898208743,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -33.47047768361125
+        },
+        {
+          "target_Hz": 349.5,
+          "trumpet": {
+            "f_hz": 353.75,
+            "cents": 20.925230812570003,
+            "z_MPa_s_m3": 75.59877787285697,
+            "q_3dB": 35.5776217982167
+          },
+          "device": {
+            "f_hz": 348.75,
+            "cents": -3.7190863906638736,
+            "z_MPa_s_m3": 47.63306533333398,
+            "q_3dB": 24.462583485449187
+          },
+          "relative_peak_z": 0.6300771874043243,
+          "phase_device_at_target_deg": 9.078419018668967,
+          "relative_outlet_transfer_same_pressure_dB": -38.94716303067143,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -41.013970785339644
+        },
+        {
+          "target_Hz": 466.0,
+          "trumpet": {
+            "f_hz": 464.0,
+            "cents": -7.446179432049697,
+            "z_MPa_s_m3": 92.68881915153379,
+            "q_3dB": 38.84747850149194
+          },
+          "device": {
+            "f_hz": 468.25,
+            "cents": 8.33884750651823,
+            "z_MPa_s_m3": 60.615276143524746,
+            "q_3dB": 29.379525310818913
+          },
+          "relative_peak_z": 0.6539653509278923,
+          "phase_device_at_target_deg": 31.11616539760291,
+          "relative_outlet_transfer_same_pressure_dB": -47.70898266126103,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -51.19209501971035
+        },
+        {
+          "target_Hz": 582.5,
+          "trumpet": {
+            "f_hz": 584.0,
+            "cents": 4.45238320604951,
+            "z_MPa_s_m3": 108.52077460137487,
+            "q_3dB": 40.81796669023348
+          },
+          "device": {
+            "f_hz": 588.0,
+            "cents": 16.269726353666194,
+            "z_MPa_s_m3": 83.78882026225024,
+            "q_3dB": 33.33285760391824
+          },
+          "relative_peak_z": 0.7720993567363341,
+          "phase_device_at_target_deg": 41.32854474638523,
+          "relative_outlet_transfer_same_pressure_dB": -53.265015441730526,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -56.57611097007984
+        },
+        {
+          "target_Hz": 699.0,
+          "trumpet": {
+            "f_hz": 698.5,
+            "cents": -1.2388079591679317,
+            "z_MPa_s_m3": 123.30932248131103,
+            "q_3dB": 41.2130248831002
+          },
+          "device": {
+            "f_hz": 703.75,
+            "cents": 11.724673910586432,
+            "z_MPa_s_m3": 119.86890401094655,
+            "q_3dB": 36.27626837786435
+          },
+          "relative_peak_z": 0.9720992833215355,
+          "phase_device_at_target_deg": 30.529859002892294,
+          "relative_outlet_transfer_same_pressure_dB": -58.80503982299879,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -59.910325833247875
+        },
+        {
+          "target_Hz": 815.5,
+          "trumpet": {
+            "f_hz": 802.5,
+            "cents": -27.82018164266273,
+            "z_MPa_s_m3": 141.92112984241254,
+            "q_3dB": 39.46988334949555
+          },
+          "device": {
+            "f_hz": 813.0,
+            "cents": -5.315429564227947,
+            "z_MPa_s_m3": 143.66256281983578,
+            "q_3dB": 37.77319528055042
+          },
+          "relative_peak_z": 1.0122704278028007,
+          "phase_device_at_target_deg": -16.010106273632548,
+          "relative_outlet_transfer_same_pressure_dB": -61.501570921588396,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -57.456101998331434
+        },
+        {
+          "target_Hz": 932.0,
+          "trumpet": {
+            "f_hz": 907.75,
+            "cents": -45.64191582488772,
+            "z_MPa_s_m3": 113.32266149450419,
+            "q_3dB": 37.70028882806553
+          },
+          "device": {
+            "f_hz": 920.25,
+            "cents": -21.964932324262797,
+            "z_MPa_s_m3": 116.12606815124971,
+            "q_3dB": 38.8289322196939
+          },
+          "relative_peak_z": 1.024738270525719,
+          "phase_device_at_target_deg": -54.176420927955505,
+          "relative_outlet_transfer_same_pressure_dB": -62.591751563949515,
+          "relative_outlet_transfer_same_acoustic_flow_dB": -58.97512088032978
+        }
+      ]
+    }
+  ],
+  "stress_best": [
+    {
+      "case": "nominal",
+      "peaks_found": 7,
+      "max_abs_cents": 17.737252447826123,
+      "min_Z_ratio": 0.5963248534222297,
+      "worst_equal_pressure_dB": -24.984177641430584,
+      "significant_peaks_Hz": [
+        232.25,
+        347.25,
+        466.0,
+        584.75,
+        697.25,
+        820.0,
+        922.5
+      ],
+      "estimated_drop_at_case_flow_Pa": 622.9483194380336
+    },
+    {
+      "case": "diameter_minus_0p15mm",
+      "peaks_found": 7,
+      "max_abs_cents": 18.20648515135387,
+      "min_Z_ratio": 0.6015588725872896,
+      "worst_equal_pressure_dB": -25.519555734373593,
+      "significant_peaks_Hz": [
+        232.0,
+        347.25,
+        466.25,
+        584.75,
+        697.5,
+        819.25,
+        922.25
+      ],
+      "estimated_drop_at_case_flow_Pa": 649.3054384097883
+    },
+    {
+      "case": "diameter_plus_0p15mm",
+      "peaks_found": 7,
+      "max_abs_cents": 17.737252447826123,
+      "min_Z_ratio": 0.5909978416952867,
+      "worst_equal_pressure_dB": -24.465759555550143,
+      "significant_peaks_Hz": [
+        232.75,
+        347.25,
+        466.0,
+        584.5,
+        697.0,
+        820.5,
+        922.5
+      ],
+      "estimated_drop_at_case_flow_Pa": 600.3891158819647
+    },
+    {
+      "case": "length_minus_5pct",
+      "peaks_found": 7,
+      "max_abs_cents": 24.7662115207853,
+      "min_Z_ratio": 0.5402981458896253,
+      "worst_equal_pressure_dB": -24.696099561105825,
+      "significant_peaks_Hz": [
+        233.0,
+        347.5,
+        466.5,
+        585.25,
+        699.25,
+        827.25,
+        923.5
+      ],
+      "estimated_drop_at_case_flow_Pa": 617.0984841652278
+    },
+    {
+      "case": "length_plus_5pct",
+      "peaks_found": 7,
+      "max_abs_cents": 19.14533227255481,
+      "min_Z_ratio": 0.602193798811908,
+      "worst_equal_pressure_dB": -25.243404984823442,
+      "significant_peaks_Hz": [
+        231.75,
+        346.75,
+        465.75,
+        584.0,
+        693.25,
+        817.0,
+        921.75
+      ],
+      "estimated_drop_at_case_flow_Pa": 628.7981547108395
+    },
+    {
+      "case": "flow_0p1",
+      "peaks_found": 7,
+      "max_abs_cents": 17.737252447826123,
+      "min_Z_ratio": 0.6112420461444324,
+      "worst_equal_pressure_dB": -24.96445565333211,
+      "significant_peaks_Hz": [
+        232.5,
+        347.25,
+        466.0,
+        584.75,
+        697.25,
+        820.0,
+        922.5
+      ],
+      "estimated_drop_at_case_flow_Pa": 259.47541938317005
+    },
+    {
+      "case": "flow_0p4",
+      "peaks_found": 7,
+      "max_abs_cents": 17.737252447826123,
+      "min_Z_ratio": 0.5690117954657569,
+      "worst_equal_pressure_dB": -25.025415649111554,
+      "significant_peaks_Hz": [
+        232.25,
+        347.25,
+        466.0,
+        584.75,
+        697.5,
+        819.25,
+        922.5
+      ],
+      "estimated_drop_at_case_flow_Pa": 1614.721532641429
+    },
+    {
+      "case": "half_foam_R",
+      "peaks_found": 7,
+      "max_abs_cents": 17.737252447826123,
+      "min_Z_ratio": 0.5893779356315016,
+      "worst_equal_pressure_dB": -20.360975804399718,
+      "significant_peaks_Hz": [
+        232.25,
+        347.25,
+        466.0,
+        584.75,
+        697.25,
+        820.0,
+        922.5
+      ],
+      "estimated_drop_at_case_flow_Pa": 422.94831943803365
+    },
+    {
+      "case": "double_foam_R",
+      "peaks_found": 7,
+      "max_abs_cents": 17.737252447826123,
+      "min_Z_ratio": 0.6045960219110611,
+      "worst_equal_pressure_dB": -30.537472744860498,
+      "significant_peaks_Hz": [
+        232.5,
+        347.25,
+        466.0,
+        584.75,
+        697.25,
+        820.0,
+        922.5
+      ],
+      "estimated_drop_at_case_flow_Pa": 1022.9483194380336
+    },
+    {
+      "case": "no_foam",
+      "peaks_found": 7,
+      "max_abs_cents": 17.737252447826123,
+      "min_Z_ratio": 0.5765033089943056,
+      "worst_equal_pressure_dB": -5.600527608858339,
+      "significant_peaks_Hz": [
+        231.75,
+        346.75,
+        466.75,
+        584.75,
+        697.5,
+        820.25,
+        922.5
+      ],
+      "estimated_drop_at_case_flow_Pa": 222.94831943803362
+    }
+  ]
+}
