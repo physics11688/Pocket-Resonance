@@ -1,0 +1,268 @@
+{
+  "status": "1D screening only",
+  "comparison": {
+    "C02": {
+      "dc_Pa": 592.1337111055335,
+      "main_termination_cc": 268.91308818995697,
+      "same_f_ratio_min": 0.6756951760179103,
+      "same_f_ratio_max": 1.2186797932751332,
+      "max_phase_deg": 36.22642009953857,
+      "band_worst_dB": -16.141649658238176,
+      "transfer_dB": [
+        -28.56623667304377,
+        -38.301366751004295,
+        -45.129973635939315,
+        -45.73387673396529,
+        -47.47363515344625,
+        -48.19889504017773,
+        -44.43958604142641
+      ],
+      "lip": {
+        "valid": 78,
+        "success": 23,
+        "partials": [
+          {
+            "partial": 2,
+            "valid": 9,
+            "success": 5,
+            "lowest_tested_success_Pa": 750.0
+          },
+          {
+            "partial": 3,
+            "valid": 9,
+            "success": 3,
+            "lowest_tested_success_Pa": 1500.0
+          },
+          {
+            "partial": 4,
+            "valid": 12,
+            "success": 5,
+            "lowest_tested_success_Pa": 1500.0
+          },
+          {
+            "partial": 5,
+            "valid": 12,
+            "success": 3,
+            "lowest_tested_success_Pa": 3000.0
+          },
+          {
+            "partial": 6,
+            "valid": 12,
+            "success": 2,
+            "lowest_tested_success_Pa": 3000.0
+          },
+          {
+            "partial": 7,
+            "valid": 12,
+            "success": 3,
+            "lowest_tested_success_Pa": 1500.0
+          },
+          {
+            "partial": 8,
+            "valid": 12,
+            "success": 2,
+            "lowest_tested_success_Pa": 3000.0
+          }
+        ]
+      }
+    },
+    "E2R": {
+      "dc_Pa": 142.87709723787572,
+      "stress_dc_Pa": 228.4328433854995,
+      "main_termination_cc": 306.4287831613535,
+      "same_f_ratio_min": 0.8593621805599357,
+      "same_f_ratio_max": 1.0985391809291256,
+      "max_phase_deg": 2.912778947940229,
+      "band_worst_dB": -16.201987527009663,
+      "transfer_dB": [
+        -26.455867367432106,
+        -38.49014068851048,
+        -46.49504788718932,
+        -49.832845592255836,
+        -49.11729603137245,
+        -42.6880893132767,
+        -39.97435455799093
+      ],
+      "lip": {
+        "valid": 71,
+        "success": 16,
+        "partials": [
+          {
+            "partial": 2,
+            "valid": 9,
+            "success": 4,
+            "lowest_tested_success_Pa": 1500.0
+          },
+          {
+            "partial": 3,
+            "valid": 9,
+            "success": 3,
+            "lowest_tested_success_Pa": 1500.0
+          },
+          {
+            "partial": 4,
+            "valid": 9,
+            "success": 3,
+            "lowest_tested_success_Pa": 1500.0
+          },
+          {
+            "partial": 5,
+            "valid": 9,
+            "success": 2,
+            "lowest_tested_success_Pa": 3000.0
+          },
+          {
+            "partial": 6,
+            "valid": 11,
+            "success": 3,
+            "lowest_tested_success_Pa": 1500.0
+          },
+          {
+            "partial": 7,
+            "valid": 12,
+            "success": 1,
+            "lowest_tested_success_Pa": 6000.0
+          },
+          {
+            "partial": 8,
+            "valid": 12,
+            "success": 0,
+            "lowest_tested_success_Pa": null
+          }
+        ]
+      }
+    },
+    "E2B-0.4": {
+      "dc_Pa": 144.68571134499328,
+      "stress_dc_Pa": 232.0500715813789,
+      "main_termination_cc": 301.8065670892524,
+      "same_f_ratio_min": 0.9442593041517742,
+      "same_f_ratio_max": 1.0112452304588355,
+      "max_phase_deg": 0.149264287428004,
+      "band_worst_dB": -15.82924967025013,
+      "transfer_dB": [
+        -26.804623252542914,
+        -39.13889510437222,
+        -47.24650001316486,
+        -50.53808685701338,
+        -49.44202340483142,
+        -42.82771418705467,
+        -39.57803674648289
+      ],
+      "lip": {
+        "valid": 71,
+        "success": 19,
+        "partials": [
+          {
+            "partial": 2,
+            "valid": 9,
+            "success": 5,
+            "lowest_tested_success_Pa": 750.0
+          },
+          {
+            "partial": 3,
+            "valid": 9,
+            "success": 3,
+            "lowest_tested_success_Pa": 1500.0
+          },
+          {
+            "partial": 4,
+            "valid": 9,
+            "success": 3,
+            "lowest_tested_success_Pa": 1500.0
+          },
+          {
+            "partial": 5,
+            "valid": 9,
+            "success": 3,
+            "lowest_tested_success_Pa": 1500.0
+          },
+          {
+            "partial": 6,
+            "valid": 11,
+            "success": 3,
+            "lowest_tested_success_Pa": 1500.0
+          },
+          {
+            "partial": 7,
+            "valid": 12,
+            "success": 2,
+            "lowest_tested_success_Pa": 1500.0
+          },
+          {
+            "partial": 8,
+            "valid": 12,
+            "success": 0,
+            "lowest_tested_success_Pa": null
+          }
+        ]
+      }
+    },
+    "E2B-1.0": {
+      "dc_Pa": 147.52466048340403,
+      "stress_dc_Pa": 237.7279699083294,
+      "main_termination_cc": 277.6957844642337,
+      "same_f_ratio_min": 0.8826857444547415,
+      "same_f_ratio_max": 0.9762281948174102,
+      "max_phase_deg": 0.5483082429505747,
+      "band_worst_dB": -14.547859585207213,
+      "transfer_dB": [
+        -26.57662631836135,
+        -38.684611451041334,
+        -46.84122681382363,
+        -50.280880676385976,
+        -49.377455775138884,
+        -43.00146699721803,
+        -40.342138039637135
+      ],
+      "lip": {
+        "valid": 71,
+        "success": 16,
+        "partials": [
+          {
+            "partial": 2,
+            "valid": 9,
+            "success": 2,
+            "lowest_tested_success_Pa": 1500.0
+          },
+          {
+            "partial": 3,
+            "valid": 9,
+            "success": 3,
+            "lowest_tested_success_Pa": 1500.0
+          },
+          {
+            "partial": 4,
+            "valid": 9,
+            "success": 3,
+            "lowest_tested_success_Pa": 1500.0
+          },
+          {
+            "partial": 5,
+            "valid": 9,
+            "success": 2,
+            "lowest_tested_success_Pa": 3000.0
+          },
+          {
+            "partial": 6,
+            "valid": 11,
+            "success": 3,
+            "lowest_tested_success_Pa": 1500.0
+          },
+          {
+            "partial": 7,
+            "valid": 12,
+            "success": 3,
+            "lowest_tested_success_Pa": 1500.0
+          },
+          {
+            "partial": 8,
+            "valid": 12,
+            "success": 0,
+            "lowest_tested_success_Pa": null
+          }
+        ]
+      }
+    }
+  }
+}

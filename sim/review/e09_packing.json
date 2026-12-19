@@ -1,0 +1,41 @@
+{
+  "status": "envelope feasibility bookkeeping only, no CAD or print-ready claim",
+  "results": {
+    "0.4": {
+      "main_helix_R_mm": 36.0,
+      "main_envelope_diameter_mm": 97.3500179384509,
+      "main_envelope_height_mm": 167.1334878159965,
+      "main_turns": 5.955577970498764,
+      "ideal_clear_core_diameter_mm": 48.649982061549096,
+      "ideal_four_cavity_axial_stack_mm": 122.20698814658867,
+      "ideal_cavity_lengths_mm": [
+        40.79075488216297,
+        11.593727969255793,
+        39.658910210903976,
+        20.163595084265932
+      ],
+      "internal_air_cc": 301.8065670892524,
+      "maximum_cavity_radius_mm": 21.999999999999957,
+      "clearance_at_largest_cavity_mm": 2.3249910307745907,
+      "note": "Only main swept envelope and ideal cylinder stack; no ducts, baffles, connections, print access, or collision tests."
+    },
+    "1.0": {
+      "main_helix_R_mm": 36.0,
+      "main_envelope_diameter_mm": 97.3500179384509,
+      "main_envelope_height_mm": 161.65102076832332,
+      "main_turns": 5.917380784156703,
+      "ideal_clear_core_diameter_mm": 48.649982061549096,
+      "ideal_four_cavity_axial_stack_mm": 122.20698814658867,
+      "ideal_cavity_lengths_mm": [
+        40.79075488216297,
+        11.593727969255793,
+        39.658910210903976,
+        20.163595084265932
+      ],
+      "internal_air_cc": 277.6957844642337,
+      "maximum_cavity_radius_mm": 21.999999999999957,
+      "clearance_at_largest_cavity_mm": 2.3249910307745907,
+      "note": "Only main swept envelope and ideal cylinder stack; no ducts, baffles, connections, print access, or collision tests."
+    }
+  }
+}

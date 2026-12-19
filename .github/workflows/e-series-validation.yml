@@ -1,0 +1,51 @@
+name: E-series 1D resistance and lip screening
+on:
+  push:
+    branches: [develop]
+    paths:
+      - 'sim/review/e0*'
+      - 'sim/review/resistance*'
+      - 'sim/acoustics.py'
+      - 'sim/opt_v02_bore.py'
+      - 'sim/lip_sim.py'
+      - '.github/workflows/e-series-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  e-series-screening:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0 matplotlib
+      - name: Distributed cavity and lip check
+        run: python sim/review/e04_validation.py --workers 2
+      - name: Broadband candidate lip check
+        run: python sim/review/e06_broadband_lips.py
+      - name: Expanded high register check
+        run: python sim/review/e07_high_register.py
+      - name: Comparison and packing bookkeeping
+        run: |
+          python sim/review/e08_compare.py
+          python sim/review/e09_packing.py
+      - name: Report scope
+        run: echo 'Numerical 1D screening only; not a 3D or physical resistance validation.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: E-series-1D-screening-not-print-ready
+          path: |
+            sim/review/e04_validation.json
+            sim/review/e04_validation.png
+            sim/review/e06_broadband_lips.json
+            sim/review/e07_high_register.json
+            sim/review/e08_compare.json
+            sim/review/e08_compare.png
+            sim/review/e09_packing.json
+          retention-days: 30
