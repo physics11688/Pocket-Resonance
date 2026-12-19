@@ -1,0 +1,382 @@
+{
+ "f_lip_both": {
+  "status": "1D only, design estimates",
+  "linear_classes": {
+   "trumpet": {
+    "no_crossing": 88,
+    "outside_domain": 23,
+    "detuned_target": 144,
+    "target": 103,
+    "other_mode": 377
+   },
+   "C04": {
+    "no_crossing": 72,
+    "outside_domain": 33,
+    "detuned_target": 163,
+    "other_mode": 385,
+    "target": 82
+   },
+   "C02-NF-CAD": {
+    "no_crossing": 51,
+    "detuned_target": 164,
+    "outside_domain": 21,
+    "other_mode": 403,
+    "target": 96
+   },
+   "F2-19": {
+    "no_crossing": 113,
+    "outside_domain": 28,
+    "detuned_target": 148,
+    "other_mode": 365,
+    "target": 81
+   },
+   "F2-42": {
+    "no_crossing": 104,
+    "outside_domain": 32,
+    "detuned_target": 150,
+    "target": 75,
+    "other_mode": 374
+   }
+  },
+  "transient": {
+   "common_valid": 36,
+   "total_per_model": 36,
+   "stats": {
+    "trumpet": {
+     "all": {
+      "no_sustained_tone": 12,
+      "off_target": 11,
+      "target": 13
+     },
+     "common": {
+      "no_sustained_tone": 12,
+      "off_target": 11,
+      "target": 13
+     },
+     "common_by_partial": {
+      "2": {
+       "no_sustained_tone": 4,
+       "off_target": 5,
+       "target": 3
+      },
+      "3": {
+       "no_sustained_tone": 6,
+       "target": 5,
+       "off_target": 1
+      },
+      "4": {
+       "off_target": 5,
+       "no_sustained_tone": 2,
+       "target": 5
+      }
+     }
+    },
+    "C04": {
+     "all": {
+      "no_sustained_tone": 12,
+      "off_target": 14,
+      "target": 10
+     },
+     "common": {
+      "no_sustained_tone": 12,
+      "off_target": 14,
+      "target": 10
+     },
+     "common_by_partial": {
+      "2": {
+       "no_sustained_tone": 4,
+       "off_target": 5,
+       "target": 3
+      },
+      "3": {
+       "no_sustained_tone": 6,
+       "target": 2,
+       "off_target": 4
+      },
+      "4": {
+       "off_target": 5,
+       "no_sustained_tone": 2,
+       "target": 5
+      }
+     }
+    },
+    "C02-NF-CAD": {
+     "all": {
+      "no_sustained_tone": 8,
+      "target": 7,
+      "off_target": 21
+     },
+     "common": {
+      "no_sustained_tone": 8,
+      "target": 7,
+      "off_target": 21
+     },
+     "common_by_partial": {
+      "2": {
+       "no_sustained_tone": 4,
+       "target": 4,
+       "off_target": 4
+      },
+      "3": {
+       "off_target": 8,
+       "no_sustained_tone": 2,
+       "target": 2
+      },
+      "4": {
+       "off_target": 9,
+       "no_sustained_tone": 2,
+       "target": 1
+      }
+     }
+    },
+    "F2-19": {
+     "all": {
+      "no_sustained_tone": 16,
+      "off_target": 12,
+      "target": 8
+     },
+     "common": {
+      "no_sustained_tone": 16,
+      "off_target": 12,
+      "target": 8
+     },
+     "common_by_partial": {
+      "2": {
+       "no_sustained_tone": 5,
+       "off_target": 5,
+       "target": 2
+      },
+      "3": {
+       "no_sustained_tone": 7,
+       "off_target": 4,
+       "target": 1
+      },
+      "4": {
+       "no_sustained_tone": 4,
+       "off_target": 3,
+       "target": 5
+      }
+     }
+    },
+    "F2-42": {
+     "all": {
+      "no_sustained_tone": 24,
+      "off_target": 7,
+      "target": 5
+     },
+     "common": {
+      "no_sustained_tone": 24,
+      "off_target": 7,
+      "target": 5
+     },
+     "common_by_partial": {
+      "2": {
+       "no_sustained_tone": 5,
+       "off_target": 5,
+       "target": 2
+      },
+      "3": {
+       "no_sustained_tone": 11,
+       "off_target": 1
+      },
+      "4": {
+       "no_sustained_tone": 8,
+       "target": 3,
+       "off_target": 1
+      }
+     }
+    }
+   }
+  }
+ },
+ "f_lip_pedal": {
+  "status": "1D only, design estimates",
+  "linear_classes": {
+   "trumpet": {
+    "no_crossing": 88,
+    "outside_domain": 23,
+    "detuned_target": 144,
+    "target": 103,
+    "other_mode": 377
+   },
+   "C04": {
+    "no_crossing": 72,
+    "outside_domain": 33,
+    "detuned_target": 163,
+    "other_mode": 385,
+    "target": 82
+   },
+   "C02-NF-CAD": {
+    "no_crossing": 51,
+    "detuned_target": 164,
+    "outside_domain": 21,
+    "other_mode": 403,
+    "target": 96
+   },
+   "F2-pedal-0.35": {
+    "no_crossing": 117,
+    "outside_domain": 25,
+    "detuned_target": 164,
+    "target": 70,
+    "other_mode": 359
+   },
+   "F2-pedal-0.8": {
+    "no_crossing": 130,
+    "outside_domain": 42,
+    "detuned_target": 153,
+    "target": 66,
+    "other_mode": 344
+   }
+  },
+  "transient": {
+   "common_valid": 36,
+   "total_per_model": 36,
+   "stats": {
+    "trumpet": {
+     "all": {
+      "no_sustained_tone": 12,
+      "off_target": 11,
+      "target": 13
+     },
+     "common": {
+      "no_sustained_tone": 12,
+      "off_target": 11,
+      "target": 13
+     },
+     "common_by_partial": {
+      "2": {
+       "no_sustained_tone": 4,
+       "off_target": 5,
+       "target": 3
+      },
+      "3": {
+       "no_sustained_tone": 6,
+       "target": 5,
+       "off_target": 1
+      },
+      "4": {
+       "off_target": 5,
+       "no_sustained_tone": 2,
+       "target": 5
+      }
+     }
+    },
+    "C04": {
+     "all": {
+      "no_sustained_tone": 12,
+      "off_target": 14,
+      "target": 10
+     },
+     "common": {
+      "no_sustained_tone": 12,
+      "off_target": 14,
+      "target": 10
+     },
+     "common_by_partial": {
+      "2": {
+       "no_sustained_tone": 4,
+       "off_target": 5,
+       "target": 3
+      },
+      "3": {
+       "no_sustained_tone": 6,
+       "target": 2,
+       "off_target": 4
+      },
+      "4": {
+       "off_target": 5,
+       "no_sustained_tone": 2,
+       "target": 5
+      }
+     }
+    },
+    "C02-NF-CAD": {
+     "all": {
+      "no_sustained_tone": 8,
+      "target": 7,
+      "off_target": 21
+     },
+     "common": {
+      "no_sustained_tone": 8,
+      "target": 7,
+      "off_target": 21
+     },
+     "common_by_partial": {
+      "2": {
+       "no_sustained_tone": 4,
+       "target": 4,
+       "off_target": 4
+      },
+      "3": {
+       "off_target": 8,
+       "no_sustained_tone": 2,
+       "target": 2
+      },
+      "4": {
+       "off_target": 9,
+       "no_sustained_tone": 2,
+       "target": 1
+      }
+     }
+    },
+    "F2-pedal-0.35": {
+     "all": {
+      "no_sustained_tone": 18,
+      "off_target": 12,
+      "target": 6
+     },
+     "common": {
+      "no_sustained_tone": 18,
+      "off_target": 12,
+      "target": 6
+     },
+     "common_by_partial": {
+      "2": {
+       "no_sustained_tone": 5,
+       "off_target": 5,
+       "target": 2
+      },
+      "3": {
+       "no_sustained_tone": 8,
+       "target": 1,
+       "off_target": 3
+      },
+      "4": {
+       "no_sustained_tone": 5,
+       "off_target": 4,
+       "target": 3
+      }
+     }
+    },
+    "F2-pedal-0.8": {
+     "all": {
+      "no_sustained_tone": 21,
+      "off_target": 11,
+      "target": 4
+     },
+     "common": {
+      "no_sustained_tone": 21,
+      "off_target": 11,
+      "target": 4
+     },
+     "common_by_partial": {
+      "2": {
+       "no_sustained_tone": 6,
+       "off_target": 5,
+       "target": 1
+      },
+      "3": {
+       "no_sustained_tone": 9,
+       "off_target": 3
+      },
+      "4": {
+       "no_sustained_tone": 6,
+       "off_target": 3,
+       "target": 3
+      }
+     }
+    }
+   }
+  }
+ }
+}
