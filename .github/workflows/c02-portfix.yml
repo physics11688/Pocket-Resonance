@@ -1,0 +1,40 @@
+name: C02-F1 CAD repair validation
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - 'cad/cad_v02.py'
+      - 'cad/cad_v02_portfix.py'
+      - 'cad/cad.py'
+      - 'cad/stl_v02/design.json'
+      - 'sim/results/v02_bore.json'
+      - 'sim/review/c02_geometry.py'
+      - '.github/workflows/c02-portfix.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CAD dependencies
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0 trimesh==5.2.5 manifold3d==4.0.0
+      - name: Reproduce original C02 geometry
+        run: python cad/cad_v02.py
+      - name: Build and validate C02-F1
+        run: python cad/cad_v02_portfix.py
+      - name: Upload CAD validation files (unprinted experimental design)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pocket-Resonance-C02-F1-CAD
+          path: cad/stl_v02_portfix/
+          if-no-files-found: error
+          retention-days: 30
