@@ -78,13 +78,28 @@ def chain(mats):
 
 
 # ---------------------------------------------------------------- mouthpiece
-def mouthpiece(w):
-    # generic Bach 7C-like: cup ~0.7 cm3, throat 3.65 mm, backbore to 8.8 mm
+# Generic mouthpiece (Bach 7C-like, nominal, not a measured part). Geometry in m.
+MP_GENERIC = dict(cup_r=8.2e-3, cup_L=3.3e-3, cone_L=6e-3, throat_r=1.825e-3,
+                  throat_L=7e-3, bb_exit_r=4.4e-3, bb_L=60e-3)
+# Rough variants for sensitivity only (approximate catalogue-like proportions,
+# not measurements of any specific product).
+MP_VARIANTS = {
+    "generic": MP_GENERIC,
+    "shallow_small": dict(MP_GENERIC, cup_r=7.9e-3, cup_L=2.6e-3, throat_r=1.75e-3, bb_exit_r=4.3e-3, bb_L=58e-3),
+    "deep_large": dict(MP_GENERIC, cup_r=8.4e-3, cup_L=4.0e-3, throat_r=1.9e-3, bb_exit_r=4.5e-3, bb_L=62e-3),
+    "open_throat": dict(MP_GENERIC, throat_r=1.95e-3),
+    "tight_backbore": dict(MP_GENERIC, bb_exit_r=4.1e-3),
+}
+MP_SPEC = MP_GENERIC          # module-wide default used by mouthpiece(w)
+
+
+def mouthpiece(w, spec=None):
+    m = spec or MP_SPEC
     return chain([
-        cyl(w, 8.2e-3, 3.3e-3),            # cup (approx as cylinder)
-        cone(w, 8.2e-3, 1.825e-3, 6e-3),   # cup -> throat
-        cyl(w, 1.825e-3, 7e-3),            # throat
-        cone(w, 1.825e-3, 4.4e-3, 60e-3),  # backbore
+        cyl(w, m["cup_r"], m["cup_L"]),                          # cup (as cylinder)
+        cone(w, m["cup_r"], m["throat_r"], m["cone_L"]),         # cup -> throat
+        cyl(w, m["throat_r"], m["throat_L"]),                    # throat
+        cone(w, m["throat_r"], m["bb_exit_r"], m["bb_L"]),       # backbore
     ])
 
 

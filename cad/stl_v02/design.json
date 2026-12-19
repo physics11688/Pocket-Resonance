@@ -1,0 +1,97 @@
+{
+ "params": {
+  "helix_R": 36.0,
+  "turn_wall": 2.0,
+  "wall": 3.0,
+  "first_slope": 0.06,
+  "rec_top_d": 10.7,
+  "rec_taper": 0.05,
+  "rec_depth": 28.0,
+  "entry_cone": 10.0,
+  "shank_exit_r": 4.4,
+  "bend_R": 14.0,
+  "bleed_helix_R": 11.0,
+  "ch_d": 42.0,
+  "ch_L": 72.0,
+  "lid_plug": 8.0,
+  "fit_clear": 0.2,
+  "hole_d": 2.5,
+  "n_hole": 7,
+  "seg": 40
+ },
+ "bore_x": [
+  4.183264053846013,
+  5.441493418121962,
+  6.894733795873867,
+  5.630814474063695,
+  5.982552431784788,
+  8.990960086101039,
+  1.3803360173783477,
+  4.912719259368678,
+  162.40857418618506
+ ],
+ "result": {
+  "body_diameter_mm": 95.4,
+  "body_height_mm": 164.9,
+  "helix_turns": 5.99,
+  "bore_centerline_length_mm": 1390.3,
+  "bore_model_length_mm": 1380.3,
+  "bore_diameter_mm": [
+   8.37,
+   17.98
+  ],
+  "min_bend_ratio_R_over_r": 4.0,
+  "min_turn_gap_mm": 2.34,
+  "chamber_to_helix_wall_mm": 6.3,
+  "bleed_to_helix_wall_mm": 13.8,
+  "bleed_d_mm": 4.91,
+  "bleed_length_model_mm": 162.4,
+  "bleed_length_cad_mm": 166.8,
+  "chamber_volume_cc": 99.8,
+  "body_watertight": true,
+  "lid_watertight": true,
+  "air_watertight": true,
+  "air_volume_cc": 268.8,
+  "body_material_cc": 896.7,
+  "shank_tip_xyz_mm": [
+   36.0,
+   -13.16,
+   136.94
+  ],
+  "closed_end_xyz_mm": [
+   35.94,
+   -2.06,
+   11.7
+  ],
+  "lid_hole_xy_mm": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    5.0,
+    0.0
+   ],
+   [
+    2.5,
+    4.33
+   ],
+   [
+    -2.5,
+    4.33
+   ],
+   [
+    -5.0,
+    0.0
+   ],
+   [
+    -2.5,
+    -4.33
+   ],
+   [
+    2.5,
+    -4.33
+   ]
+  ]
+ }
+}
