@@ -1,0 +1,876 @@
+{
+ "status": "linear small-signal nominal AC 1D; no nonlinear onset/slotting or playing validation",
+ "frequency_step_Hz": 0.25,
+ "frequency_band_Hz": [
+  60.0,
+  3400.0
+ ],
+ "max_flow_Lps": 0.5,
+ "max_mouth_pressure_Pa": 6000.0,
+ "mode_tolerance_cents": 50.0,
+ "lip_ratios": [
+  0.55,
+  0.5750000000000001,
+  0.6000000000000001,
+  0.6250000000000001,
+  0.6500000000000001,
+  0.6750000000000002,
+  0.7000000000000002,
+  0.7250000000000002,
+  0.7500000000000002,
+  0.7750000000000002,
+  0.8000000000000003,
+  0.8250000000000003,
+  0.8500000000000003,
+  0.8750000000000003,
+  0.9000000000000004,
+  0.9250000000000004,
+  0.9500000000000004,
+  0.9750000000000004,
+  1.0000000000000004,
+  1.0250000000000004,
+  1.0500000000000005
+ ],
+ "targets_Hz": [
+  231.5,
+  353.5,
+  464.0,
+  584.0,
+  698.5,
+  802.5,
+  907.5
+ ],
+ "variants": [
+  [
+   5.0,
+   0.1
+  ],
+  [
+   3.0,
+   0.1
+  ],
+  [
+   8.0,
+   0.1
+  ],
+  [
+   5.0,
+   0.05
+  ],
+  [
+   5.0,
+   0.2
+  ]
+ ],
+ "summary": {
+  "trumpet": {
+   "nominal": [
+    {
+     "partial": 2,
+     "target_count": 2,
+     "detuned_target": 11,
+     "same_mode_count": 13,
+     "within_100_cent_count": 11,
+     "other_mode": 2,
+     "outside_domain": 2,
+     "no_crossing": 4,
+     "longest_contiguous_samples": 2,
+     "min_neutral_mouth_Pa": 744.0799771850569
+    },
+    {
+     "partial": 3,
+     "target_count": 6,
+     "detuned_target": 5,
+     "same_mode_count": 11,
+     "within_100_cent_count": 11,
+     "other_mode": 9,
+     "outside_domain": 1,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 6,
+     "min_neutral_mouth_Pa": 633.2241943143063
+    },
+    {
+     "partial": 4,
+     "target_count": 5,
+     "detuned_target": 4,
+     "same_mode_count": 9,
+     "within_100_cent_count": 9,
+     "other_mode": 12,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 5,
+     "min_neutral_mouth_Pa": 663.6970549870377
+    },
+    {
+     "partial": 5,
+     "target_count": 4,
+     "detuned_target": 3,
+     "same_mode_count": 7,
+     "within_100_cent_count": 7,
+     "other_mode": 14,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 825.3307578205105
+    },
+    {
+     "partial": 6,
+     "target_count": 3,
+     "detuned_target": 2,
+     "same_mode_count": 5,
+     "within_100_cent_count": 5,
+     "other_mode": 16,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 3,
+     "min_neutral_mouth_Pa": 971.0800757991946
+    },
+    {
+     "partial": 7,
+     "target_count": 2,
+     "detuned_target": 4,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 2,
+     "min_neutral_mouth_Pa": 1047.2068442359985
+    },
+    {
+     "partial": 8,
+     "target_count": 1,
+     "detuned_target": 4,
+     "same_mode_count": 5,
+     "within_100_cent_count": 5,
+     "other_mode": 16,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 1,
+     "min_neutral_mouth_Pa": 921.2817695752632
+    }
+   ],
+   "total_target": 103,
+   "total": 735,
+   "total_outside": 23
+  },
+  "C02": {
+   "nominal": [
+    {
+     "partial": 2,
+     "target_count": 0,
+     "detuned_target": 16,
+     "same_mode_count": 16,
+     "within_100_cent_count": 7,
+     "other_mode": 0,
+     "outside_domain": 0,
+     "no_crossing": 5,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 3,
+     "target_count": 5,
+     "detuned_target": 5,
+     "same_mode_count": 10,
+     "within_100_cent_count": 10,
+     "other_mode": 11,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 5,
+     "min_neutral_mouth_Pa": 805.2812705673011
+    },
+    {
+     "partial": 4,
+     "target_count": 0,
+     "detuned_target": 10,
+     "same_mode_count": 10,
+     "within_100_cent_count": 9,
+     "other_mode": 11,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 5,
+     "target_count": 3,
+     "detuned_target": 3,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 3,
+     "min_neutral_mouth_Pa": 961.7694063552403
+    },
+    {
+     "partial": 6,
+     "target_count": 5,
+     "detuned_target": 1,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 5,
+     "min_neutral_mouth_Pa": 868.2520345118699
+    },
+    {
+     "partial": 7,
+     "target_count": 4,
+     "detuned_target": 2,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 809.0583844859514
+    },
+    {
+     "partial": 8,
+     "target_count": 3,
+     "detuned_target": 2,
+     "same_mode_count": 5,
+     "within_100_cent_count": 5,
+     "other_mode": 16,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 3,
+     "min_neutral_mouth_Pa": 859.6344200047251
+    }
+   ],
+   "total_target": 94,
+   "total": 735,
+   "total_outside": 31
+  },
+  "C02-NF-8x160": {
+   "nominal": [
+    {
+     "partial": 2,
+     "target_count": 0,
+     "detuned_target": 16,
+     "same_mode_count": 16,
+     "within_100_cent_count": 7,
+     "other_mode": 0,
+     "outside_domain": 0,
+     "no_crossing": 5,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 3,
+     "target_count": 6,
+     "detuned_target": 4,
+     "same_mode_count": 10,
+     "within_100_cent_count": 10,
+     "other_mode": 11,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 6,
+     "min_neutral_mouth_Pa": 584.3563185545603
+    },
+    {
+     "partial": 4,
+     "target_count": 0,
+     "detuned_target": 10,
+     "same_mode_count": 10,
+     "within_100_cent_count": 9,
+     "other_mode": 11,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 5,
+     "target_count": 3,
+     "detuned_target": 3,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 3,
+     "min_neutral_mouth_Pa": 845.045119049945
+    },
+    {
+     "partial": 6,
+     "target_count": 5,
+     "detuned_target": 1,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 5,
+     "min_neutral_mouth_Pa": 771.366859808127
+    },
+    {
+     "partial": 7,
+     "target_count": 4,
+     "detuned_target": 2,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 722.6828210362233
+    },
+    {
+     "partial": 8,
+     "target_count": 3,
+     "detuned_target": 2,
+     "same_mode_count": 5,
+     "within_100_cent_count": 5,
+     "other_mode": 16,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 3,
+     "min_neutral_mouth_Pa": 772.3208328507274
+    }
+   ],
+   "total_target": 96,
+   "total": 735,
+   "total_outside": 22
+  },
+  "mouthpiece": {
+   "nominal": [
+    {
+     "partial": 2,
+     "target_count": 0,
+     "detuned_target": 0,
+     "same_mode_count": 0,
+     "within_100_cent_count": 0,
+     "other_mode": 0,
+     "outside_domain": 0,
+     "no_crossing": 21,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 3,
+     "target_count": 0,
+     "detuned_target": 0,
+     "same_mode_count": 0,
+     "within_100_cent_count": 0,
+     "other_mode": 0,
+     "outside_domain": 0,
+     "no_crossing": 21,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 4,
+     "target_count": 0,
+     "detuned_target": 0,
+     "same_mode_count": 0,
+     "within_100_cent_count": 0,
+     "other_mode": 0,
+     "outside_domain": 0,
+     "no_crossing": 21,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 5,
+     "target_count": 0,
+     "detuned_target": 0,
+     "same_mode_count": 0,
+     "within_100_cent_count": 0,
+     "other_mode": 5,
+     "outside_domain": 0,
+     "no_crossing": 16,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 6,
+     "target_count": 0,
+     "detuned_target": 0,
+     "same_mode_count": 0,
+     "within_100_cent_count": 0,
+     "other_mode": 11,
+     "outside_domain": 0,
+     "no_crossing": 10,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 7,
+     "target_count": 0,
+     "detuned_target": 0,
+     "same_mode_count": 0,
+     "within_100_cent_count": 0,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 6,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 8,
+     "target_count": 5,
+     "detuned_target": 7,
+     "same_mode_count": 12,
+     "within_100_cent_count": 11,
+     "other_mode": 6,
+     "outside_domain": 1,
+     "no_crossing": 2,
+     "longest_contiguous_samples": 5,
+     "min_neutral_mouth_Pa": 684.1124222351946
+    }
+   ],
+   "total_target": 22,
+   "total": 735,
+   "total_outside": 13
+  },
+  "resistive": {
+   "nominal": [
+    {
+     "partial": 2,
+     "target_count": 0,
+     "detuned_target": 0,
+     "same_mode_count": 0,
+     "within_100_cent_count": 0,
+     "other_mode": 0,
+     "outside_domain": 0,
+     "no_crossing": 21,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 3,
+     "target_count": 0,
+     "detuned_target": 0,
+     "same_mode_count": 0,
+     "within_100_cent_count": 0,
+     "other_mode": 0,
+     "outside_domain": 0,
+     "no_crossing": 21,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 4,
+     "target_count": 0,
+     "detuned_target": 0,
+     "same_mode_count": 0,
+     "within_100_cent_count": 0,
+     "other_mode": 0,
+     "outside_domain": 0,
+     "no_crossing": 21,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 5,
+     "target_count": 0,
+     "detuned_target": 0,
+     "same_mode_count": 0,
+     "within_100_cent_count": 0,
+     "other_mode": 0,
+     "outside_domain": 0,
+     "no_crossing": 21,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 6,
+     "target_count": 0,
+     "detuned_target": 0,
+     "same_mode_count": 0,
+     "within_100_cent_count": 0,
+     "other_mode": 0,
+     "outside_domain": 1,
+     "no_crossing": 20,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 7,
+     "target_count": 0,
+     "detuned_target": 0,
+     "same_mode_count": 0,
+     "within_100_cent_count": 0,
+     "other_mode": 1,
+     "outside_domain": 5,
+     "no_crossing": 15,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 8,
+     "target_count": 0,
+     "detuned_target": 0,
+     "same_mode_count": 0,
+     "within_100_cent_count": 0,
+     "other_mode": 6,
+     "outside_domain": 5,
+     "no_crossing": 10,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    }
+   ],
+   "total_target": 0,
+   "total": 735,
+   "total_outside": 55
+  },
+  "E2B-0.4": {
+   "nominal": [
+    {
+     "partial": 2,
+     "target_count": 0,
+     "detuned_target": 9,
+     "same_mode_count": 9,
+     "within_100_cent_count": 8,
+     "other_mode": 1,
+     "outside_domain": 3,
+     "no_crossing": 8,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 3,
+     "target_count": 5,
+     "detuned_target": 6,
+     "same_mode_count": 11,
+     "within_100_cent_count": 11,
+     "other_mode": 7,
+     "outside_domain": 1,
+     "no_crossing": 2,
+     "longest_contiguous_samples": 5,
+     "min_neutral_mouth_Pa": 827.4940498012654
+    },
+    {
+     "partial": 4,
+     "target_count": 4,
+     "detuned_target": 5,
+     "same_mode_count": 9,
+     "within_100_cent_count": 9,
+     "other_mode": 12,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 785.5055955533363
+    },
+    {
+     "partial": 5,
+     "target_count": 4,
+     "detuned_target": 3,
+     "same_mode_count": 7,
+     "within_100_cent_count": 7,
+     "other_mode": 14,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 811.6616650995996
+    },
+    {
+     "partial": 6,
+     "target_count": 3,
+     "detuned_target": 3,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 3,
+     "min_neutral_mouth_Pa": 906.0906971305956
+    },
+    {
+     "partial": 7,
+     "target_count": 2,
+     "detuned_target": 4,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 2,
+     "min_neutral_mouth_Pa": 864.8887178223523
+    },
+    {
+     "partial": 8,
+     "target_count": 1,
+     "detuned_target": 4,
+     "same_mode_count": 5,
+     "within_100_cent_count": 5,
+     "other_mode": 16,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 1,
+     "min_neutral_mouth_Pa": 797.9030711314418
+    }
+   ],
+   "total_target": 80,
+   "total": 735,
+   "total_outside": 31
+  },
+  "E2B-1.0": {
+   "nominal": [
+    {
+     "partial": 2,
+     "target_count": 0,
+     "detuned_target": 8,
+     "same_mode_count": 8,
+     "within_100_cent_count": 7,
+     "other_mode": 1,
+     "outside_domain": 3,
+     "no_crossing": 9,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 3,
+     "target_count": 3,
+     "detuned_target": 7,
+     "same_mode_count": 10,
+     "within_100_cent_count": 9,
+     "other_mode": 7,
+     "outside_domain": 2,
+     "no_crossing": 2,
+     "longest_contiguous_samples": 3,
+     "min_neutral_mouth_Pa": 1107.7926700296168
+    },
+    {
+     "partial": 4,
+     "target_count": 4,
+     "detuned_target": 5,
+     "same_mode_count": 9,
+     "within_100_cent_count": 9,
+     "other_mode": 12,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 829.6684425631253
+    },
+    {
+     "partial": 5,
+     "target_count": 4,
+     "detuned_target": 3,
+     "same_mode_count": 7,
+     "within_100_cent_count": 7,
+     "other_mode": 14,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 871.1701810167446
+    },
+    {
+     "partial": 6,
+     "target_count": 3,
+     "detuned_target": 3,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 3,
+     "min_neutral_mouth_Pa": 942.9982865106715
+    },
+    {
+     "partial": 7,
+     "target_count": 2,
+     "detuned_target": 4,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 2,
+     "min_neutral_mouth_Pa": 896.3277839529047
+    },
+    {
+     "partial": 8,
+     "target_count": 1,
+     "detuned_target": 4,
+     "same_mode_count": 5,
+     "within_100_cent_count": 5,
+     "other_mode": 16,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 1,
+     "min_neutral_mouth_Pa": 810.6247247381195
+    }
+   ],
+   "total_target": 77,
+   "total": 735,
+   "total_outside": 31
+  },
+  "C04": {
+   "nominal": [
+    {
+     "partial": 2,
+     "target_count": 0,
+     "detuned_target": 13,
+     "same_mode_count": 13,
+     "within_100_cent_count": 10,
+     "other_mode": 1,
+     "outside_domain": 3,
+     "no_crossing": 4,
+     "longest_contiguous_samples": 0,
+     "min_neutral_mouth_Pa": null
+    },
+    {
+     "partial": 3,
+     "target_count": 5,
+     "detuned_target": 5,
+     "same_mode_count": 10,
+     "within_100_cent_count": 10,
+     "other_mode": 10,
+     "outside_domain": 1,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 5,
+     "min_neutral_mouth_Pa": 832.9473480373854
+    },
+    {
+     "partial": 4,
+     "target_count": 4,
+     "detuned_target": 5,
+     "same_mode_count": 9,
+     "within_100_cent_count": 9,
+     "other_mode": 12,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 788.8330690069342
+    },
+    {
+     "partial": 5,
+     "target_count": 4,
+     "detuned_target": 3,
+     "same_mode_count": 7,
+     "within_100_cent_count": 7,
+     "other_mode": 14,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 4,
+     "min_neutral_mouth_Pa": 815.8653362879581
+    },
+    {
+     "partial": 6,
+     "target_count": 3,
+     "detuned_target": 3,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 3,
+     "min_neutral_mouth_Pa": 921.7287521533685
+    },
+    {
+     "partial": 7,
+     "target_count": 2,
+     "detuned_target": 4,
+     "same_mode_count": 6,
+     "within_100_cent_count": 6,
+     "other_mode": 15,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 2,
+     "min_neutral_mouth_Pa": 874.967249465816
+    },
+    {
+     "partial": 8,
+     "target_count": 1,
+     "detuned_target": 3,
+     "same_mode_count": 4,
+     "within_100_cent_count": 4,
+     "other_mode": 17,
+     "outside_domain": 0,
+     "no_crossing": 0,
+     "longest_contiguous_samples": 1,
+     "min_neutral_mouth_Pa": 828.3026932812414
+    }
+   ],
+   "total_target": 82,
+   "total": 735,
+   "total_outside": 33
+  }
+ },
+ "all_condition_classes": {
+  "trumpet": {
+   "no_crossing": 88,
+   "outside_domain": 23,
+   "detuned_target": 144,
+   "target": 103,
+   "other_mode": 377
+  },
+  "C02": {
+   "no_crossing": 51,
+   "detuned_target": 163,
+   "outside_domain": 31,
+   "other_mode": 396,
+   "target": 94
+  },
+  "C02-NF-8x160": {
+   "no_crossing": 51,
+   "detuned_target": 164,
+   "outside_domain": 22,
+   "other_mode": 402,
+   "target": 96
+  },
+  "mouthpiece": {
+   "no_crossing": 490,
+   "other_mode": 176,
+   "outside_domain": 13,
+   "detuned_target": 34,
+   "target": 22
+  },
+  "resistive": {
+   "no_crossing": 648,
+   "outside_domain": 55,
+   "other_mode": 32
+  },
+  "E2B-0.4": {
+   "no_crossing": 95,
+   "outside_domain": 31,
+   "detuned_target": 150,
+   "other_mode": 379,
+   "target": 80
+  },
+  "E2B-1.0": {
+   "no_crossing": 121,
+   "outside_domain": 31,
+   "detuned_target": 143,
+   "other_mode": 363,
+   "target": 77
+  },
+  "C04": {
+   "no_crossing": 72,
+   "outside_domain": 33,
+   "detuned_target": 163,
+   "other_mode": 385,
+   "target": 82
+  }
+ },
+ "convergence": {
+  "coarse_Hz": 0.25,
+  "fine_Hz": 0.125,
+  "nominal_conditions": 1176,
+  "class_mismatch": 0,
+  "paired_in_domain_nearly_same_root": 883,
+  "max_frequency_difference_Hz": 4.7923610736688715e-05,
+  "max_relative_mouth_Pa_difference": 3.8458784727968265e-06
+ },
+ "transient_class_counts": {
+  "0.8": {
+   "no_sustained_tone": 24
+  },
+  "1.2": {
+   "off_target": 14,
+   "target": 7,
+   "no_sustained_tone": 3
+  },
+  "1.6": {
+   "target": 14,
+   "off_target": 8,
+   "no_sustained_tone": 2
+  }
+ },
+ "source_C04_commit": "6b6d30332617d4a3ae48a237378ffeb586d423ed"
+}
