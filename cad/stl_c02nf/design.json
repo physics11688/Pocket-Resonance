@@ -1,0 +1,59 @@
+{
+ "status": "CAD only; not printed, not measured; playing feel unverified",
+ "base": "C02-F1 (cad_v02.py + cad_v02_portfix.py)",
+ "params": {
+  "out_d": 8.0,
+  "pipe_wall": 2.0,
+  "gap_below_lid": 6.0,
+  "ch_r": 21.0,
+  "ch_L": 72.0,
+  "lid_plug": 8.0,
+  "fit_clear": 0.2,
+  "flange_h": 2.5
+ },
+ "body_diameter_mm": 95.4,
+ "body_height_mm": 164.9,
+ "outlet_tube_length_mm": 150.9,
+ "outlet_bottom_xy_mm": [
+  0.0,
+  0.0
+ ],
+ "chamber_floor_z_mm": 84.94,
+ "standpipe_top_z_mm": 150.94,
+ "chamber_air_cc": 92.3,
+ "standpipe_lid_gap_area_mm2": 150.8,
+ "air_volume_cc": 268.9,
+ "body_material_cc": 896.5,
+ "checks": {
+  "body_watertight_single": true,
+  "air_watertight_single": true,
+  "lid_watertight": true,
+  "bleed_opening_mm2": [
+   18.74
+  ],
+  "outlet_tube_area_mm2_by_z": {
+   "0.5": [
+    50.23
+   ],
+   "10.0": [
+    50.23
+   ],
+   "40.0": [
+    50.23
+   ],
+   "83.9": [
+    50.23
+   ],
+   "94.9": [
+    50.23
+   ],
+   "149.9": [
+    50.23
+   ]
+  },
+  "chamber_annulus_mm2": [
+   1271.87
+  ]
+ },
+ "all_gates_passed": true
+}
