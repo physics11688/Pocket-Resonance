@@ -82,7 +82,7 @@ OUTFILE = os.environ.get("OUT", "v02_bore.json")
 def muffler_end(w, bleed_d, bleed_L, U0=2e-4):
     """impedance of bleed + muffler seen from the closed end (as v0.1)."""
     p = dict(bleed_d=bleed_d, bleed_L=bleed_L, U0=U0, ch_d=42e-3, ch_L=0.072,
-             out_d=2.5e-3, out_L=2.5e-3, n_out=7, R_out=2e6)
+             out_d=2.5e-3, out_L=2.5e-3, n_out=7, R_out=R_FOAM)
     ab = p["bleed_d"] / 2; Sb = np.pi * ab**2
     ao = p["out_d"] / 2
     T_hole = A.mm(A.cyl(w, ao, p["out_L"] + 0.6 * ao), A.series_R(p["R_out"] * p["n_out"]))
@@ -179,7 +179,7 @@ def radiated(x, w=W):
     rs, dl = profile(x)
     Tm = A.chain([A.mouthpiece(w), A.cone(w, 4.4e-3, rs[0], 10e-3, n=5)] + [A.cyl(w, a, dl) for a in rs])
     dummy = dict(bore_d=9.5e-3, L=0.1, bleed_d=x[-2] * 1e-3, bleed_L=x[-1] * 1e-3,
-                 U0=2e-4, ch_d=42e-3, ch_L=0.072, out_d=2.5e-3, out_L=2.5e-3, n_out=7, R_out=2e6)
+                 U0=2e-4, ch_d=42e-3, ch_L=0.072, out_d=2.5e-3, out_L=2.5e-3, n_out=7, R_out=R_FOAM)
     _, Zend, urad_per_pend = A.device_parts(w, dummy)
     Zin, u_end = A.zin_and_uout(Tm, Zend)
     return Zin, urad_per_pend * Zend * u_end
