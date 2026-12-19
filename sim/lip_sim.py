@@ -55,6 +55,10 @@ def impedance(name, f):
         import json, opt_v02_bore as O
         x = json.load(open(os.path.join(ROOT, "sim/results/v02_bore.json")))["x"]
         return O.zin(x, w, A.mouthpiece(w))
+    if name.startswith("bore:"):           # any optimiser result json, e.g. bore:v03_bore.json
+        import json, opt_v02_bore as O
+        x = json.load(open(os.path.join(ROOT, "sim/results", name[5:])))["x"]
+        return O.zin(x, w, A.mouthpiece(w))
     if name == "A01":
         import a01_1d_review
         return a01_1d_review.a01(w)[0]

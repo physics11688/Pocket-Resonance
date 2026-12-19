@@ -41,7 +41,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = np.linspace(170, 1050, 900)
 W = 2 * np.pi * F
 TGT = 116.5 * np.arange(2, 9)
-NCTRL = 6
+NCTRL = int(os.environ.get("NCTRL", 6))
+# control-point positions (fraction of L).  6 points: equally spaced (C02).
+# 8 points (C03 trial): denser near the input, where the high peaks are set.
+CTRL_S = {6: np.linspace(0, 1, 6), 8: np.array([0, .04, .1, .2, .4, .6, .8, 1.0])}
+R_MAX = float(os.environ.get("R_MAX", 9.0))
 SEG = 0.01                                  # 10 mm discretisation
 
 MP = A.mouthpiece(W)
@@ -63,6 +67,16 @@ TREF = np.array([TM[np.argmin(abs(TF - t))] for t in TGT])
 TUNE_TO = os.environ.get("TUNE_TO", "trumpet")
 TPEAK = np.array([TF[np.argmin(abs(TF - t))] for t in TGT])
 AIM = TPEAK if TUNE_TO == "trumpet" else TGT
+# Optional played-pitch correction (C03 and later): cents by which the lips play
+# this kind of bore sharp of its own peak, relative to the trumpet (measured in
+# the lip simulation of the previous candidate).  Aim the peaks the other way.
+_sh = os.environ.get("AIM_SHIFT_CENTS")
+AIM_SHIFT = np.array([float(v) for v in _sh.split(",")]) if _sh else np.zeros(len(TGT))
+AIM = AIM * 2 ** (-AIM_SHIFT / 1200)
+_rm = os.environ.get("RATIO_MIN")
+RATIO_MIN = np.array([float(v) for v in _rm.split(",")]) if _rm else np.full(len(TGT), 0.9)
+X0 = os.environ.get("X0")              # json with "x" to seed the population
+OUTFILE = os.environ.get("OUT", "v02_bore.json")
 
 
 def muffler_end(w, bleed_d, bleed_L, U0=2e-4):
@@ -79,18 +93,19 @@ def muffler_end(w, bleed_d, bleed_L, U0=2e-4):
 
 
 def profile(x):
-    r = np.array(x[:NCTRL]) * 1e-3
-    L = x[NCTRL]
+    n_c = len(x) - 3                      # works for any stored candidate
+    r = np.array(x[:n_c]) * 1e-3
+    L = x[n_c]
     n = int(round(L / SEG))
     s = (np.arange(n) + 0.5) / n
-    rs = np.interp(s, np.linspace(0, 1, NCTRL), r)
+    rs = np.interp(s, CTRL_S[n_c], r)
     return rs, L / n
 
 
 def zin(x, w=W, mp=MP):
     rs, dl = profile(x)
     Tm = A.chain([mp, A.cone(w, 4.4e-3, rs[0], 10e-3, n=5)] + [A.cyl(w, a, dl) for a in rs])
-    Zend = muffler_end(w, x[NCTRL + 1] * 1e-3, x[NCTRL + 2] * 1e-3)
+    Zend = muffler_end(w, x[-2] * 1e-3, x[-1] * 1e-3)
     return A.zin_and_uout(Tm, Zend)[0]
 
 
@@ -111,7 +126,7 @@ def dc_drop(x, q=DC_FLOW):
     """mean-flow loss: bore friction + bleed (K=1) + 7 holes (K=1) + assumed foam."""
     rs, dl = profile(x)
     d = sum(pipe_drop(q, 2 * a, dl) for a in rs)
-    d += pipe_drop(q, x[NCTRL + 1] * 1e-3, x[NCTRL + 2] * 1e-3, k=1)
+    d += pipe_drop(q, x[-2] * 1e-3, x[-1] * 1e-3, k=1)
     d += pipe_drop(q / 7, 2.5e-3, 2.5e-3, k=1)
     return d + R_FOAM * q
 
@@ -122,21 +137,22 @@ def cost(x):
     except Exception:
         return 1e6
     j = np.sum((c / 10) ** 2)
-    j += 400 * np.sum(np.clip(0.9 - r, 0, None) ** 2)          # want >= 0.9x trumpet
+    j += 400 * np.sum(np.clip(RATIO_MIN - r, 0, None) ** 2)    # want >= 0.9x trumpet (default)
     j += 20 * np.sum(np.clip(r - 2.0, 0, None) ** 2)            # avoid huge peaks
     j += sum(spur)
     j += 0.05 * max(0.0, dc_drop(x) - DC_LIMIT)
     return j
 
 
-BOUNDS = [(3.5, 9.0)] * NCTRL + [(1.15, 1.6), (2.5, 5.0), (60, 200)]
+BOUNDS = [(3.5, R_MAX)] * NCTRL + [(1.15, 1.6), (2.5, 5.0), (60, 200)]
 V01 = [4.75] * NCTRL + [1.255, 3.0, 100]
 
 if __name__ == "__main__":
     maxiter = int(sys.argv[1]) if len(sys.argv) > 1 else 80
     c0, r0, _ = evaluate(V01)
     print("v0.1 (no end bulb) cents", np.round(c0).astype(int), "ratio", np.round(r0, 2))
-    res = differential_evolution(cost, BOUNDS, maxiter=maxiter, popsize=12, seed=3,
+    kw = dict(x0=json.load(open(X0))["x"]) if X0 else {}
+    res = differential_evolution(cost, BOUNDS, maxiter=maxiter, popsize=12, seed=3, **kw,
                                  tol=1e-7, polish=False, workers=-1, updating="deferred")
     x = res.x
     c, r, spur = evaluate(x)
@@ -151,17 +167,18 @@ if __name__ == "__main__":
     print(f"mean-flow loss at 0.2 L/s: {dc_drop(x):.0f} Pa (incl. assumed foam {R_FOAM*DC_FLOW:.0f} Pa)")
     os.makedirs(os.path.join(ROOT, "sim/results"), exist_ok=True)
     json.dump(dict(x=list(map(float, x)), cents=list(map(float, c)), ratio=list(map(float, r)),
-                   bore_air_cc=float(vol), nctrl=NCTRL, tune_to=TUNE_TO,
+                   bore_air_cc=float(vol), nctrl=NCTRL, ctrl_s=CTRL_S[NCTRL].tolist(), tune_to=TUNE_TO,
                    cents_vs="trumpet peaks" if TUNE_TO == "trumpet" else "harmonic series",
-                   dc_drop_Pa_0p2Lps=float(dc_drop(x)), radiation=A.RADIATION),
-              open(os.path.join(ROOT, "sim/results/v02_bore.json"), "w"), indent=1)
+                   dc_drop_Pa_0p2Lps=float(dc_drop(x)), radiation=A.RADIATION,
+                   aim_shift_cents=list(map(float, AIM_SHIFT)), ratio_min=list(map(float, RATIO_MIN))),
+              open(os.path.join(ROOT, "sim/results", OUTFILE), "w"), indent=1)
 
 
 def radiated(x, w=W):
     """radiated volume velocity per unit lip-side pressure (bleed -> muffler -> air)."""
     rs, dl = profile(x)
     Tm = A.chain([A.mouthpiece(w), A.cone(w, 4.4e-3, rs[0], 10e-3, n=5)] + [A.cyl(w, a, dl) for a in rs])
-    dummy = dict(bore_d=9.5e-3, L=0.1, bleed_d=x[NCTRL + 1] * 1e-3, bleed_L=x[NCTRL + 2] * 1e-3,
+    dummy = dict(bore_d=9.5e-3, L=0.1, bleed_d=x[-2] * 1e-3, bleed_L=x[-1] * 1e-3,
                  U0=2e-4, ch_d=42e-3, ch_L=0.072, out_d=2.5e-3, out_L=2.5e-3, n_out=7, R_out=2e6)
     _, Zend, urad_per_pend = A.device_parts(w, dummy)
     Zin, u_end = A.zin_and_uout(Tm, Zend)
