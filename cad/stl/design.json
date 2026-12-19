@@ -1,0 +1,35 @@
+{
+ "params": {
+  "bore_d": 9.5,
+  "L_acoustic": 1255.0,
+  "end_taper": 20.0,
+  "end_d": 15.8,
+  "end_L": 59.0,
+  "bleed_d": 3.0,
+  "bleed_L": 100.0,
+  "helix_R": 36.0,
+  "pitch": 14.0,
+  "bulb_slope": 0.3,
+  "wall": 3.0,
+  "rec_top_d": 10.7,
+  "rec_taper": 0.05,
+  "rec_depth": 28.0,
+  "cav_r": 21.0,
+  "cav_volume_cc": 63.0,
+  "lid_plug": 8.0,
+  "fit_clear": 0.2,
+  "seg": 48
+ },
+ "result": {
+  "body_diameter_mm": 93.8,
+  "body_height_mm": 163.1,
+  "helix_turns": 5.39,
+  "acoustic_main_length_mm": 1255.0,
+  "bleed_length_mm": 100.0,
+  "cavity_volume_cc": 100.0,
+  "cavity_height_mm": 80.2,
+  "body_watertight": true,
+  "lid_watertight": true,
+  "body_volume_cc": 909.8
+ }
+}
