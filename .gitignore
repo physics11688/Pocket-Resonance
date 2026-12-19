@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+prototypes/*/simulation/recomputed_voxel.json

@@ -1,0 +1,128 @@
+[
+  {
+    "file": "base.stl",
+    "triangles": 6380,
+    "components": 1,
+    "edge_nonmanifold": 0,
+    "inconsistent_edges": 0,
+    "degenerate_triangles": 0,
+    "volume_cm3": 52.22172089691563,
+    "size_mm": [
+      65.97999954223633,
+      66.0,
+      31.874229431152344
+    ]
+  },
+  {
+    "file": "body.stl",
+    "triangles": 4468,
+    "components": 1,
+    "edge_nonmanifold": 0,
+    "inconsistent_edges": 0,
+    "degenerate_triangles": 0,
+    "volume_cm3": 57.799982252188116,
+    "size_mm": [
+      65.9000015258789,
+      58.97114181518555,
+      55.0
+    ]
+  },
+  {
+    "file": "fit_gauge.stl",
+    "triangles": 6576,
+    "components": 3,
+    "edge_nonmanifold": 0,
+    "inconsistent_edges": 0,
+    "degenerate_triangles": 0,
+    "volume_cm3": 16.32061035878214,
+    "size_mm": [
+      66.0,
+      20.0,
+      23.0
+    ]
+  },
+  {
+    "file": "gasket_3.stl",
+    "triangles": 3392,
+    "components": 1,
+    "edge_nonmanifold": 0,
+    "inconsistent_edges": 0,
+    "degenerate_triangles": 0,
+    "volume_cm3": 0.997998656718806,
+    "size_mm": [
+      65.95810317993164,
+      66.0,
+      0.5
+    ]
+  },
+  {
+    "file": "gasket_plenum.stl",
+    "triangles": 2424,
+    "components": 1,
+    "edge_nonmanifold": 0,
+    "inconsistent_edges": 0,
+    "degenerate_triangles": 0,
+    "volume_cm3": 0.6603179082081051,
+    "size_mm": [
+      65.95810317993164,
+      66.0,
+      0.5
+    ]
+  },
+  {
+    "file": "inlet.stl",
+    "triangles": 4352,
+    "components": 1,
+    "edge_nonmanifold": 0,
+    "inconsistent_edges": 0,
+    "degenerate_triangles": 0,
+    "volume_cm3": 11.530773844466514,
+    "size_mm": [
+      65.95810317993164,
+      66.0,
+      34.0
+    ]
+  },
+  {
+    "file": "outlet.stl",
+    "triangles": 4832,
+    "components": 1,
+    "edge_nonmanifold": 0,
+    "inconsistent_edges": 0,
+    "degenerate_triangles": 0,
+    "volume_cm3": 11.899647994149595,
+    "size_mm": [
+      65.95810317993164,
+      66.0,
+      36.900001525878906
+    ]
+  },
+  {
+    "file": "outlet_long.stl",
+    "triangles": 4832,
+    "components": 1,
+    "edge_nonmanifold": 0,
+    "inconsistent_edges": 0,
+    "degenerate_triangles": 0,
+    "volume_cm3": 12.143473330335759,
+    "size_mm": [
+      65.95810317993164,
+      66.0,
+      39.900001525878906
+    ]
+  },
+  {
+    "file": "outlet_short.stl",
+    "triangles": 4832,
+    "components": 1,
+    "edge_nonmanifold": 0,
+    "inconsistent_edges": 0,
+    "degenerate_triangles": 0,
+    "volume_cm3": 11.655822632126762,
+    "size_mm": [
+      65.95810317993164,
+      66.0,
+      33.900001525878906
+    ]
+  }
+]
