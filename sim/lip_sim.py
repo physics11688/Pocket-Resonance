@@ -13,6 +13,7 @@ Bowsher 1982, Cullen et al. 2000, Velut et al. 2017):
 The same lips are coupled to four "resonators":
     trumpet      reference Bb trumpet model
     B01          Claude closed-pipe v0.1 (cad/, sim/): closed pipe + bleed + muffler
+    C02          closed-pipe v0.2 candidate (sim/opt_v02_bore.py -> results/v02_bore.json)
     A01          ChatGPT parallel three-cavity (prototypes/A01), via the independent
                  1D model sim/a01_1d_review.py (not the 3D FV model)
     mouthpiece   mouthpiece alone (free buzzing)
@@ -50,6 +51,10 @@ def impedance(name, f):
         return A.zin_and_uout(T, ZL)[0]
     if name in ("device", "B01"):
         return A.device(w, DEVICE_P)[0]
+    if name == "C02":
+        import json, opt_v02_bore as O
+        x = json.load(open(os.path.join(ROOT, "sim/results/v02_bore.json")))["x"]
+        return O.zin(x, w, A.mouthpiece(w))
     if name == "A01":
         import a01_1d_review
         return a01_1d_review.a01(w)[0]
@@ -171,7 +176,7 @@ def _thresh_job(args):
 
 # "mouthpiece" and "resistive" are available but the one-mass lip model cannot
 # reproduce free buzzing (a known limitation), so they are not run by default.
-NAMES = ["trumpet", "B01", "A01"]
+NAMES = ["trumpet", "B01", "C02", "A01"]
 PARTIALS = 116.5 * np.arange(2, 9)
 
 if __name__ == "__main__":

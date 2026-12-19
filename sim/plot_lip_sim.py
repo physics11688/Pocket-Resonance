@@ -10,7 +10,7 @@ d = json.load(open(os.path.join(ROOT, "sim/results/lip_sim.json")))
 names = d.get("names", ["trumpet", "B01", "A01"])
 P = 116.5 * np.arange(2, 9)
 LBL = ["C4", "G4", "C5", "E5", "G5", "(B♭5)", "C6"]
-col = {"trumpet": "#555", "B01": "#c0392b", "A01": "#2471a3"}
+col = {"trumpet": "#555", "B01": "#c0392b", "C02": "#1e8449", "A01": "#2471a3"}
 
 fig, axs = plt.subplots(1, len(names), figsize=(5 * len(names), 5), sharey=True)
 for ax, nm in zip(axs, names):
