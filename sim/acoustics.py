@@ -28,12 +28,12 @@ def cone(w, a1, a2, L, n=None):
     T = np.eye(2, dtype=complex)
     for i in range(n):
         a = a1 + (a2 - a1) * (i + 0.5) / n
-        T = T @ cyl(w, a, L / n)
+        T = mm(T, cyl(w, a, L / n))
     return T
 
 
 def series_R(R):
-    return np.array([[1, R], [0, 1]], dtype=complex)
+    return np.array([[1, R], [0, 1]], dtype=complex)  # broadcasts in mm()
 
 
 def z_rad(w, a):
@@ -44,10 +44,15 @@ def z_rad(w, a):
     return Zc * num / (1 + num)
 
 
+def mm(A, B):
+    """2x2 matrix product that also works on stacks shaped (2,2,F)."""
+    return np.einsum("ij...,jk...->ik...", A, B)
+
+
 def chain(mats):
     T = np.eye(2, dtype=complex)
     for M in mats:
-        T = T @ M
+        T = mm(T, M)
     return T
 
 
@@ -118,7 +123,7 @@ def device_parts(w, p):
     ao = p["out_d"] / 2
     T_hole = cyl(w, ao, p["out_L"] + 0.6 * ao)   # incl. inner end correction
     Zh_rad = z_rad(w, ao)
-    T_hole = T_hole @ series_R(p.get("R_out", 0.0) * p["n_out"])  # porous/felt resistance (total)
+    T_hole = mm(T_hole, series_R(p.get("R_out", 0.0) * p["n_out"]))  # porous/felt resistance (total)
     Zhole_in, uh = zin_and_uout(T_hole, Zh_rad)
     Zout = Zhole_in / p["n_out"]
     T_ch = cyl(w, ach, p["ch_L"])
