@@ -4,6 +4,10 @@
 
 
 
+## 2026-12-20 — ChatGPT 主管2点と低音持続（1D計算）
+
+Linux sim/reviewで export OPENBLAS_NUM_THREADS=1。python dual_attack.py（16案）、引数 trace DA33 DA23 または trace DA12 DA02、pair DA12 DA02 DA33 DA23、feel DA33 等。python dual_extra.py DA33 DA23、python dual_report.py dual_alt_extra.json、python low_match.py dual_pair.json。低いド±50 centを100 ms継続した区間の先頭で評価。追加18条件中基準成立14。L4は12/14、DA33/DA23は14/14で成功時最大遅れ160→70/80 ms。既存16条件も14→16。450 ms時点の同条件±10 centでDA23は低いド24/26、低いソ22/22。DA23はL4の半径制御点（0始まり）4を−0.09、2を−0.08 mm。定常圧損比1.039、ミ9/30、ただしcap2/4は10045/9960 msとL4より悪化。DA02はcap4が5740 ms、cap2は8335 ms。単音試験の改善をスラーに一般化できず交代保留。公差・3D・実測未確認。
+
 ## 2026-12-20 — ChatGPT 低いドの持続開始と音程（1D計算）
 
 Linux sim/reviewで export OPENBLAS_NUM_THREADS=1。python low_attack.py、python attack_tests.py、python attack_scan.py、python attack_confirm.py（引数なし、pair、feel）、python attack_report.py、python low_match.py attack_pair.json。1.4秒、息圧20 msランプ、1250〜3000 Pa×唇比6通り。40 ms Hann窓10 ms刻み、窓中心50 msから最大スペクトル成分が100 ms継続した先頭を記録。配列は±100 cent、±50 cent（いずれもmax(50 Pa,口腔圧2%)）、±50 centかつ20%。判定基準231.5 Hz。実際の発音時刻ではない。
