@@ -4,9 +4,9 @@ the nonlinear lip model (computed: 1D + one-mass lip; not measured).
 Score (lower is better), averaged over the nominal design + N_MC printed copies
 (feel_robust.perturb, common random numbers for every candidate):
   (cap2 + cap4)/1000          capped slur settle at 2 and 4 kPa (feel_robust.capped)
-  + 0.5 * sum_n max(0, onset_trumpet[n] - onset[n])
+  + W_ON * sum_n max(0, onset_trumpet[n] - onset[n])   per copy (W_ON 5 = hard floor)
   + 200 * max(0, dc_nominal - DC_NOM)   static resistance margin (default 1.035)
-  + 2 * max(0, loud_nominal - LOUD)     loud_proxy max dB(A) re trumpet (default -35)
+  + W_LOUD * max(0, loud_nominal - LOUD)     loud_proxy max dB(A) re trumpet (default -35)
 Search: (1+LAM) evolution strategy with the 1/5 step rule on the 10 termination
 parameters.  Main bore fixed.
 Usage: OPENBLAS_NUM_THREADS=1 GEN=30 python3 sim/opt_feel_robust.py <start.json|abs> <out.json>
@@ -19,6 +19,7 @@ import feel_robust as FR
 N_MC = int(os.environ.get("N_MC", 2)); LAM = int(os.environ.get("LAM", 4))
 GEN = int(os.environ.get("GEN", 30)); DC_NOM = float(os.environ.get("DC_NOM", 1.035))
 LOUD = float(os.environ.get("LOUD", -35.0))
+W_ON = float(os.environ.get("W_ON", 0.5)); W_LOUD = float(os.environ.get("W_LOUD", 2.0))
 STEP = dict(d=0.4, L=4.0, cc=0.04)
 TR = FR.TRUMPET["onset"]
 
@@ -30,9 +31,9 @@ def copies(d):
 
 def score(ms):
     nom = ms[0]
-    s = np.mean([(m["cap2"] + m["cap4"]) / 1000 + 0.5 * sum(max(0, t - c) for t, c in zip(TR, m["onset"]))
+    s = np.mean([(m["cap2"] + m["cap4"]) / 1000 + W_ON * sum(max(0, t - c) for t, c in zip(TR, m["onset"]))
                  for m in ms])
-    return float(s + 200 * max(0, nom["dc_max"] - DC_NOM) + 2 * max(0, nom["loud_max"] - LOUD))
+    return float(s + 200 * max(0, nom["dc_max"] - DC_NOM) + W_LOUD * max(0, nom["loud_max"] - LOUD))
 
 
 def evaluate(cands):
@@ -74,5 +75,5 @@ if __name__ == "__main__":
               f"onset {bm['onset']} cap {bm['cap2']:.0f}/{bm['cap4']:.0f} t {time.time()-t0:.0f}s", flush=True)
         r = dict(best, status="computed: 1D + one-mass lip, tolerance-aware (opt_feel_robust.py)",
                  feel_score=bs, feel_metrics=bm, history=hist,
-                 settings=dict(N_MC=N_MC, LAM=LAM, DC_NOM=DC_NOM, LOUD=LOUD, start=os.path.basename(sys.argv[1])))
+                 settings=dict(W_ON=W_ON, W_LOUD=W_LOUD, N_MC=N_MC, LAM=LAM, DC_NOM=DC_NOM, LOUD=LOUD, start=os.path.basename(sys.argv[1])))
         json.dump(r, open(out, "w"), indent=1)

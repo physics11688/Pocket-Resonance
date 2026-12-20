@@ -36,7 +36,7 @@
   50.0
  ],
  "k_tube": 0.37207031249999994,
- "status": "computed: 1D + one-mass lip, tolerance-aware (opt_feel_robust.py)",
+ "status": "ABORTED at gen 5: C4 onset fell to 4/30 (owner: unacceptable). Superseded by c11_feel_b (W_ON=5 onset floor).",
  "feel_score": 13.127746323705987,
  "feel_metrics": {
   "dc_max": 1.0297917959677518,
