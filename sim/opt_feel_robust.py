@@ -32,6 +32,14 @@ W_DC = float(os.environ.get("W_DC", 200.0))
 # W_NOTE: per-note multipliers on the onset shortfall (C4 G4 C5 E5 G5 Bb5 C6)
 W_NOTE = [float(x) for x in os.environ.get("W_NOTE", "1,1,1,1,1,1,1").split(",")]
 MC_WARP = float(os.environ.get("MC_WARP", 0.0))  # shift (cents) applied to the MC copies too
+# METRIC=v2: feel_robust.feel_many2 (sound within +-100 c, pitch re trumpet, slur with
+# ChatGPT's autocorrelation tracker); per copy
+#   (capN2+capN4)/1000 + W_ON*sum w_n max(0, sound100_trumpet - sound100)
+#   + W_PITCH*sum_n max(0, |cents_n| - PTOL)/10   (silent note: PITCH_SILENT)
+METRIC = os.environ.get("METRIC", "v1")
+W_PITCH = float(os.environ.get("W_PITCH", 1.0)); PTOL = float(os.environ.get("PTOL", 10.0))
+PITCH_SILENT = 5.0
+W_RAD = float(os.environ.get("W_RAD", 0.0))       # step (mm) on the main bore radii; 0 = fixed
 
 
 def copies(d):
@@ -39,7 +47,20 @@ def copies(d):
     return [dict(d, _warp_cents=w) for w in WARPS] + [dict(FR.perturb(d, rng), _warp_cents=MC_WARP) for _ in range(N_MC)]
 
 
+def score2(ms):
+    nom = ms[0]; T2 = FR.TRUMPET2
+    def one(m):
+        v = (m["capN2"] + m["capN4"]) / 1000
+        v += W_ON * sum(w * max(0, t - s) for w, t, s in zip(W_NOTE, T2["sound100"], m["sound100"]))
+        v += W_PITCH * sum(PITCH_SILENT if c is None else max(0, abs(c) - PTOL) / 10 for c in m["cents"])
+        return v
+    s = np.mean([one(m) for m in ms])
+    return float(s + W_DC * max(0, nom["dc_max"] - DC_NOM) + W_LOUD * max(0, nom["loud_max"] - LOUD))
+
+
 def score(ms):
+    if METRIC == "v2":
+        return score2(ms)
     nom = ms[0]
     s = np.mean([(m["cap2"] + m["cap4"]) / 1000 + W_ON * sum(w * max(0, t - c) for w, t, c in zip(W_NOTE, TR, m["onset"]))
                  for m in ms])
@@ -51,7 +72,7 @@ def evaluate(cands):
     for i, c in enumerate(cands):
         for j, d in enumerate(copies(c)):
             ds[f"c{i}_{j}"] = d
-    R = FR.feel_many(ds, os.cpu_count())
+    R = (FR.feel_many2 if METRIC == "v2" else FR.feel_many)(ds, os.cpu_count())
     n = len(WARPS) + N_MC
     return [(score([R[f"c{i}_{j}"] for j in range(n)]), R[f"c{i}_0"]) for i in range(len(cands))]
 
@@ -65,6 +86,11 @@ def mutate(d, sig, rng):
             t[k] = max(5.0, t[k] + sig * STEP["L"] * rng.normal())
         elif k.endswith("_cc"):
             t[k] *= np.exp(sig * STEP["cc"] * rng.normal())
+    if W_RAD:
+        mr = list(d["main"])
+        for j in range(len(mr) - 1):
+            mr[j] = max(2.0, mr[j] + sig * W_RAD * rng.normal())
+        d["main"] = mr
     if W_LEN:
         d["main"] = list(d["main"][:-1]) + [d["main"][-1] * float(np.exp(sig * W_LEN * rng.normal()))]
     return d
@@ -84,9 +110,14 @@ if __name__ == "__main__":
         else:
             sig *= 0.85
         sig = float(np.clip(sig, 0.2, 3.0)); hist.append(dict(gen=g, score=bs, sigma=sig, metrics=bm))
-        print(f"gen {g} score {bs:.3f} sig {sig:.2f} dc {bm['dc_max']:.4f} loud {bm['loud_max']:.1f} "
-              f"onset {bm['onset']} cap {bm['cap2']:.0f}/{bm['cap4']:.0f} t {time.time()-t0:.0f}s", flush=True)
+        if METRIC == "v2":
+            ce = [None if c is None else round(c) for c in bm["cents"]]
+            print(f"gen {g} score {bs:.3f} sig {sig:.2f} dc {bm['dc_max']:.4f} loud {bm['loud_max']:.1f} "
+                  f"sound100 {bm['sound100']} cents {ce} capN {bm['capN2']:.0f}/{bm['capN4']:.0f} t {time.time()-t0:.0f}s", flush=True)
+        else:
+            print(f"gen {g} score {bs:.3f} sig {sig:.2f} dc {bm['dc_max']:.4f} loud {bm['loud_max']:.1f} "
+                  f"onset {bm['onset']} cap {bm['cap2']:.0f}/{bm['cap4']:.0f} t {time.time()-t0:.0f}s", flush=True)
         r = dict(best, status="computed: 1D + one-mass lip, tolerance-aware (opt_feel_robust.py)",
                  feel_score=bs, feel_metrics=bm, history=hist,
-                 settings=dict(W_NOTE=W_NOTE, MC_WARP=MC_WARP, W_DC=W_DC, WARPS=WARPS, W_LEN=W_LEN, W_ON=W_ON, W_LOUD=W_LOUD, N_MC=N_MC, LAM=LAM, DC_NOM=DC_NOM, LOUD=LOUD, start=os.path.basename(sys.argv[1])))
+                 settings=dict(METRIC=METRIC, W_PITCH=W_PITCH, PTOL=PTOL, W_RAD=W_RAD, W_NOTE=W_NOTE, MC_WARP=MC_WARP, W_DC=W_DC, WARPS=WARPS, W_LEN=W_LEN, W_ON=W_ON, W_LOUD=W_LOUD, N_MC=N_MC, LAM=LAM, DC_NOM=DC_NOM, LOUD=LOUD, start=os.path.basename(sys.argv[1])))
         json.dump(r, open(out, "w"), indent=1)

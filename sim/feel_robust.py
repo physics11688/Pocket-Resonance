@@ -110,6 +110,70 @@ def perturb(d, rng):
     return d
 
 
+
+# ---- v2 metrics (after ChatGPT's tracker/boundary findings, worklog 2026-12-20) ----
+# sound100: starts within +-100 cents of the intended partial (30 per note);
+# cents: median pitch of those starts minus the trumpet's median (same settings);
+# capN: capped slur settle scored with ChatGPT's 30 ms autocorrelation tracker
+# (review/period_glide.periodic, imported).  Reference values: review_onset_pitch.json,
+# review_period_cap.json.
+TRUMPET2 = dict(sound100=[10, 9, 10, 8, 10, 8, 8],
+                med=[38.21, 71.16, 23.78, 10.34, 24.20, 47.87, 47.82], capN2=3180, capN4=4965)
+PG = None
+
+
+def _pg():
+    global PG
+    if PG is None:
+        sys.path.insert(0, os.path.join(HERE, "review")); cwd = os.getcwd()
+        os.chdir(os.path.join(HERE, "review"))
+        try:
+            import period_glide as _P
+        finally:
+            os.chdir(cwd)
+        PG = _P
+    return PG
+
+
+def _onset2(a):
+    k, n = a; t = LA.TARGETS[n]; cs = []
+    for pm in (3000., 5000., 7000.):
+        for r in RAT:
+            p, _ = L.simulate(k, t * r, pm); f0, rms, _ = L.analyse(p, pm)
+            c = 1200 * np.log2(max(f0, 1) / t)
+            if rms > 50 and abs(c) < 100:
+                cs.append(float(c))
+    return k, n, cs
+
+
+def _glide2(a):
+    k, pm, up = a
+    p, flt = CF.G.simulate_glide(k, pm, up)
+    tr = T.transitions(PG.periodic(p, flt), up)
+    return k, pm, sum(min(x["settle_ms"], CAP) if x["ok"] and x["settle_ms"] is not None else CAP for x in tr)
+
+
+def feel_many2(designs, pool):
+    """v2 metrics: dc_max, loud_max, sound100[7], cents[7] (None if silent), capN2, capN4."""
+    _pg(); out = {}
+    for tag, d in designs.items():
+        fn = _file({k: v for k, v in d.items() if k != "_warp_cents"}, tag)
+        sc = 2 ** (d.get("_warp_cents", 0.0) / 1200)
+        L._Z[tag] = np.fft.irfft(EV.z_of(fn, _F / sc), L.NFFT)[: L.NFFT // 2]
+        dcr, loud = static(d, tag)
+        out[tag] = dict(dc_max=dcr, loud_max=loud, sound100=[0] * 7, cents=[None] * 7, capN2=0.0, capN4=0.0)
+    jobs = [(k, n) for k in designs for n in range(7)]
+    gj = [(k, pm, up) for k in designs for pm in (2000., 4000.) for up in (True, False)]
+    with Pool(pool) as p:
+        R1 = p.map(_onset2, jobs, chunksize=1)
+        R2 = p.map(_glide2, gj, chunksize=1)
+    for k, n, cs in R1:
+        out[k]["sound100"][n] = len(cs)
+        out[k]["cents"][n] = float(np.median(cs) - TRUMPET2["med"][n]) if cs else None
+    for k, pm, v in R2:
+        out[k][f"capN{int(pm / 1000)}"] += float(v)
+    return out
+
 TRUMPET = dict(onset=[7, 1, 7, 7, 8, 6, 5], settle2=1615, settle4=2225)
 
 if __name__ == "__main__":
