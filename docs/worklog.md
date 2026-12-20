@@ -4,6 +4,12 @@
 
 
 
+## 2026-12-20 — ChatGPT DA23主管・閉端枝と共鳴位置（1D計算）
+
+Linux sim/review、export OPENBLAS_NUM_THREADS=1。python shift_scan.py（0,−2,+2.5,+4 cent）、引数 S0 S2 S7 で追加−3.5,+1,+5.5 cent。report shift_scan.json 等で集計。python shift_check.py attack S2（extra/pair/notes、S7も同様）、python dual_report.py shift_attack.json、python low_match.py shift_pair.json。S0=DA23、S2=主管+1 mm、S7=主管−1.5 mm・閉端枝径+0.06 mm長+1 mm。
+
+追加3条件平均cap2/4 msはDA23 8950/9348、S2 7353/8278、S7 8152/6342。全7条件では9361/8507、8231/8070、8921/6555。低音4遷移だけの全7条件平均は5852/3982、6101/4431、5954/3811。公称C4±50 cent 100 ms持続は全案16/16+14/14、最大遅れ120/80→110/70、S7は230/170 ms。G4±10 cent全案22/22、C4は24→23、S7は24/26。S2は立ち上がり候補、低音スラー悪化で採用保留。ずれは周波数軸一様変更のみ、実温度や印刷公差・動的抵抗・3D・試奏未確認。次は低音4遷移を直接制約。
+
 ## 2026-12-20 — ChatGPT DA23閉端枝の感度（計算、交代保留）
 
 Linux sim/review、export OPENBLAS_NUM_THREADS=1。python branch_slur.py、python branch_check.py shift BR0 BR7 BR4、同スクリプトの attack / extra / pair / notes 各モードは BR7 BR4、python branch_report.py、python branch_fine.py。BR0=DA23、閉端枝13変更と追加1案。BR4（内径+0.12 mm）は公称cap2/4合計10045/9960→8205/8015 ms、静的抵抗比1.0385、推定相対音量−36.10 dB(A)。低C ±50 cent 100 ms持続16/16＋14/14、低C/G ±10 cent一致24/26、22/22を維持。共鳴位置のみ−2/+2.5/+4 centずらした平均は9543/7182→10082/8918 msと悪化。BR7も悪化。追加の径+0.06 mmも両圧改善なし。公称値での過適合に注意。形状誤差や温度分布そのものは未検証。次は各遷移別に複数ずれを最初から評価。1D・一質点のみ、動的抵抗・3D・実測未確認。
