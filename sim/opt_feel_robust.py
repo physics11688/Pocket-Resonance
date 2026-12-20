@@ -29,16 +29,19 @@ TR = FR.TRUMPET["onset"]
 WARPS = [float(x) for x in os.environ.get("WARPS", "0").split(",")]
 W_LEN = float(os.environ.get("W_LEN", 0.0))      # step (relative) on the main bore length; 0 = fixed
 W_DC = float(os.environ.get("W_DC", 200.0))
+# W_NOTE: per-note multipliers on the onset shortfall (C4 G4 C5 E5 G5 Bb5 C6)
+W_NOTE = [float(x) for x in os.environ.get("W_NOTE", "1,1,1,1,1,1,1").split(",")]
+MC_WARP = float(os.environ.get("MC_WARP", 0.0))  # shift (cents) applied to the MC copies too
 
 
 def copies(d):
     rng = np.random.default_rng(12345)
-    return [dict(d, _warp_cents=w) for w in WARPS] + [FR.perturb(d, rng) for _ in range(N_MC)]
+    return [dict(d, _warp_cents=w) for w in WARPS] + [dict(FR.perturb(d, rng), _warp_cents=MC_WARP) for _ in range(N_MC)]
 
 
 def score(ms):
     nom = ms[0]
-    s = np.mean([(m["cap2"] + m["cap4"]) / 1000 + W_ON * sum(max(0, t - c) for t, c in zip(TR, m["onset"]))
+    s = np.mean([(m["cap2"] + m["cap4"]) / 1000 + W_ON * sum(w * max(0, t - c) for w, t, c in zip(W_NOTE, TR, m["onset"]))
                  for m in ms])
     return float(s + W_DC * max(0, nom["dc_max"] - DC_NOM) + W_LOUD * max(0, nom["loud_max"] - LOUD))
 
@@ -85,5 +88,5 @@ if __name__ == "__main__":
               f"onset {bm['onset']} cap {bm['cap2']:.0f}/{bm['cap4']:.0f} t {time.time()-t0:.0f}s", flush=True)
         r = dict(best, status="computed: 1D + one-mass lip, tolerance-aware (opt_feel_robust.py)",
                  feel_score=bs, feel_metrics=bm, history=hist,
-                 settings=dict(W_DC=W_DC, WARPS=WARPS, W_LEN=W_LEN, W_ON=W_ON, W_LOUD=W_LOUD, N_MC=N_MC, LAM=LAM, DC_NOM=DC_NOM, LOUD=LOUD, start=os.path.basename(sys.argv[1])))
+                 settings=dict(W_NOTE=W_NOTE, MC_WARP=MC_WARP, W_DC=W_DC, WARPS=WARPS, W_LEN=W_LEN, W_ON=W_ON, W_LOUD=W_LOUD, N_MC=N_MC, LAM=LAM, DC_NOM=DC_NOM, LOUD=LOUD, start=os.path.basename(sys.argv[1])))
         json.dump(r, open(out, "w"), indent=1)
