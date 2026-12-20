@@ -61,18 +61,35 @@ def resid(d, full=True):
     return np.r_[r, 1000 * max(0, dcr - DC_T), 5 * max(0, loud - LOUD_T)]
 
 
+TERM = os.environ.get("TERM_VARS", "0") == "1"   # also vary the 10 termination parameters
+TK = []
+
+
 def vec(d):
-    return np.r_[np.array(d["main"][:-1]), d["main"][-1] * 1000]
+    global TK
+    TK = sorted(d["termination"]) if TERM else []
+    return np.r_[np.array(d["main"][:-1]), d["main"][-1] * 1000, [d["termination"][k] for k in TK]]
 
 
 def put(d, x):
-    d = copy.deepcopy(d); d["main"] = [float(v) for v in x[:-1]] + [float(x[-1]) / 1000]; return d
+    d = copy.deepcopy(d); nr = len(d["main"]) - 1
+    d["main"] = [float(v) for v in x[:nr]] + [float(x[nr]) / 1000]
+    for k, v in zip(TK, x[nr + 1:]):
+        d["termination"][k] = float(v)
+    return d
+
+
+def tstep(k):      # finite-difference step, damping scale (per unit), trust limit
+    return (.1, 1.0, .25) if k.endswith("_d_mm") else (1.0, .1, 4.0) if k.endswith("_L_mm") else (4.0, .025, 15.0)
 
 
 if __name__ == "__main__":
     d = FR.load(sys.argv[1]); out = sys.argv[2]; lam = float(sys.argv[3]) if len(sys.argv) > 3 else 30.0
     d = {k: d[k] for k in ("model", "main", "termination", "chamber_r_mm", "k_tube") if k in d}
-    x0 = vec(d); x = x0.copy(); h = np.r_[np.full(len(x) - 1, .05), 1.0]
+    x0 = vec(d); x = x0.copy(); NR = len(d["main"]) - 1
+    h = np.r_[np.full(NR, .05), 1.0, [tstep(k)[0] for k in TK]]
+    D = np.r_[np.ones(NR), .05, [tstep(k)[1] for k in TK]]
+    LIM = np.r_[np.full(NR, .25), 4.0, [tstep(k)[2] for k in TK]]
     hist = []
     for it in range(int(os.environ.get("ITERS", 8))):
         r = resid(put(d, x)); J = np.zeros((len(r), len(x)))
@@ -80,22 +97,26 @@ if __name__ == "__main__":
             xp = x.copy(); xp[k] += h[k]; J[:, k] = (resid(put(d, xp)) - r) / h[k]
         Wf = np.ones(len(r)) if MODE == "curve" else np.r_[W, np.ones(len(r) - len(W))]
         A = (Wf[:, None] * J); b = -Wf * r
-        # damping on the total change from the start (mm), keeps the bore close
-        D = np.r_[np.ones(len(x) - 1), .05]
+        # damping on the total change from the start, keeps the design close
         M = A.T @ A + lam * np.diag(D ** 2); g = A.T @ b - lam * (D ** 2) * (x - x0)
-        dx = np.linalg.solve(M, g); s_ = max(1.0, np.max(np.abs(dx[:-1])) / 0.25, abs(dx[-1]) / 4.0)
-        x = x + dx / s_; x[:-1] = np.maximum(x[:-1], 2.0)
+        dx = np.linalg.solve(M, g); s_ = max(1.0, np.max(np.abs(dx) / LIM))
+        x = x + dx / s_; x[:NR] = np.maximum(x[:NR], 2.0); x[NR + 1:] = np.maximum(x[NR + 1:], 1.5)
         rn = resid(put(d, x))
+        dr = np.max(np.abs(x[:NR] - x0[:NR])); dL = x[NR] - x0[NR]
         if MODE == "curve":
             pk = 1200 * np.log2(peaks(FR.EV.z_of(FR._file(put(d, x), "pm"), F / SC)) / PT)
             print(f"it {it} curve rms {np.sqrt(np.mean(r[:-2]**2)):.2f} -> {np.sqrt(np.mean(rn[:-2]**2)):.2f}  peaks {np.round(pk,1)} "
-                  f"dc/loud rows {np.round(rn[-2:],1)} max dr {np.max(np.abs(x[:-1]-x0[:-1])):.3f} dL {x[-1]-x0[-1]:+.2f}", flush=True)
+                  f"dc/loud rows {np.round(rn[-2:],1)} max dr {dr:.3f} dL {dL:+.2f}", flush=True)
             hist.append(dict(it=it, peaks=pk.tolist())); continue
         print(f"it {it} rms {np.sqrt(np.mean(r[:len(NP)]**2)):.1f} -> {np.sqrt(np.mean(rn[:len(NP)]**2)):.1f}  resid {np.round(rn,1)}  "
-              f"max dr {np.max(np.abs(x[:-1]-x0[:-1])):.3f} mm  dL {x[-1]-x0[-1]:+.2f} mm", flush=True)
+              f"max dr {dr:.3f} mm  dL {dL:+.2f} mm", flush=True)
         hist.append(dict(it=it, resid=rn.tolist()))
+    x_ = x; x = np.r_[x_[:NR], x_[NR]]; x0_ = x0; x0 = np.r_[x0_[:NR], x0_[NR]]
+    if TK:
+        print("termination", {k: (round(x0_[NR + 1 + i], 2), round(x_[NR + 1 + i], 2)) for i, k in enumerate(TK)})
+    x = x_
     dn = put(d, x); dcr, loud = FR.static(dn, "pmS")
-    print("static", round(dcr, 4), "loud", round(loud, 1), "dr", np.round(x[:-1] - x0[:-1], 3))
-    json.dump(dict(dn, settings=dict(MODE=MODE, NP=NP, W=W.tolist(), W_H=W_H, FCMAX=float(FC[-1] + 1)), status="computed: peak frequencies matched to trumpet (peak_match.py), lip model not yet checked",
+    print("static", round(dcr, 4), "loud", round(loud, 1), "dr", np.round(x[:NR] - x0_[:NR], 3))
+    json.dump(dict(dn, settings=dict(TERM_VARS=TERM, MODE=MODE, NP=NP, W=W.tolist(), W_H=W_H, FCMAX=float(FC[-1] + 1)), status="computed: peak frequencies matched to trumpet (peak_match.py), lip model not yet checked",
                    start=os.path.basename(sys.argv[1]), lam=lam, peaks_trumpet=PT.tolist(), history=hist,
                    dc_max=dcr, loud_max=loud), open(out, "w"), indent=1)
