@@ -4,6 +4,12 @@
 
 
 
+## 2026-12-20 — ChatGPT 強奏C4→G4と弱圧G4の両立（1D計算）
+
+Linux sim/review、export OPENBLAS_NUM_THREADS=1。python cg_search.py（主管14点×半径±0.18 mm）、python cg_search.py CG2p CG4m half2 half4。python cg_check.py の attack/extra/pair/shift 各モードに CG2p half2 half4（cg_*.json）、別途 CG4m（cg4_*.json）。notes half4 CG4m。python cg_report.py、python low_match.py cg4_pair.json、python dual_report.py cg4_attack.json 等。
+
+DA23第5制御点半径−0.18 mmのCG4mは4 kPa C4→G4、−2/+2.5/+4 centの基準差が周期−5/−10/−10 ms、最大ピーク+40/−10/−15 ms。低音24移行MAEは周期43.1→31.9 ms、最大ピーク43.1→42.3 ms。公称C4±50 cent持続16+14件で最大遅れ120/80→30/30 ms。ただし450 ms時点の基準±10 cent一致C4 24→18/26、G4 22→14/22。弱圧G4は3件検出閾値未満。半量half4でもG4 18/22。CG4m静圧損最大比1.039。全案保留。次は弱圧G4の検出を先に制約。公差・実測未確認。
+
 ## 2026-12-20 — ChatGPT 新周期判定で低音スラーのずれ感度を比較（計算）
 
 Linux sim/review、export OPENBLAS_NUM_THREADS=1、python period_shift.py > period_shift.json、python period_shift_report.py。S5の公称単音はpython shift_check.py attack S5、extraとpairも同様。機器側のみ−2/+2.5/+4 cent一様シフト、2/4 kPa、上下各10秒グライド中のC4↔G4↔C5、各24移行。判定欠損なし。基準との絶対時間差平均（周期/最大ピーク、ms）はDA23 43.1/43.1、S5 44.0/44.2、S7 47.7/48.8。周期の最大絶対差90/115/145 ms。5 ms刻みで平均の小差は重視しない。S5は公称C4立ち上がり16/16+14/14、最大遅れ170/90 ms、C4/G4音程一致24/26と22/22。DA23維持。4 kPaのC4→G4はDA23で周期+70/+80/+90 ms、最大ピーク+70/+75/+85 ms。次にこの移行を優先。1Dモデル内での比較、実際の奏者の遅れではない。局所温度・製造誤差・3D・実測未検証。
