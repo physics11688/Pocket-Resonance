@@ -4,6 +4,10 @@
 
 
 
+## 2026-12-20 — ChatGPT DA23閉端枝の感度（計算、交代保留）
+
+Linux sim/review、export OPENBLAS_NUM_THREADS=1。python branch_slur.py、python branch_check.py shift BR0 BR7 BR4、同スクリプトの attack / extra / pair / notes 各モードは BR7 BR4、python branch_report.py、python branch_fine.py。BR0=DA23、閉端枝13変更と追加1案。BR4（内径+0.12 mm）は公称cap2/4合計10045/9960→8205/8015 ms、静的抵抗比1.0385、推定相対音量−36.10 dB(A)。低C ±50 cent 100 ms持続16/16＋14/14、低C/G ±10 cent一致24/26、22/22を維持。共鳴位置のみ−2/+2.5/+4 centずらした平均は9543/7182→10082/8918 msと悪化。BR7も悪化。追加の径+0.06 mmも両圧改善なし。公称値での過適合に注意。形状誤差や温度分布そのものは未検証。次は各遷移別に複数ずれを最初から評価。1D・一質点のみ、動的抵抗・3D・実測未確認。
+
 ## 2026-12-20 — ChatGPT 主管2点と低音持続（1D計算）
 
 Linux sim/reviewで export OPENBLAS_NUM_THREADS=1。python dual_attack.py（16案）、引数 trace DA33 DA23 または trace DA12 DA02、pair DA12 DA02 DA33 DA23、feel DA33 等。python dual_extra.py DA33 DA23、python dual_report.py dual_alt_extra.json、python low_match.py dual_pair.json。低いド±50 centを100 ms継続した区間の先頭で評価。追加18条件中基準成立14。L4は12/14、DA33/DA23は14/14で成功時最大遅れ160→70/80 ms。既存16条件も14→16。450 ms時点の同条件±10 centでDA23は低いド24/26、低いソ22/22。DA23はL4の半径制御点（0始まり）4を−0.09、2を−0.08 mm。定常圧損比1.039、ミ9/30、ただしcap2/4は10045/9960 msとL4より悪化。DA02はcap4が5740 ms、cap2は8335 ms。単音試験の改善をスラーに一般化できず交代保留。公差・3D・実測未確認。
