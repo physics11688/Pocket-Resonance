@@ -9,7 +9,7 @@ def start(job):
     if v is None or v[2]>.0005:return ['invalid']
     a=ST.analyze(v[0],p,116.5*i)
     return [a['classification'],a.get('f_Hz'),a.get('sustained_90pct_s')]
-def phrase(job):
+def phrase(job,trace=False):
     n,r,pm,ms,order=job
     fs=L.FS
     hold=round(.32*fs); change=round(ms*.001*fs)
@@ -45,6 +45,7 @@ def phrase(job):
         if not math.isfinite(h):
             return []
     if max_mean>.0005:return []
+    if trace:return p,U[K:],ends
     order=targets
     result=[]
     for j,end in enumerate(ends):
