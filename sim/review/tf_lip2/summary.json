@@ -1,0 +1,494 @@
+{
+ "fits": {
+  "trumpet": {
+   "band_err": 0.004498885312912354,
+   "d_over_zc": 0.8422884123893267,
+   "pairs": 80
+  },
+  "c08_try_a2": {
+   "band_err": 0.0048130582545801385,
+   "d_over_zc": 0.586653842757829,
+   "pairs": 100
+  },
+  "c08_try_h2": {
+   "band_err": 0.005555257153426143,
+   "d_over_zc": 0.4249542815012812,
+   "pairs": 100
+  },
+  "c08_try_f": {
+   "band_err": 0.004752769877103411,
+   "d_over_zc": 0.5677698722908843,
+   "pairs": 100
+  }
+ },
+ "lips": {
+  "one": {
+   "trumpet": [
+    {
+     "note_hz": 233.0,
+     "n": 117,
+     "cents": 126.37313631686875,
+     "resist_ratio": 1.0,
+     "nshared": 69,
+     "flow_2kPa_Ls": 0.36360400000000004
+    },
+    {
+     "note_hz": 349.5,
+     "n": 151,
+     "cents": 104.68641459441018,
+     "resist_ratio": 1.0,
+     "nshared": 86,
+     "flow_2kPa_Ls": 0.19749684999999997
+    },
+    {
+     "note_hz": 466.0,
+     "n": 223,
+     "cents": 80.27647702666506,
+     "resist_ratio": 1.0,
+     "nshared": 121,
+     "flow_2kPa_Ls": 0.12523649999999997
+    },
+    {
+     "note_hz": 582.5,
+     "n": 177,
+     "cents": 77.34400829989316,
+     "resist_ratio": 1.0,
+     "nshared": 88,
+     "flow_2kPa_Ls": null
+    },
+    {
+     "note_hz": 699.0,
+     "n": 116,
+     "cents": 56.29841440874909,
+     "resist_ratio": 1.0,
+     "nshared": 66,
+     "flow_2kPa_Ls": null
+    },
+    {
+     "note_hz": 815.5,
+     "n": 214,
+     "cents": 37.8404391640963,
+     "resist_ratio": 1.0,
+     "nshared": 98,
+     "flow_2kPa_Ls": null
+    },
+    {
+     "note_hz": 932.0,
+     "n": 345,
+     "cents": 49.091750070438216,
+     "resist_ratio": 1.0,
+     "nshared": 173,
+     "flow_2kPa_Ls": null
+    }
+   ],
+   "c08_try_a2": [
+    {
+     "note_hz": 233.0,
+     "n": 80,
+     "cents": 114.41543035023415,
+     "resist_ratio": 1.1196363218239065,
+     "nshared": 40,
+     "flow_2kPa_Ls": 0.3573707
+    },
+    {
+     "note_hz": 349.5,
+     "n": 148,
+     "cents": 95.1904072836437,
+     "resist_ratio": 1.0100591305364115,
+     "nshared": 85,
+     "flow_2kPa_Ls": 0.19761885
+    },
+    {
+     "note_hz": 466.0,
+     "n": 226,
+     "cents": 77.46791922445996,
+     "resist_ratio": 1.004232624175022,
+     "nshared": 120,
+     "flow_2kPa_Ls": 0.12551885
+    },
+    {
+     "note_hz": 582.5,
+     "n": 182,
+     "cents": 75.21944574043079,
+     "resist_ratio": 1.0050473103517126,
+     "nshared": 88,
+     "flow_2kPa_Ls": null
+    },
+    {
+     "note_hz": 699.0,
+     "n": 134,
+     "cents": 54.43408247600452,
+     "resist_ratio": 1.0093931339197986,
+     "nshared": 66,
+     "flow_2kPa_Ls": null
+    },
+    {
+     "note_hz": 815.5,
+     "n": 237,
+     "cents": 35.414931684794176,
+     "resist_ratio": 0.9484449248777996,
+     "nshared": 83,
+     "flow_2kPa_Ls": null
+    },
+    {
+     "note_hz": 932.0,
+     "n": 277,
+     "cents": 60.60925097544551,
+     "resist_ratio": 1.002008646386169,
+     "nshared": 133,
+     "flow_2kPa_Ls": null
+    }
+   ],
+   "c08_try_h2": [
+    {
+     "note_hz": 233.0,
+     "n": 113,
+     "cents": 124.27088876455628,
+     "resist_ratio": 1.0255271917825537,
+     "nshared": 67,
+     "flow_2kPa_Ls": 0.35492385
+    },
+    {
+     "note_hz": 349.5,
+     "n": 158,
+     "cents": 104.55255974134863,
+     "resist_ratio": 1.0120855207829158,
+     "nshared": 86,
+     "flow_2kPa_Ls": 0.1931427
+    },
+    {
+     "note_hz": 466.0,
+     "n": 219,
+     "cents": 75.0292124812591,
+     "resist_ratio": 1.008618404145593,
+     "nshared": 118,
+     "flow_2kPa_Ls": 0.12769724999999998
+    },
+    {
+     "note_hz": 582.5,
+     "n": 169,
+     "cents": 78.27992521227152,
+     "resist_ratio": 1.0029696163056478,
+     "nshared": 85,
+     "flow_2kPa_Ls": null
+    },
+    {
+     "note_hz": 699.0,
+     "n": 146,
+     "cents": 58.86738907228063,
+     "resist_ratio": 1.033316687529391,
+     "nshared": 62,
+     "flow_2kPa_Ls": null
+    },
+    {
+     "note_hz": 815.5,
+     "n": 212,
+     "cents": 31.535645156927956,
+     "resist_ratio": 0.9763171076731657,
+     "nshared": 73,
+     "flow_2kPa_Ls": null
+    },
+    {
+     "note_hz": 932.0,
+     "n": 287,
+     "cents": 38.5129439406573,
+     "resist_ratio": 1.0286920751516853,
+     "nshared": 133,
+     "flow_2kPa_Ls": null
+    }
+   ],
+   "c08_try_f": [
+    {
+     "note_hz": 233.0,
+     "n": 86,
+     "cents": 117.2600238228973,
+     "resist_ratio": 1.1151891797642424,
+     "nshared": 42,
+     "flow_2kPa_Ls": 0.35816715
+    },
+    {
+     "note_hz": 349.5,
+     "n": 156,
+     "cents": 104.27698609996628,
+     "resist_ratio": 1.0366449364270716,
+     "nshared": 86,
+     "flow_2kPa_Ls": 0.1898251
+    },
+    {
+     "note_hz": 466.0,
+     "n": 234,
+     "cents": 87.57352569476485,
+     "resist_ratio": 0.9856194962338636,
+     "nshared": 121,
+     "flow_2kPa_Ls": 0.12535995000000003
+    },
+    {
+     "note_hz": 582.5,
+     "n": 170,
+     "cents": 76.9155305741253,
+     "resist_ratio": 1.0154660054833298,
+     "nshared": 85,
+     "flow_2kPa_Ls": null
+    },
+    {
+     "note_hz": 699.0,
+     "n": 129,
+     "cents": 55.798510032200014,
+     "resist_ratio": 1.033320488290347,
+     "nshared": 59,
+     "flow_2kPa_Ls": null
+    },
+    {
+     "note_hz": 815.5,
+     "n": 274,
+     "cents": 40.749004928414934,
+     "resist_ratio": 0.9793451257801914,
+     "nshared": 94,
+     "flow_2kPa_Ls": null
+    },
+    {
+     "note_hz": 932.0,
+     "n": 233,
+     "cents": 87.96632386425718,
+     "resist_ratio": 0.9866434049245126,
+     "nshared": 98,
+     "flow_2kPa_Ls": null
+    }
+   ]
+  },
+  "two": {
+   "trumpet": [
+    {
+     "note_hz": 233.0,
+     "n": 114,
+     "cents": -17.451420921045855,
+     "resist_ratio": 1.0,
+     "nshared": 58,
+     "flow_2kPa_Ls": 0.09372486000000001
+    },
+    {
+     "note_hz": 349.5,
+     "n": 165,
+     "cents": -18.863779912593337,
+     "resist_ratio": 1.0,
+     "nshared": 81,
+     "flow_2kPa_Ls": 0.06245102
+    },
+    {
+     "note_hz": 466.0,
+     "n": 221,
+     "cents": -38.46748640041541,
+     "resist_ratio": 1.0,
+     "nshared": 101,
+     "flow_2kPa_Ls": 0.05718627
+    },
+    {
+     "note_hz": 582.5,
+     "n": 295,
+     "cents": -30.876011909031615,
+     "resist_ratio": 1.0,
+     "nshared": 164,
+     "flow_2kPa_Ls": 0.06857122
+    },
+    {
+     "note_hz": 699.0,
+     "n": 262,
+     "cents": -2.2352597377580183,
+     "resist_ratio": 1.0,
+     "nshared": 142,
+     "flow_2kPa_Ls": 0.09195701
+    },
+    {
+     "note_hz": 815.5,
+     "n": 329,
+     "cents": 14.731298339516703,
+     "resist_ratio": 1.0,
+     "nshared": 185,
+     "flow_2kPa_Ls": 0.091779505
+    },
+    {
+     "note_hz": 932.0,
+     "n": 364,
+     "cents": 43.77200846330214,
+     "resist_ratio": 1.0,
+     "nshared": 224,
+     "flow_2kPa_Ls": 0.08410072499999999
+    }
+   ],
+   "c08_try_a2": [
+    {
+     "note_hz": 233.0,
+     "n": 112,
+     "cents": -14.395963704697941,
+     "resist_ratio": 1.0909939306239913,
+     "nshared": 55,
+     "flow_2kPa_Ls": 0.084443195
+    },
+    {
+     "note_hz": 349.5,
+     "n": 155,
+     "cents": -18.738996832950946,
+     "resist_ratio": 1.0567150474979694,
+     "nshared": 77,
+     "flow_2kPa_Ls": 0.06105014
+    },
+    {
+     "note_hz": 466.0,
+     "n": 219,
+     "cents": -59.679934555719335,
+     "resist_ratio": 1.0955344439221943,
+     "nshared": 83,
+     "flow_2kPa_Ls": 0.048363345
+    },
+    {
+     "note_hz": 582.5,
+     "n": 275,
+     "cents": -56.89624197391957,
+     "resist_ratio": 1.1023964746722192,
+     "nshared": 131,
+     "flow_2kPa_Ls": 0.04965653
+    },
+    {
+     "note_hz": 699.0,
+     "n": 299,
+     "cents": -22.013334184908302,
+     "resist_ratio": 0.9997501327701734,
+     "nshared": 132,
+     "flow_2kPa_Ls": 0.05674084
+    },
+    {
+     "note_hz": 815.5,
+     "n": 309,
+     "cents": 1.3582172550188727,
+     "resist_ratio": 1.022235470411052,
+     "nshared": 166,
+     "flow_2kPa_Ls": 0.08154152
+    },
+    {
+     "note_hz": 932.0,
+     "n": 366,
+     "cents": 25.581883578300495,
+     "resist_ratio": 1.1285180276130014,
+     "nshared": 205,
+     "flow_2kPa_Ls": 0.062863115
+    }
+   ],
+   "c08_try_h2": [
+    {
+     "note_hz": 233.0,
+     "n": 106,
+     "cents": -12.267246768344844,
+     "resist_ratio": 0.9153602735484422,
+     "nshared": 55,
+     "flow_2kPa_Ls": 0.08528864
+    },
+    {
+     "note_hz": 349.5,
+     "n": 162,
+     "cents": -22.463313262564473,
+     "resist_ratio": 1.0651291383871138,
+     "nshared": 80,
+     "flow_2kPa_Ls": 0.05923779
+    },
+    {
+     "note_hz": 466.0,
+     "n": 201,
+     "cents": -50.55535632340191,
+     "resist_ratio": 1.027350692670778,
+     "nshared": 86,
+     "flow_2kPa_Ls": 0.04858244
+    },
+    {
+     "note_hz": 582.5,
+     "n": 284,
+     "cents": -58.072100835772446,
+     "resist_ratio": 1.1347618646583684,
+     "nshared": 135,
+     "flow_2kPa_Ls": 0.049966989999999996
+    },
+    {
+     "note_hz": 699.0,
+     "n": 309,
+     "cents": -18.79236867870983,
+     "resist_ratio": 1.0302147918550837,
+     "nshared": 138,
+     "flow_2kPa_Ls": 0.057531610000000004
+    },
+    {
+     "note_hz": 815.5,
+     "n": 322,
+     "cents": 11.35998917605249,
+     "resist_ratio": 1.0706028453350491,
+     "nshared": 175,
+     "flow_2kPa_Ls": 0.08159323
+    },
+    {
+     "note_hz": 932.0,
+     "n": 334,
+     "cents": 31.747966338271347,
+     "resist_ratio": 1.008316795395461,
+     "nshared": 205,
+     "flow_2kPa_Ls": 0.071286755
+    }
+   ],
+   "c08_try_f": [
+    {
+     "note_hz": 233.0,
+     "n": 113,
+     "cents": -17.73882885678373,
+     "resist_ratio": 0.9985180589633089,
+     "nshared": 56,
+     "flow_2kPa_Ls": 0.07962357
+    },
+    {
+     "note_hz": 349.5,
+     "n": 136,
+     "cents": -31.21111625437177,
+     "resist_ratio": 0.9663335867726027,
+     "nshared": 67,
+     "flow_2kPa_Ls": 0.06114257000000001
+    },
+    {
+     "note_hz": 466.0,
+     "n": 220,
+     "cents": -45.51033607516193,
+     "resist_ratio": 1.059728882717462,
+     "nshared": 90,
+     "flow_2kPa_Ls": 0.05283888
+    },
+    {
+     "note_hz": 582.5,
+     "n": 302,
+     "cents": -72.24569338119494,
+     "resist_ratio": 1.060802258388311,
+     "nshared": 139,
+     "flow_2kPa_Ls": 0.052415289999999996
+    },
+    {
+     "note_hz": 699.0,
+     "n": 309,
+     "cents": -18.936656409768023,
+     "resist_ratio": 1.016934704616668,
+     "nshared": 139,
+     "flow_2kPa_Ls": 0.06939977
+    },
+    {
+     "note_hz": 815.5,
+     "n": 313,
+     "cents": 10.369042395425724,
+     "resist_ratio": 0.9652083056530336,
+     "nshared": 169,
+     "flow_2kPa_Ls": 0.08182722
+    },
+    {
+     "note_hz": 932.0,
+     "n": 360,
+     "cents": 46.67626620906037,
+     "resist_ratio": 1.1374176222985093,
+     "nshared": 203,
+     "flow_2kPa_Ls": 0.06536344
+    }
+   ]
+  }
+ }
+}
