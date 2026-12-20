@@ -41,6 +41,15 @@ W_PITCH = float(os.environ.get("W_PITCH", 1.0)); PTOL = float(os.environ.get("PT
 PITCH_SILENT = 5.0
 ROBUST_STATIC = os.environ.get("ROBUST_STATIC", "0") == "1"   # v2: dc/loud limits on all copies
 DC_ALL = float(os.environ.get("DC_ALL", 1.048))
+STATIC_MC = int(os.environ.get("STATIC_MC", 0))   # extra print copies scored on dc/loud only (cheap, no lip sim)
+
+
+def static_worst(d):
+    """max static resistance and loudness over STATIC_MC print copies (seed 4242) at the training shift."""
+    rng = np.random.default_rng(4242); dc = ld = -np.inf
+    for i in range(STATIC_MC):
+        a, b = FR.static(FR.perturb(d, rng), f"sw{i}"); dc = max(dc, a); ld = max(ld, b)
+    return dc, ld
 W_RAD = float(os.environ.get("W_RAD", 0.0))       # step (mm) on the main bore radii; 0 = fixed
 
 
@@ -56,7 +65,7 @@ def score2(ms):
         v += W_ON * sum(w * max(0, t - s) for w, t, s in zip(W_NOTE, T2["sound100"], m["sound100"]))
         v += W_PITCH * sum(PITCH_SILENT if c is None else max(0, abs(c) - PTOL) / 10 for c in m["cents"])
         return v
-    s = np.mean([one(m) for m in ms])
+    s = np.mean([one(m) for m in ms if not m.get("_static_only")])
     if ROBUST_STATIC:   # every copy (print tolerance) must meet the static limits
         dc = max(m["dc_max"] for m in ms); ld = max(m["loud_max"] for m in ms)
         return float(s + W_DC * max(0, dc - DC_ALL) + W_LOUD * max(0, ld - LOUD) + W_DC * max(0, nom["dc_max"] - DC_NOM))
@@ -79,7 +88,13 @@ def evaluate(cands):
             ds[f"c{i}_{j}"] = d
     R = (FR.feel_many2 if METRIC == "v2" else FR.feel_many)(ds, os.cpu_count())
     n = len(WARPS) + N_MC
-    return [(score([R[f"c{i}_{j}"] for j in range(n)]), R[f"c{i}_0"]) for i in range(len(cands))]
+    out = []
+    for i, c in enumerate(cands):
+        ms = [R[f"c{i}_{j}"] for j in range(n)]
+        if STATIC_MC:      # append static-only pseudo copy carrying the worst dc/loud
+            dc, ld = static_worst(c); ms = ms + [dict(ms[0], dc_max=dc, loud_max=ld, _static_only=True)]
+        out.append((score(ms), R[f"c{i}_0"]))
+    return out
 
 
 def mutate(d, sig, rng):
@@ -124,5 +139,5 @@ if __name__ == "__main__":
                   f"onset {bm['onset']} cap {bm['cap2']:.0f}/{bm['cap4']:.0f} t {time.time()-t0:.0f}s", flush=True)
         r = dict(best, status="computed: 1D + one-mass lip, tolerance-aware (opt_feel_robust.py)",
                  feel_score=bs, feel_metrics=bm, history=hist,
-                 settings=dict(ROBUST_STATIC=ROBUST_STATIC, DC_ALL=DC_ALL, METRIC=METRIC, W_PITCH=W_PITCH, PTOL=PTOL, W_RAD=W_RAD, W_NOTE=W_NOTE, MC_WARP=MC_WARP, W_DC=W_DC, WARPS=WARPS, W_LEN=W_LEN, W_ON=W_ON, W_LOUD=W_LOUD, N_MC=N_MC, LAM=LAM, DC_NOM=DC_NOM, LOUD=LOUD, start=os.path.basename(sys.argv[1])))
+                 settings=dict(STATIC_MC=STATIC_MC, ROBUST_STATIC=ROBUST_STATIC, DC_ALL=DC_ALL, METRIC=METRIC, W_PITCH=W_PITCH, PTOL=PTOL, W_RAD=W_RAD, W_NOTE=W_NOTE, MC_WARP=MC_WARP, W_DC=W_DC, WARPS=WARPS, W_LEN=W_LEN, W_ON=W_ON, W_LOUD=W_LOUD, N_MC=N_MC, LAM=LAM, DC_NOM=DC_NOM, LOUD=LOUD, start=os.path.basename(sys.argv[1])))
         json.dump(r, open(out, "w"), indent=1)
