@@ -1,0 +1,47 @@
+{
+ "status": "computed 1D screening; g02_retention.py unchanged",
+ "summary": {
+  "trumpet": {
+   "valid": 12,
+   "common_n": 12,
+   "median_mode_cent": 400.0,
+   "median_pitch_30cent": 250.0,
+   "dc_Pa_at_0p2Lps": 50.98031075670905
+  },
+  "C04": {
+   "valid": 12,
+   "common_n": 12,
+   "median_mode_cent": 375.0,
+   "median_pitch_30cent": 200.0,
+   "dc_Pa_at_0p2Lps": 192.34981633696225
+  },
+  "C02-NF-CAD": {
+   "valid": 12,
+   "common_n": 12,
+   "median_mode_cent": 375.0,
+   "median_pitch_30cent": 200.0,
+   "dc_Pa_at_0p2Lps": 232.16512644323254
+  },
+  "c06_a": {
+   "valid": 12,
+   "common_n": 12,
+   "median_mode_cent": 375.0,
+   "median_pitch_30cent": 200.0,
+   "dc_Pa_at_0p2Lps": 102.17111203099029
+  },
+  "c06_b": {
+   "valid": 12,
+   "common_n": 12,
+   "median_mode_cent": 375.0,
+   "median_pitch_30cent": 200.0,
+   "dc_Pa_at_0p2Lps": 82.8298050981599
+  },
+  "c06_c": {
+   "valid": 12,
+   "common_n": 12,
+   "median_mode_cent": 375.0,
+   "median_pitch_30cent": 200.0,
+   "dc_Pa_at_0p2Lps": 73.83562329283387
+  }
+ }
+}

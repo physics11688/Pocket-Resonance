@@ -24,7 +24,12 @@ E = B.E; A = E.A; O = E.O
 FLOW = 2e-4
 N = 16
 E2B = json.load(open(os.path.join(HERE, "review/e05_broadband_results.json")))["results"][0]["main"]
-DC_CAP, QUIET = 150.0, -35.0
+DC_CAP, QUIET = float(os.environ.get("DC_CAP", 150.0)), -35.0
+# C06 (low static resistance, 2026-12-20): bigger chamber allows a wider bleed
+# at the same low-pass corner.  Defaults = C04 as published.
+CH_R = float(os.environ.get("CH_R", 21.0))          # chamber radius mm (1D cylinder)
+W_DC = float(os.environ.get("W_DC", 0.07))
+TERM_HI = [float(v) for v in os.environ.get("TERM_HI", "7.0,260,130,10.0,220").split(",")]
 # C05 (bell-like low end): also fit the trumpet's complex Z below the lowest
 # partial (trumpet: one strong ~80 Hz resonance, nothing in 100-200 Hz), where
 # the closed pipe keeps its own fundamental (~135-150 Hz) close to the lip
@@ -38,7 +43,7 @@ OUTFILE = os.environ.get("OUT", "c04_feel.json")
 def term_chain(w, t):
     """t = [bleed d mm, bleed L mm, chamber cc, outlet d mm, outlet L mm]."""
     bd, bL, V, od, oL = t
-    seq = [E.pipe(w, bd, bL, FLOW, 2), E.chamber(w, V, 21.0)]
+    seq = [E.pipe(w, bd, bL, FLOW, 2), E.chamber(w, V, CH_R)]
     a = od * .0005
     seq += [A.cyl(w, a, (oL + .6 * od * .5) * .001), A.series_R(1.5 * A.RHO * FLOW / (np.pi * a * a) ** 2)]
     return A.chain(seq), a
@@ -79,7 +84,7 @@ if __name__ == "__main__":
         st = json.load(open(os.path.join(HERE, "results", START)))
         x0 = np.r_[st["main"], list(st["termination"].values())]
     lo = np.r_[np.full(N, 3.6), 1.25, 3.5, 60, 40, 5.0, 60]
-    hi = np.r_[np.full(N, 10.), 1.50, 7.0, 260, 130, 10.0, 220]
+    hi = np.r_[np.full(N, 10.), 1.50, TERM_HI]
 
     def error(x):
         p, t = x[:N + 1], x[N + 1:]
@@ -90,7 +95,7 @@ if __name__ == "__main__":
                      .4 * er[high].real, .4 * er[high].imag, .36 * er[low].real, .36 * er[low].imag,
                      W_LO * er[sub].real, W_LO * er[sub].imag,
                      .3 * np.maximum(d[idx] - QUIET, 0), .05 * np.maximum(d[band] + 17, 0),
-                     .16 * np.diff(p[:-1], 2), .07 * max(dc(p, t) - DC_CAP, 0)]
+                     .16 * np.diff(p[:-1], 2), W_DC * max(dc(p, t) - DC_CAP, 0)]
 
     fit = least_squares(error, np.clip(x0, lo + 1e-8, hi - 1e-8), bounds=(lo, hi), max_nfev=120,
                         x_scale="jac", ftol=2e-6, xtol=2e-6, verbose=1)
@@ -105,6 +110,6 @@ if __name__ == "__main__":
                target_transfer_dB=d[i].tolist(), band_worst_dB=float(d[bd].max()),
                band_worst_f=float(dense.f[bd][np.argmax(d[bd])]),
                main_cc=float(B.vol(p)), chamber_helmholtz_Hz=float(A.C / 2 / np.pi * np.sqrt(np.pi * (t[3] * 5e-4) ** 2 / (t[2] * 1e-6 * (t[4] + .7 * t[3]) * 1e-3))))
-    res.update(f_lo=F_LO, w_lo=W_LO, start=START)
+    res.update(f_lo=F_LO, w_lo=W_LO, start=START, dc_cap=DC_CAP, chamber_r_mm=CH_R, term_hi=TERM_HI)
     json.dump(res, open(os.path.join(HERE, "results", OUTFILE), "w"), indent=1)
     print(json.dumps({k: (np.round(v, 3).tolist() if isinstance(v, (list, float)) else v) for k, v in res.items() if k != "main"}, indent=0))
