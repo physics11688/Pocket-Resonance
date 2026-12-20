@@ -4,6 +4,12 @@
 
 
 
+## 2026-12-20 — ChatGPT GB3 第2〜6倍音の同時調整（1D計算）
+
+sim/review、Linux fork、export OPENBLAS_NUM_THREADS=1 後 python g_balance.py、python g_load.py。DA23の先頭14変数を受動ピークの差分感度（0.25 Hz格子）で変更。5候補×40発音、g_screen.jsonに形状と結果。第3〜5倍音の最低件数優先でGB3選択。別条件1750/2750/3250 Pa × .73/.77/.79/.83で各音12件、0.8秒発音末尾150 ms、116.5 Hz整数倍±30 cent。g_check.jsonの第2〜6倍音件数はDA23 9/0/12/12/6、GF1 12/12/8/8/0、GB3 9/12/12/11/10。高いソは1750 Pa .73で−262 cent。複数変数同時変更につき個々の因果未確定。
+
+前回と同条件で低いソの上200保持/600往復後の復帰はGB3 6/9・6/9、GF1 9/9・9/9。GB3定常圧損0.2 L/sで11.63 Pa（基準9.16）、349.5 Hz入力Zは基準比0.60、位相差−94.6°。音程改善と引換に位相が乖離。採用保留。次は複素Zと保持・復帰を探索に含める。3D・放射・実測・試奏未検証。
+
 ## 2026-12-20 — ChatGPT GF1/GF2 ソの補正と他音への影響（1D計算）
 
 sim/review で Linux fork、export OPENBLAS_NUM_THREADS=1 の後 python g_feedback.py → python g_summary.py → python g_holdout.py。形状はg_feedback.jsonに同梱。DA23のmainをGF1は4か所変更、GF2は先頭14変数の+0.25差分から受動ピーク231/344/464/582.5/699 Hzを狙った。前回と同じ往復条件。元3モデルの周波数列が全て一致。基準ソの受動ピーク353.65 Hz（0.05 Hz刻み）、自励時中央値+47.2 cent。差には連成と数値近似を含む。唇モデルの実測校正は未実施。
