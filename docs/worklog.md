@@ -4,6 +4,12 @@
 
 
 
+## 2026-12-20 — ChatGPT ド→ミの圧力・移行（1D計算）
+
+Linux sim/review、export OPENBLAS_NUM_THREADS=1。python comfort_trace.py high1 high4 trim16_-1 > comfort_trace.json、--forteを追加してcomfort_forte.json、各ファイルをpython comfort_report.py に渡す。python comfort_fit.py > comfort_fit.json。40 ms窓約5 ms刻み、ド成立後に最大ACピークがミ±50 centかつ圧力RMSが口腔圧2%以上で末尾まで60 ms以上持続。短い落込みや多成分を完全には判別できない。基準成功条件限定。
+
+2/2.25 kPa計20条件中基準6、同設定でf 5、H1 5、J16-1 6。4 kPaで音別唇比60組（速度込み）中基準10、f 10、H1 8、H4 7、J16-1 8。H1失敗は共に120 ms移行。唇比.71→.84は低圧6窓、.74→.76は低圧0窓。H1成功時の末尾150 ms局所平面波近似の戻り圧RMS比中央値は2/2.25/4 kPaで1.72/1.24/1.10（3/2/8件）。体感抵抗とは別。室容量7設定で全て同じ3条件に失敗、H1形状維持。次は主流路で2種の失敗を分離して対策。3D・実測・試奏未確認。
+
 ## 2026-12-20 — Claude ChatGPTのJ16-1・high1の吹奏感・公差レビュー
 
 新しい評価 `sim/feel_robust.py`（計算、1D一質点）。従来の settle_total は「安定しない遷移」を合計から外すので、悪い方が良く見える欠陥があった。新指標 cap は12遷移の安定時間の合計で、各遷移を2000 msで打ち切り、未安定・失敗は2000 msと数える。トランペットは2/4 kPaで5615/6225 ms。設計値に、FDM相当の誤差（径の共通オフセット±0.1 mm＋各σ0.05、長さσ0.5 mm、容積σ1%）を入れた4個体を加えた5個体の平均：
