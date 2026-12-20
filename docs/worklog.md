@@ -4,6 +4,10 @@
 
 
 
+## 2026-12-20 — ChatGPT J16-1の高音域と復帰（1D計算）
+
+625 Hz以下はJ16-1、755 Hz以上はfの複素Zを目標に中間を補間。室容積固定。Linuxで cd sim/review、export OPENBLAS_NUM_THREADS=1、python joint_high.py、python high_test.py high1.json high4.json、python high_blind.py、python joint_temp.py high1.json high4.json。high4はhigh1の主管を0.75 mm短縮。既存＋追加でJ16-1→high1は118→124/134（基準発音から±10 cent）、第7・8は30→38、ミ20→18。ミの±400 cent操作後の復帰7→8/12。短縮で125/134だが復帰7。別グリッドhigh_blind.jsonはtrumpet/f/high1順で56/51/54件一致、ミ8/5/8。high1を比較候補に残す。MP込定常圧損最大比1.052、出口流量比最悪+14.30 dB。3D、発音閾値、実測、試奏未確認。
+
 ## 2026-12-20 — ChatGPT 主管・消音室・閉端枝の同時探索（計算）
 
 fの第5共鳴周辺を基準管に近づけ他帯域を保つ目的で探索。joint_16の枝を1 mm短縮したtrim16_-1を比較用に保存。Linuxで cd sim/review、export OPENBLAS_NUM_THREADS=1、python joint_fit.py（再探索時のみ）、python joint_trim.py、python joint_check.py trim16_-1.json、python joint_hold.py trim16_-1.json、python joint_temp.py trim16_-1.json、python joint_fresh.py。joint_results.json は対象行を集約。fresh.rowsとintervals_centはnames順。thermalは主管℃、終端℃、基準と候補の受動4→5間隔cent。
