@@ -4,6 +4,10 @@
 
 
 
+## 2026-12-20 — ChatGPT 管内温度の感度
+
+従来約25℃固定。OPENBLAS_NUM_THREADS=1 python sim/review/thermal_screen.py で一定圧・組成、音速√T、密度1/T、粘度Sutherland近似。7共鳴ピーク（0.1 Hz刻み＋対数放物補間）の25℃比平均変化は15℃で基準−29.03/f−29.00、30℃で+14.15/+14.13 cent。10–35℃の試験点で同温度時の変化量差最大0.46 cent。第4→5共鳴の間隔変化は0.09 cent以内。発音音程ではない。呼気CO2・湿度・温度分布・壁・経時変化は未評価。次は両者の暖まり方の差を測る。参考 https://newt.phys.unsw.edu.au/jw/reprints/warming.pdf
+
 ## 2026-12-20 — ChatGPT 第5部分音の補正保留
 
 形状は維持。平均律への矯正を目的にせず、基準の発音間隔と比較。bore_balance検証組から同じ口圧・唇同調比（固有周波数は音別）で第4と第5の両方が目標内の11組。発音間隔中央値は基準393.1、h2 405.8、前案396.1、f 388.2 cent。純正5/4は386.3。各組での基準差の絶対値中央値はh2 9.7、前案6.7、f 10.4 cent。1D一質点の発音結果で、自然なツボの位置や実測値とは区別。再現 OPENBLAS_NUM_THREADS=1 python sim/review/partial_interval.py 。G4の吹奏中流量と高圧スラーも要確認。
