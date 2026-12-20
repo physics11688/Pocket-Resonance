@@ -1,0 +1,78 @@
+"""Tolerance-aware search on the termination of a c08 design, scored directly on
+the nonlinear lip model (computed: 1D + one-mass lip; not measured).
+
+Score (lower is better), averaged over the nominal design + N_MC printed copies
+(feel_robust.perturb, common random numbers for every candidate):
+  (cap2 + cap4)/1000          capped slur settle at 2 and 4 kPa (feel_robust.capped)
+  + 0.5 * sum_n max(0, onset_trumpet[n] - onset[n])
+  + 200 * max(0, dc_nominal - DC_NOM)   static resistance margin (default 1.035)
+  + 2 * max(0, loud_nominal - LOUD)     loud_proxy max dB(A) re trumpet (default -35)
+Search: (1+LAM) evolution strategy with the 1/5 step rule on the 10 termination
+parameters.  Main bore fixed.
+Usage: OPENBLAS_NUM_THREADS=1 GEN=30 python3 sim/opt_feel_robust.py <start.json|abs> <out.json>
+"""
+import os, sys, json, copy, time
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import feel_robust as FR
+
+N_MC = int(os.environ.get("N_MC", 2)); LAM = int(os.environ.get("LAM", 4))
+GEN = int(os.environ.get("GEN", 30)); DC_NOM = float(os.environ.get("DC_NOM", 1.035))
+LOUD = float(os.environ.get("LOUD", -35.0))
+STEP = dict(d=0.4, L=4.0, cc=0.04)
+TR = FR.TRUMPET["onset"]
+
+
+def copies(d):
+    rng = np.random.default_rng(12345)
+    return [d] + [FR.perturb(d, rng) for _ in range(N_MC)]
+
+
+def score(ms):
+    nom = ms[0]
+    s = np.mean([(m["cap2"] + m["cap4"]) / 1000 + 0.5 * sum(max(0, t - c) for t, c in zip(TR, m["onset"]))
+                 for m in ms])
+    return float(s + 200 * max(0, nom["dc_max"] - DC_NOM) + 2 * max(0, nom["loud_max"] - LOUD))
+
+
+def evaluate(cands):
+    ds = {}
+    for i, c in enumerate(cands):
+        for j, d in enumerate(copies(c)):
+            ds[f"c{i}_{j}"] = d
+    R = FR.feel_many(ds, os.cpu_count())
+    return [(score([R[f"c{i}_{j}"] for j in range(N_MC + 1)]), R[f"c{i}_0"]) for i in range(len(cands))]
+
+
+def mutate(d, sig, rng):
+    d = copy.deepcopy(d); t = d["termination"]
+    for k in t:
+        if k.endswith("_d_mm"):
+            t[k] = max(1.5, t[k] + sig * STEP["d"] * rng.normal())
+        elif k.endswith("_L_mm"):
+            t[k] = max(5.0, t[k] + sig * STEP["L"] * rng.normal())
+        elif k.endswith("_cc"):
+            t[k] *= np.exp(sig * STEP["cc"] * rng.normal())
+    return d
+
+
+if __name__ == "__main__":
+    best = FR.load(sys.argv[1]); out = sys.argv[2]
+    best = {k: best[k] for k in ("model", "main", "termination", "chamber_r_mm", "k_tube") if k in best}
+    rng = np.random.default_rng(7); sig = 1.0
+    (bs, bm), = evaluate([best]); hist = [dict(gen=0, score=bs, metrics=bm)]
+    print(f"gen 0 score {bs:.3f} {bm}", flush=True); t0 = time.time()
+    for g in range(1, GEN + 1):
+        cands = [mutate(best, sig, rng) for _ in range(LAM)]
+        res = evaluate(cands); i = int(np.argmin([r[0] for r in res]))
+        if res[i][0] < bs:
+            best, bs, bm = cands[i], res[i][0], res[i][1]; sig *= 1.5
+        else:
+            sig *= 0.85
+        sig = float(np.clip(sig, 0.2, 3.0)); hist.append(dict(gen=g, score=bs, sigma=sig, metrics=bm))
+        print(f"gen {g} score {bs:.3f} sig {sig:.2f} dc {bm['dc_max']:.4f} loud {bm['loud_max']:.1f} "
+              f"onset {bm['onset']} cap {bm['cap2']:.0f}/{bm['cap4']:.0f} t {time.time()-t0:.0f}s", flush=True)
+        r = dict(best, status="computed: 1D + one-mass lip, tolerance-aware (opt_feel_robust.py)",
+                 feel_score=bs, feel_metrics=bm, history=hist,
+                 settings=dict(N_MC=N_MC, LAM=LAM, DC_NOM=DC_NOM, LOUD=LOUD, start=os.path.basename(sys.argv[1])))
+        json.dump(r, open(out, "w"), indent=1)
