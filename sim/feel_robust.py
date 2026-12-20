@@ -73,8 +73,11 @@ def feel_many(designs, pool, glide=True):
     """designs: dict tag -> design dict.  Returns tag -> metrics."""
     out = {}
     for tag, d in designs.items():
-        fn = _file(d, tag)
-        L._Z[tag] = np.fft.irfft(EV.z_of(fn, _F), L.NFFT)[: L.NFFT // 2]
+        fn = _file({k: v for k, v in d.items() if k != "_warp_cents"}, tag)
+        # optional "_warp_cents": all resonances moved by that many cents
+        # (3D shift / printing error), Z_w(f) = Z(f / 2^(c/1200))
+        sc = 2 ** (d.get("_warp_cents", 0.0) / 1200)
+        L._Z[tag] = np.fft.irfft(EV.z_of(fn, _F / sc), L.NFFT)[: L.NFFT // 2]
         dcr, loud = static(d, tag)
         out[tag] = dict(dc_max=dcr, loud_max=loud)
     jobs = [(k, n) for k in designs for n in range(7)]

@@ -24,16 +24,23 @@ STEP = dict(d=0.4, L=4.0, cc=0.04)
 TR = FR.TRUMPET["onset"]
 
 
+# WARPS: also score the design with all resonances shifted by these cents
+# (3D shift ~+2.5, printing error +-6); the first entry is the nominal copy.
+WARPS = [float(x) for x in os.environ.get("WARPS", "0").split(",")]
+W_LEN = float(os.environ.get("W_LEN", 0.0))      # step (relative) on the main bore length; 0 = fixed
+W_DC = float(os.environ.get("W_DC", 200.0))
+
+
 def copies(d):
     rng = np.random.default_rng(12345)
-    return [d] + [FR.perturb(d, rng) for _ in range(N_MC)]
+    return [dict(d, _warp_cents=w) for w in WARPS] + [FR.perturb(d, rng) for _ in range(N_MC)]
 
 
 def score(ms):
     nom = ms[0]
     s = np.mean([(m["cap2"] + m["cap4"]) / 1000 + W_ON * sum(max(0, t - c) for t, c in zip(TR, m["onset"]))
                  for m in ms])
-    return float(s + 200 * max(0, nom["dc_max"] - DC_NOM) + W_LOUD * max(0, nom["loud_max"] - LOUD))
+    return float(s + W_DC * max(0, nom["dc_max"] - DC_NOM) + W_LOUD * max(0, nom["loud_max"] - LOUD))
 
 
 def evaluate(cands):
@@ -42,7 +49,8 @@ def evaluate(cands):
         for j, d in enumerate(copies(c)):
             ds[f"c{i}_{j}"] = d
     R = FR.feel_many(ds, os.cpu_count())
-    return [(score([R[f"c{i}_{j}"] for j in range(N_MC + 1)]), R[f"c{i}_0"]) for i in range(len(cands))]
+    n = len(WARPS) + N_MC
+    return [(score([R[f"c{i}_{j}"] for j in range(n)]), R[f"c{i}_0"]) for i in range(len(cands))]
 
 
 def mutate(d, sig, rng):
@@ -54,6 +62,8 @@ def mutate(d, sig, rng):
             t[k] = max(5.0, t[k] + sig * STEP["L"] * rng.normal())
         elif k.endswith("_cc"):
             t[k] *= np.exp(sig * STEP["cc"] * rng.normal())
+    if W_LEN:
+        d["main"] = list(d["main"][:-1]) + [d["main"][-1] * float(np.exp(sig * W_LEN * rng.normal()))]
     return d
 
 
@@ -75,5 +85,5 @@ if __name__ == "__main__":
               f"onset {bm['onset']} cap {bm['cap2']:.0f}/{bm['cap4']:.0f} t {time.time()-t0:.0f}s", flush=True)
         r = dict(best, status="computed: 1D + one-mass lip, tolerance-aware (opt_feel_robust.py)",
                  feel_score=bs, feel_metrics=bm, history=hist,
-                 settings=dict(W_ON=W_ON, W_LOUD=W_LOUD, N_MC=N_MC, LAM=LAM, DC_NOM=DC_NOM, LOUD=LOUD, start=os.path.basename(sys.argv[1])))
+                 settings=dict(W_DC=W_DC, WARPS=WARPS, W_LEN=W_LEN, W_ON=W_ON, W_LOUD=W_LOUD, N_MC=N_MC, LAM=LAM, DC_NOM=DC_NOM, LOUD=LOUD, start=os.path.basename(sys.argv[1])))
         json.dump(r, open(out, "w"), indent=1)
