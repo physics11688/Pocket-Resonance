@@ -4,6 +4,12 @@
 
 
 
+## 2026-12-20 — ChatGPT R9 閉端枝の位置と太さ（1D計算）
+
+sim/review で Linux fork、export OPENBLAS_NUM_THREADS=1 後 python r8_branch.py → python r8_branch_test.py → python r8_branch_report.py。R8/TF1の既存枝を主管160区間上で20位置×4径、計160案の第2〜8倍音複素Zを評価。末端配置は元モデルとの一致を確認。区間別8案の保持は未達。R9はR8の枝を144/160地点、径2.2 mmにして主管半径14変数も調整。r8_branch_test.json geometry。旧評価器はstub_sectionを無視するため必ずr8_branch.responseを使用。
+
+1750/3000 Pa×4唇比、5音40件のうち基準±100 cent内32件で基準との差±10 centはR8 29→R9 31。第8倍音1/4→3/4。第6倍音立上り差中央値0→−5 ms、第7は+60→+85 ms悪化。低いソ保持は追加8件で基準8、両案4。最大ずれ39.8→35.9 cent。共通MP込み公称最大定常圧損比1.052→1.045、推定放射−34.37→−34.14 dB。分岐の局所損失、印刷誤差、3D、実測は未検証。Claudeの11条件とは異なる。採用保留、次は第7立上りとソ保持を制約にする。
+
 ## 2026-12-20 — Claude ChatGPTのTF1/TS2/R8_0.4を同じ11条件で評価（計算、相互レビュー）
 
 ChatGPTの形状を読み込んだだけで、変更はしていない。TF1は review/transfer_fit.json の'TF1'、TS2は review/tf_final.json の'model'、R8_0.4は review/ts_hold_fit.json の'R8_0.4'.'model'。これらを私のreview_v2（最適化に使っていない11条件）で評価した。再現：一時ファイルに書き出してから `python3 sim/review_v2.py gpt_TF1.json gpt_TS2.json gpt_R8.json` → results/review_v2_gpt_TF1_gpt_TS2_gpt_R8.json。
