@@ -1,0 +1,65 @@
+{
+ "design": "c12_warp.json",
+ "air_cc": 1070.6299387870367,
+ "chamber_cc": 704.2348447703273,
+ "short_tubes_outer_cc": 169.3786115216572,
+ "bend_ratio_min": 3.5,
+ "Rh_min_mm": 34.99999999999999,
+ "chamber_limits_mm": {
+  "D": 134.00061043951666,
+  "h": 114.33333333333333
+ },
+ "layouts": {
+  "A": {
+   "kind": "A",
+   "Rh": 65.0,
+   "D": 158.0,
+   "H": 120.66596531420096,
+   "V_L": 2.365858938767316,
+   "mass_g_PLA_est": 350.99267656279443
+  },
+  "B": {
+   "kind": "B",
+   "Rh": 74.0,
+   "D": 171.2,
+   "H": 77.41677962712895,
+   "V_L": 1.7821017787713505,
+   "core_D": 124.8,
+   "chamber_h": 35.70838981356447,
+   "spare_cc": 0.0,
+   "helix_H": 77.2233325124074,
+   "turns": 3.023930740601573,
+   "mass_g_PLA_est": 376.38465699073873
+  },
+  "C": {
+   "kind": "C",
+   "Rh": 78.5,
+   "D": 226.59999999999997,
+   "H": 68.13226796814948,
+   "V_L": 2.747657133252419,
+   "core_D": 133.8,
+   "chamber_h": 31.06613398407474,
+   "spare_cc": -2.2737367544323206e-13,
+   "helix_H": 45.38494231919061,
+   "turns": 1.2417917580716782,
+   "mass_g_PLA_est": 505.161377347869
+  },
+  "D": {
+   "kind": "D",
+   "Rh": 38.74999999999999,
+   "D": 105.69999999999999,
+   "H": 158.1611263136288,
+   "V_L": 1.3878406537359838,
+   "core_D": 101.69999999999999,
+   "chamber_h": 76.0805631568144,
+   "helix_H": 130.36713821724254,
+   "turns": 5.7747322530197795,
+   "spare_cc": -1.1368683772161603e-13,
+   "mass_g_PLA_est": 270.4038864766815
+  }
+ },
+ "notes": [
+  "estimate only: geometry, not acoustics; B/C change bend radius and chamber shape -> check with 3D FEM",
+  "mass: bore + short-tube walls + 3 full-footprint plates, PLA 1.24 g/cc, 100% infill walls; A also needs a chamber shell (not counted)"
+ ]
+}
