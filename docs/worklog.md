@@ -4,6 +4,12 @@
 
 
 
+## 2026-12-20 — ChatGPT 低いドの持続開始と音程（1D計算）
+
+Linux sim/reviewで export OPENBLAS_NUM_THREADS=1。python low_attack.py、python attack_tests.py、python attack_scan.py、python attack_confirm.py（引数なし、pair、feel）、python attack_report.py、python low_match.py attack_pair.json。1.4秒、息圧20 msランプ、1250〜3000 Pa×唇比6通り。40 ms Hann窓10 ms刻み、窓中心50 msから最大スペクトル成分が100 ms継続した先頭を記録。配列は±100 cent、±50 cent（いずれもmax(50 Pa,口腔圧2%)）、±50 centかつ20%。判定基準231.5 Hz。実際の発音時刻ではない。
+
+±50 centで基準成立16/24、L4とB5は同条件14/16。2250 Pa比.68は基準840、L4 1090、B5 1100 ms。14案からA4L（L4第5制御点半径−0.25 mm）は16/16で最大遅れ100 ms、ただし±100 centでは最大遅れ310 ms。低いソの±10 cent一致22→12/22、cap2/4も悪化。A0Lも16/16だがcap2で3失敗。両案保留。次は低音立ち上がりとスラー両方を制約に。探索条件含む。公差・3D・実測未確認。
+
 ## 2026-12-20 — Claude 小型化（配置D）の性能評価（3D FEM＋1D、計算）
 
 オーナー指示「小型化した時の性能評価」。配置D（Ø106×158 mm、主管を巻き半径38.7 mmで室の中に通す）の場合。
