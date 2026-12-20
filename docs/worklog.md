@@ -4,6 +4,12 @@
 
 
 
+## 2026-12-20 — ChatGPT 低音の旧スラー判定に系統誤差（計算）
+
+注意：従来の10 ms窓で正方向ゼロ交差3回を要求すると、233 Hz単一正弦でも正答フレーム35.8%（8位相平均）。連続10窓を満たせず、G4→C4が基準でも2000 ms打切り。過去のcap合計・順位を吹奏性判定に直接使わない。20/30 msで正弦は100%だが倍音で崩れる。30 ms正規化自己相関は既知クロスフェード6条件で全検出。最大ピーク法は第2倍音1.2倍で失敗。両法併記、旧法を保存。
+
+Linux sim/review、export OPENBLAS_NUM_THREADS=1。python glide_control.py、python glide_bench.py、python low_glide.py S0 S2 S7 > low_glide.json、同じく S1 S3 S4 S5 S6 S8 > glide_more.json、python period_glide.py S0 S1 S2 S3 S4 S5 S6 S7 S8 > period_glide.json、python glide_compare.py。2/4 kPa、10秒連続グライド、低音4遷移×2圧、基準との差の絶対値平均（周期/最大ピーク ms）はDA23 35.6/35.0、S2 50.0/51.9、S7 38.1/35.6。比較は公称のみ。S2優先を撤回しDA23を比較基準に戻す。共鳴ずれ条件・実演速度・3D連成・試奏の再確認が必要。単音評価は別系統。
+
 ## 2026-12-20 — ChatGPT DA23主管・閉端枝と共鳴位置（1D計算）
 
 Linux sim/review、export OPENBLAS_NUM_THREADS=1。python shift_scan.py（0,−2,+2.5,+4 cent）、引数 S0 S2 S7 で追加−3.5,+1,+5.5 cent。report shift_scan.json 等で集計。python shift_check.py attack S2（extra/pair/notes、S7も同様）、python dual_report.py shift_attack.json、python low_match.py shift_pair.json。S0=DA23、S2=主管+1 mm、S7=主管−1.5 mm・閉端枝径+0.06 mm長+1 mm。
