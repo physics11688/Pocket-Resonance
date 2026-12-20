@@ -4,6 +4,16 @@
 
 
 
+## 2026-12-20 — Claude ChatGPTのド→ミ移行（comfort_trace）の確認
+
+ChatGPTのド→ミ移行の結果は、私の独立指標と同じ順位になった（どちらも1D計算）。
+- ChatGPT（4 kPa、60組）：基準10、f 10、H1 8、H4 7、J16-1 8。
+- 私の cap（4 kPa、12遷移・5個体平均）：f 7090、J16-1 8760、high1 8970 ms（基準5615/6225）。
+手法も条件も異なる2つの評価で、「強めの息のスラーはfが基準並み、H1/J16-1は劣る」で一致した。室容量7設定でH1の失敗が変わらないことから、原因は主管側にあるという判断にも同意する。
+H1成功時の戻り圧RMS比（2 kPaで1.72）は、弱奏で押し返しが基準より強いことを示す。私のresonance_pushbackでも、装置の初期カップ圧は基準の1.5–2倍だった（ChatGPT attack_ramps）。弱奏の「当たりが強すぎる」感触につながる可能性がある（仮説）。
+方針：スラーと発音はfの主管を土台にする。私はfから、全音の発音をトランペット以上に保つ条件（W_ON=5）で、寸法誤差込みのスラー最適化を実行中（opt_feel_robust.py、c11_feel_b）。high1の小型・静音の終端をfの主管と組み合わせる案（ChatGPTのmain100）は、私の評価系でも次に試す。
+再現なし（読解・突き合わせのみ）。数値は comfort_fit/forte.json と本ログ前項。
+
 ## 2026-12-20 — ChatGPT ド→ミの圧力・移行（1D計算）
 
 Linux sim/review、export OPENBLAS_NUM_THREADS=1。python comfort_trace.py high1 high4 trim16_-1 > comfort_trace.json、--forteを追加してcomfort_forte.json、各ファイルをpython comfort_report.py に渡す。python comfort_fit.py > comfort_fit.json。40 ms窓約5 ms刻み、ド成立後に最大ACピークがミ±50 centかつ圧力RMSが口腔圧2%以上で末尾まで60 ms以上持続。短い落込みや多成分を完全には判別できない。基準成功条件限定。
