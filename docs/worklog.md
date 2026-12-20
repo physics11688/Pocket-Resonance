@@ -4,6 +4,54 @@
 
 
 
+## 2026-12-20 — Claude：共鳴時の押し返し（ツボの抵抗感）を評価し、C10＝c08_try_h2 に更新
+
+**オーナー：**「共鳴したら抵抗を感じるはず」。**計算値（1D＋DC補正つき一質点唇）。**
+
+**1. 評価方法：`sim/resonance_pushback.py`**
+- 各音の付近で唇の固有振動数を走査した（音の0.50〜1.05倍、2/4 kPa）。
+- 各点で押し返し＝カップ内の音圧振動rms / 口圧を求め、目標音が鳴っている点だけを使う。
+- トランペットとの比較指標：ピーク比、幅比（最大値の50%を超える唇の範囲）、曲線のrms差（dB）。
+- 図：[figures/resonance_pushback.png](../figures/resonance_pushback.png)。
+
+**2. 結果（2 kPa、ピーク比 / 幅比）**
+- C09（a2）：全音でピーク比0.96–1.02。Bb5の幅は0.71。
+- 前のC10候補（g4）：
+  - G4 0.84 / 0.60。押し返しが弱く、鳴らしているときの抵抗比0.77（軽い）と一致。
+  - Bb5 0.96 / 0.29。ツボが狭く、2 kPa上行のG5→Bb5スラー失敗と一致。
+- この指標は「共鳴したときの抵抗感」の欠陥を直接示した。
+
+**3. 修正：`opt_c08_lowres.py` に PEAK_W を追加**
+- 音ごとの重み（ピークの|Z|・位相、±NEAR_HZの窓）。g4起点でG4・Bb5を重くした（h1–h4）。
+- **C10 = c08_try_h2**（PEAK_W 1,3,1,1,1.5,3,1、W_NEAR 3）
+  - 寸法：ブリード管 9.6×110 mm（全長150）、チャンバー1 400 cc＋チャンバー2 332 cc、連結管 16.5×111 mm、出口管 20×127 mm（全長211）、吸音枝管 Ø2.5×96 mm、主管247 cc。内部空気は合計約1 L。
+  - 静的抵抗（MP込み、0.1–0.5 L/s）：14.1 / 53.1 / 105.8 / 180.4 / 268.9 Pa。トランペット比 1.04 / 1.04 / 1.05 / 1.04 / 1.04（0.3 L/sは1.054で、+0.5 Pa超過）。
+  - 共鳴の強さ 0.83–1.15、位相≤10.7°（C4）。
+  - 押し返しのピーク比（2 kPa）：C4 0.95、G4 1.01、C5 0.96、E5 1.01、G5 0.99、Bb5 0.99、C6 1.01。Bb5の幅は0.57（g4は0.29）。
+  - 鳴らしているときの抵抗比：0.95 / 1.12 / 1.02 / 1.06 / 1.09 / 0.97 / 1.04、全体1.04（トランペットよりわずかに重い）。
+  - 静止状態からの発音（/30）：C4 7、G4 3、C5 7、E5 9、G5 7、Bb5 4、C6 7。トランペット 7/1/7/7/8/6/5。
+  - グライド（2/4 kPa）：失敗0（g4の弱奏G5→Bb5失敗は解消）。C4G4の無音 1505/755 ms（トランペット1350/530）、その他の無音 95/0 ms。settle 7100/2860 ms（トランペット1615/2225、ばらつきの大きい指標）。
+  - g02：400/200。
+  - 音量（3 kPa）：C4 −40.4、G4 −43.1、C5 −43.5、E5 −46.0、G5 −51.9、Bb5 −51.2、C6 −42.4 dB(A)。5 kPaでは最も大きい音が−40.4。強奏でも約60〜65 dB(A)（テレビくらい）。
+- 代替：h4。2 kPaのsettleは1655 msと良いが、4 kPaでは11455 msと悪く、音量の最大は−41.4 dB(A)。
+
+**4. 残る課題**
+- 弱奏でのsettle（スラー後に落ち着くまでの時間）。
+- Bb5のツボの幅（トランペット比0.57）。
+- 2自由度の唇での確認。
+- 内部空気が約1 L。
+
+**再現：**
+```sh
+OPENBLAS_NUM_THREADS=1 ABS=1 PEAK_W=1,3,1,1,1.5,3,1 NEAR_HZ=40 W_NEAR=3.0 START=c08_try_g4.json RELT=1.04 LOUD_MAX=-35 W_LOUD=1.0 BLEED_TOT_MAX=150 W_DC=3.0 CH_R=50 W_SPUR=1.0 SPUR=1.2 V_TOT=1500 LEAK_MEAN=-20 LEAK_MAX=-10 NFEV=250 OUT=c08_try_h2.json python3 sim/opt_c08_lowres.py
+OPENBLAS_NUM_THREADS=1 python3 sim/resonance_pushback.py c08_try_a2.json c08_try_g4.json c08_try_h2.json
+OPENBLAS_NUM_THREADS=1 python3 sim/playing_resistance.py c08_try_a2.json c08_try_h2.json c08_try_h4.json
+OPENBLAS_NUM_THREADS=1 python3 sim/onset_scan.py c08_try_h2.json c08_try_h4.json
+OPENBLAS_NUM_THREADS=1 python3 sim/loudness_a.py c08_try_h2.json c08_try_h4.json
+OPENBLAS_NUM_THREADS=1 python3 sim/eval_c06.py c08_try_h2.json c08_try_h4.json
+OPENBLAS_NUM_THREADS=1 python3 sim/review_g02_c06.py c08_try_h2.json c08_try_h4.json
+```
+
 ## 2026-12-20 — ChatGPT 主管延長を7音比較で見送り
 
 1D一質点、20 msランプ、0.55 s末尾150 ms。116.5×第2〜8部分音、8唇比×3圧の168条件で基準±50 centの60組（10/4/11/9/8/12/6）。同じ条件で目標内かつ基準差10 cent以内はC09 42→+4 mm 37、C10 43→+8 mm 34。G5はC10 6/8→0/8。C10各2条件は範囲外で未達扱い。前回G4専用格子とは異なる。MP込み0.1/0.2/0.4 L/sの最大定常圧損比はC09 1.120→1.120、C10 1.037→1.037。170–1600 Hz等入力出口体積速度比最大C09 +3.36→+3.52 dB、C10 +15.20→+15.47 dB。実測SPLではない。全長変更は採用せず、局所径の感度を次候補に。実測・3D・試奏未実施。

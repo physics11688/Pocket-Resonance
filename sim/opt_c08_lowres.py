@@ -68,6 +68,9 @@ ABS = int(os.environ.get("ABS", 0))
 # 5 kPa tables) must stay below this [dB(A)].  None = off.  Owner 2026-12-20:
 # "テレビの音くらいまで" ~ ff 65-70 dB(A) at 1 m ~ -35 dB(A) re trumpet;
 # proxy error vs loudness_a ~ +-4 dB, so -38 is used.
+# PEAK_W: per-partial weight (7 values) on the |Z| and phase match at the peaks
+# and on the +-NEAR_HZ window (g4: G4 push-back 16 % weak, Bb5 slot narrow).
+PEAK_W = np.array([float(v) for v in os.environ.get("PEAK_W", "1,1,1,1,1,1,1").split(",")])
 LOUD_MAX = float(os.environ["LOUD_MAX"]) if os.environ.get("LOUD_MAX") else None
 W_LOUD = float(os.environ.get("W_LOUD", 0.5))
 
@@ -130,6 +133,7 @@ if __name__ == "__main__":
     # matched, Bb5 no longer spoke).  Separate weight W_NEAR.
     NEAR_HZ = float(os.environ.get("NEAR_HZ", 10)); W_NEAR = float(os.environ.get("W_NEAR", 0.9))
     wide = (np.min(abs(f[:, None] - peaks), axis=1) <= NEAR_HZ) & ~near
+    wide_w = PEAK_W[np.argmin(abs(f[:, None] - peaks), axis=1)][wide]
     high = (f > 1000) & (f <= 3400); low = f <= 1000
     in6 = f <= 6000
     bands = [(f >= lo) & (f < hi) for lo, hi in ((400, 1000), (1000, 2000), (2000, 4000), (4000, 6001))]
@@ -156,8 +160,8 @@ if __name__ == "__main__":
         er = (z - scale) / (z + scale) - (m.zt - scale) / (m.zt + scale)
         leak = [max(10 * np.log10(np.mean(10 ** (d[s] / 10))) - LEAK_MEAN, 0) for s in bands]
         over = np.array([dc(p, t, q) for q in QS]) - cap
-        return np.r_[4 * np.log(abs(r)), 5 * np.angle(r), .9 * er[near].real, .9 * er[near].imag,
-                     W_NEAR * er[wide].real, W_NEAR * er[wide].imag,
+        return np.r_[4 * PEAK_W * np.log(abs(r)), 5 * PEAK_W * np.angle(r), .9 * er[near].real, .9 * er[near].imag,
+                     W_NEAR * wide_w * er[wide].real, W_NEAR * wide_w * er[wide].imag,
                      .4 * er[high].real, .4 * er[high].imag, .36 * er[low].real, .36 * er[low].imag,
                      .3 * np.maximum(d[idx] - (LEAK_MEAN + 5), 0),
                      .02 * np.maximum(d[(f >= 400) & in6] - LEAK_MAX, 0),
@@ -182,7 +186,7 @@ if __name__ == "__main__":
                dc_Pa=dc(p, t), same_f_ratio=np.abs(r).tolist(), phase_deg=np.angle(r, deg=True).tolist(),
                target_transfer_dB=d[i].tolist(), leak=Q7.leak_stats(dense.f, d),
                main_cc=float(B.vol(p)), chambers_cc=float(t[2] + t[5]),
-               settings=dict(LEAK_MEAN=LEAK_MEAN, LEAK_MAX=LEAK_MAX, V_TOT=V_TOT, MARGIN=MARGIN, RELF=RELF, W_DC=W_DC, W_SPUR=W_SPUR, RELT=RELT, SPUR=SPUR, W_P8=W_P8, LOUD_MAX=LOUD_MAX, NEAR_HZ=NEAR_HZ, W_NEAR=W_NEAR, W_LOUD=W_LOUD, BLEED_TOT_MAX=BLEED_TOT_MAX, START=START))
+               settings=dict(LEAK_MEAN=LEAK_MEAN, LEAK_MAX=LEAK_MAX, V_TOT=V_TOT, MARGIN=MARGIN, RELF=RELF, W_DC=W_DC, W_SPUR=W_SPUR, RELT=RELT, SPUR=SPUR, W_P8=W_P8, PEAK_W=PEAK_W.tolist(), LOUD_MAX=LOUD_MAX, NEAR_HZ=NEAR_HZ, W_NEAR=W_NEAR, W_LOUD=W_LOUD, BLEED_TOT_MAX=BLEED_TOT_MAX, START=START))
     import loud_proxy as LP
     fl = np.unique(np.r_[np.arange(50, 8001, 2.), LP.freqs()]); ml = E.Model(fl, n=140)
     zl, gl = evaluate(ml, p, t, n=160)
