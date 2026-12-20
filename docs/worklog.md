@@ -4,6 +4,12 @@
 
 
 
+## 2026-12-20 — ChatGPT G4保持と主管複数点の補正（1D計算）
+
+Linux sim/review、export OPENBLAS_NUM_THREADS=1。python g_gate.py、python g_verify.py の attack/extra/pair/notes/shift 各モードに G00 G10、python g_fresh.py、python g_report.py、python low_match.py g_fresh.json。DA23のG4周辺の複素Z変化を線形化し、主管14点の半径を最小二乗で補正。18案、G4基準±10 centの22件を通過した案のみスラーへ。
+
+DA23/G00/G10順。G4既存22/22と追加16/16、C4持続開始16+14件すべて一致。4 kPa C4→G4（−2,+2.5,+4 cent）の周期法の符号付き時間差は70/80/90、15/45/55、−35/−5/5 ms。低音24移行の平均絶対差43.1/32.3/35.8 ms。単音C4は最大遅れ120/50/20 msだが早まり込み平均絶対差24/30/35 ms、450 ms時の±10 cent一致24/20/18件（26件中）。新規20件も19/18/16件。静的抵抗比約1.04。DA23を維持、次はC4の早まりと音程を制約に。実測・3D・公差未確認。
+
 ## 2026-12-20 — ChatGPT 強奏C4→G4と弱圧G4の両立（1D計算）
 
 Linux sim/review、export OPENBLAS_NUM_THREADS=1。python cg_search.py（主管14点×半径±0.18 mm）、python cg_search.py CG2p CG4m half2 half4。python cg_check.py の attack/extra/pair/shift 各モードに CG2p half2 half4（cg_*.json）、別途 CG4m（cg4_*.json）。notes half4 CG4m。python cg_report.py、python low_match.py cg4_pair.json、python dual_report.py cg4_attack.json 等。
