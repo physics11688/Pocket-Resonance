@@ -27,7 +27,7 @@ for n in names:
                    sound100_mean=[round(float(np.mean([v["sound100"][i] for v in vs])), 1) for i in range(7)],
                    short_total=int(sum(max(0, t - v["sound100"][i]) for v in vs for i, t in enumerate(T2["sound100"]))),
                    cents_mean=[round(float(np.mean([v["cents"][i] for v in vs if v["cents"][i] is not None])), 1) for i in range(7)],
-                   cents_absmax=[round(float(max(abs(v["cents"][i]) for v in vs if v["cents"][i] is not None)), 1) for i in range(7)],
+                   cents_absmax=[round(float(max([abs(v["cents"][i]) for v in vs if v["cents"][i] is not None] or [np.nan])), 1) for i in range(7)],
                    capN2_mean=float(np.mean([v["capN2"] for v in vs])), capN4_mean=float(np.mean([v["capN4"] for v in vs])),
                    dc_max=float(max(v["dc_max"] for v in vs)), loud_max=float(max(v["loud_max"] for v in vs)), n=len(vs))
     print(n, json.dumps(summ[n]))

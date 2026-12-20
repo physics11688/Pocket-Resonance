@@ -21,6 +21,7 @@ GEN = int(os.environ.get("GEN", 30)); DC_NOM = float(os.environ.get("DC_NOM", 1.
 LOUD = float(os.environ.get("LOUD", -35.0))
 W_ON = float(os.environ.get("W_ON", 0.5)); W_LOUD = float(os.environ.get("W_LOUD", 2.0))
 STEP = dict(d=0.4, L=4.0, cc=0.04)
+MPP_NMAX = float(os.environ.get("MPP_NMAX", 300)); MPP_DMIN = float(os.environ.get("MPP_DMIN", 0.5))
 TR = FR.TRUMPET["onset"]
 
 
@@ -100,12 +101,23 @@ def evaluate(cands):
 def mutate(d, sig, rng):
     d = copy.deepcopy(d); t = d["termination"]
     for k in t:
-        if k.endswith("_d_mm"):
+        if k == "mpp_hole_d_mm":
+            t[k] = t[k] + sig * 0.05 * rng.normal()
+        elif k.endswith("_d_mm"):
             t[k] = max(1.5, t[k] + sig * STEP["d"] * rng.normal())
         elif k.endswith("_L_mm"):
             t[k] = max(5.0, t[k] + sig * STEP["L"] * rng.normal())
         elif k.endswith("_cc"):
             t[k] *= np.exp(sig * STEP["cc"] * rng.normal())
+        elif k.endswith("_x"):   # position along the bore (fraction)
+            t[k] = float(np.clip(t[k] + sig * 0.03 * rng.normal(), 0.05, 1.0))
+        elif k.endswith("_R"):   # mesh resistance (mesh_shunt), log step
+            t[k] = float(t[k] * np.exp(sig * 0.1 * rng.normal()))
+        elif k.endswith("_n"):   # hole count (mpp_shunt), kept in 20..MPP_NMAX
+            t[k] = float(np.clip(t[k] * np.exp(sig * 0.1 * rng.normal()), 20, MPP_NMAX))
+    for k in ("mpp_hole_d_mm",):
+        if k in t:
+            t[k] = float(np.clip(t[k], MPP_DMIN, 1.5))
     if W_RAD:
         mr = list(d["main"])
         for j in range(len(mr) - 1):

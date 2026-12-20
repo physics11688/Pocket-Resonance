@@ -85,17 +85,67 @@ def absorber(w, d, L):
     return np.array([[one, zero], [y, one]])
 
 
+MPP_T_MM = float(os.environ.get("MPP_T_MM", 1.0))   # printed plate thickness (fixed)
+
+
+def mpp_shunt(w, hole_d, n_holes, cav_cc, t_mm=None):
+    """Flow-free 'bell substitute' (2026-12-21, Claude, hypothesis): n_holes
+    micro-perforations of diameter hole_d [mm] through a t_mm plate in the bore
+    wall at its downstream end, backed by a sealed cavity cav_cc.  Maa's MPP
+    impedance (r + jm) summed over the holes; the cavity is a lumped
+    compliance.  Below ~1/(2 pi R C) the cavity is reactive (little damping);
+    above it the holes act as a resistance across the bore -> lowers the Q of
+    the upper resonances the way the bell's radiation does.  No static
+    resistance (dead end, no through-flow).  Not measured."""
+    t_mm = MPP_T_MM if t_mm is None else t_mm
+    d, t = hole_d * 1e-3, t_mm * 1e-3; n = max(1.0, n_holes)
+    k = d * np.sqrt(w * A.RHO / (4 * A.ETA))
+    # Maa (1998), specific impedance times porosity (porosity cancels for N holes)
+    r = 32 * A.ETA * t / (A.RHO * A.C * d * d) * (np.sqrt(1 + k * k / 32) + np.sqrt(2) / 32 * k * d / t)
+    m = w * t / A.C * (1 + 1 / np.sqrt(9 + k * k / 2) + 0.85 * d / t)
+    z = A.RHO * A.C * (r + 1j * m) / (n * np.pi * d * d / 4) + A.RHO * A.C ** 2 / (1j * w * cav_cc * 1e-6)
+    one, zero = np.ones_like(w, dtype=complex), np.zeros_like(w, dtype=complex)
+    return np.array([[one, zero], [1 / z, one]])
+
+
+def mesh_shunt(w, R_M, cav_cc):
+    """Non-resonant 'bell substitute' (2026-12-21, Claude, hypothesis): a
+    flow-resistive sheet (woven metal/polyester mesh, NOT foam) of total acoustic
+    resistance R_M [MPa s/m^3] in the bore wall, backed by a sealed cavity
+    cav_cc.  y = 1/(R + 1/(jwC)): below 1/(2 pi R C) its real part grows as
+    w^2 C^2 R, like the bell's radiation loss, so the upper resonances are
+    damped more than the low ones without a resonance of its own (sheet mass
+    neglected).  Dead end: no static resistance.  Not measured."""
+    z = R_M * 1e6 + A.RHO * A.C ** 2 / (1j * w * cav_cc * 1e-6)
+    one, zero = np.ones_like(w, dtype=complex), np.zeros_like(w, dtype=complex)
+    return np.array([[one, zero], [1 / z, one]])
+
+
 def term_chain(w, t):
     bd, bL, V1, cd, cL, V2, od, oL = t[:8]
-    seq = ([absorber(w, t[8], t[9])] if len(t) == 10 else []) + [tube(w, bd, bL), E.chamber(w, V1, CH_R1), tube(w, cd, cL), E.chamber(w, V2, CH_R2), tube(w, od, oL)]
+    seq = ([absorber(w, t[8], t[9])] if len(t) >= 10 else []) + ([mpp_shunt(w, t[10], t[11], t[12])] if len(t) >= 13 and t[11] > 0 else [])
+    seq += ([mesh_shunt(w, t[13], t[14])] if len(t) == 15 else []) + [tube(w, bd, bL), E.chamber(w, V1, CH_R1), tube(w, cd, cL), E.chamber(w, V2, CH_R2), tube(w, od, oL)]
     a_exit = 1.6 * od * .0005
     seq += [A.cyl(w, a_exit, .6 * a_exit)]            # end correction of the flared exit
     return A.chain(seq), a_exit
 
 
+def bore_with_shunt(m, p, n, x, S):
+    """review/e05_broadband.matrix with the 2x2 shunt S inserted at fraction x
+    of the bore length (0 = mouthpiece end, 1 = termination end)."""
+    a = np.interp((np.arange(n) + .5) / n, np.linspace(0, 1, len(p) - 1), p[:-1]) * .001
+    k = int(np.clip(round(x * n), 0, n))
+    seg = [A.cyl(m.w, r, p[-1] / n) for r in a]
+    return A.chain([A.mouthpiece(m.w), A.cone(m.w, .0044, a[0], .01, n=5)] + seg[:k] + [S] + seg[k:])
+
+
 def evaluate(m, p, t, n=110):
     T, a = term_chain(m.w, t)
-    z, u = A.zin_and_uout(A.mm(B.matrix(m, p, n=n), T), A.z_rad(m.w, a))
+    if len(t) >= 16:   # mesh_shunt placed along the bore at fraction t[15]
+        bore = bore_with_shunt(m, p, n, t[15], mesh_shunt(m.w, t[13], t[14]))
+    else:
+        bore = B.matrix(m, p, n=n)
+    z, u = A.zin_and_uout(A.mm(bore, T), A.z_rad(m.w, a))
     return z, abs(u * z)
 
 
