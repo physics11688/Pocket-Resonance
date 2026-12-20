@@ -4,6 +4,12 @@
 
 
 
+## 2026-12-20 — ChatGPT C4発音の再判定と主管変更（1D計算）
+
+Linux sim/reviewで export OPENBLAS_NUM_THREADS=1、python low_gate.py、python low_gate.py L0_1 L4_-1 L8_1 L10_-1 L12_-1、python low_verify.py 1 L0_1 L4_-1 L8_1 L10_-1、python low_timing.py C12 P2 L0_1 L4_-1 L8_1 L10_-1 L12_-1。順にlow_gate.json、low_mc.json、low_nominal.json、low_timing.json。timing列はPa、唇比、従来Hz、150/200 ms補間Hz、末尾RMS Pa、口腔圧2%/末尾RMS90%を10 ms×3連続で超えた先頭ms。過渡成分も含む。
+
+P2のC4減点は5 kPa比0.8。持続し238.33 Hz、上限238.283 Hz。150/200 msで238.12/238.41、判定が反転。無音と区別する。16案からP2の主管第5制御点半径−0.16 mmのL4_-1。C4従来点数（各30、設計値、−2/+4 cent、seed7誤差3個体＋2.5 cent）合計はC12 36、P2 33、L4_-1 40。公称で基準7条件全て一致、低いソはC12の4→2。公称cap4は8055 ms、静圧損最大比1.038。探索兼評価なので独立公差、弱圧発音、3D連成と実測・試奏は未確認。採用保留。
+
 ## 2026-12-20 — ChatGPT C12主管と閉端枝の強奏スラー探索（1D計算）
 
 Linux sim、export OPENBLAS_NUM_THREADS=1、python review/forte_pair.py（8案と対照。cap4 ms、静圧損比、相対音量proxy dB(A)）、python review/forte_pair.py P2 > review/P2_feel.json、同様にP5、python review/forte_report.py。Claudeのfeel_robustと同じ評価。P2はC12主管−2 mm、P5はさらに閉端枝の径+0.1 mm、長さ+1 mm。公称cap4はC12/P2/P5で11645/4465/3730 ms。設計値を除く共通5条件（−2、+4 cent、seed7の最初の3個体に+2.5 cent）では平均7907/7304/8229 ms。P2は4/5条件で改善。ただしcap2は6016/6255/6633 ms。6条件最悪静圧損比は全て約1.046、推定減音は−34.53/−34.23/−34.22 dB(A)。P2はE5最小8→9、G4最小3→2、C4公称7→6（最小4のまま）。P2は強奏検討用、全面採用保留。次は独立公差・弱奏と低音を含む探索。吹奏時の動的抵抗、3D連成、実測・試奏未確認。
