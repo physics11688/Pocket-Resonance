@@ -64,6 +64,12 @@ def tube(w, d, L, flow=FLOW):
 
 
 ABS = int(os.environ.get("ABS", 0))
+# LOUD_MAX: per-note A-weighted loudness re trumpet (loud_proxy.py, both 3 and
+# 5 kPa tables) must stay below this [dB(A)].  None = off.  Owner 2026-12-20:
+# "テレビの音くらいまで" ~ ff 65-70 dB(A) at 1 m ~ -35 dB(A) re trumpet;
+# proxy error vs loudness_a ~ +-4 dB, so -38 is used.
+LOUD_MAX = float(os.environ["LOUD_MAX"]) if os.environ.get("LOUD_MAX") else None
+W_LOUD = float(os.environ.get("W_LOUD", 0.5))
 
 
 def absorber(w, d, L):
@@ -111,12 +117,21 @@ if __name__ == "__main__":
     # down toward C6 (C08h: 955 Hz) C6 stops speaking from rest.
     P8 = float(dense.f[pi[np.argmin(abs(dense.f[pi] - 1021))]]) if W_P8 else None
     f = np.unique(np.r_[np.arange(170, 6001, 5.), peaks, np.ravel(peaks[:, None] + np.array([-10, -5., 5., 10.])[None, :])])
+    if LOUD_MAX is not None:
+        import loud_proxy as LP
+        f = np.unique(np.r_[f, LP.freqs()])
     if P8:
         f = np.unique(np.r_[f, P8 + np.array([-10, -5., 0., 5., 10.])])
     m = E.Model(f, n=140); idx = np.searchsorted(f, peaks)
     i8 = np.searchsorted(f, P8) if P8 else None
     near = np.min(abs(f[:, None] - peaks), axis=1) <= 10
+    # NEAR_HZ > 10: also match the complex Z over +-NEAR_HZ around each partial
+    # (d1/d4: an absorber resonance split the Bb5 peak; |Z| AT the peak still
+    # matched, Bb5 no longer spoke).  Separate weight W_NEAR.
+    NEAR_HZ = float(os.environ.get("NEAR_HZ", 10)); W_NEAR = float(os.environ.get("W_NEAR", 0.9))
+    wide = (np.min(abs(f[:, None] - peaks), axis=1) <= NEAR_HZ) & ~near
     high = (f > 1000) & (f <= 3400); low = f <= 1000
+    in6 = f <= 6000
     bands = [(f >= lo) & (f < hi) for lo, hi in ((400, 1000), (1000, 2000), (2000, 4000), (4000, 6001))]
     scale = np.maximum(1e6, abs(m.zt))
     spur = (f >= 170) & (f <= 1400) & ~near
@@ -142,9 +157,11 @@ if __name__ == "__main__":
         leak = [max(10 * np.log10(np.mean(10 ** (d[s] / 10))) - LEAK_MEAN, 0) for s in bands]
         over = np.array([dc(p, t, q) for q in QS]) - cap
         return np.r_[4 * np.log(abs(r)), 5 * np.angle(r), .9 * er[near].real, .9 * er[near].imag,
+                     W_NEAR * er[wide].real, W_NEAR * er[wide].imag,
                      .4 * er[high].real, .4 * er[high].imag, .36 * er[low].real, .36 * er[low].imag,
                      .3 * np.maximum(d[idx] - (LEAK_MEAN + 5), 0),
-                     .02 * np.maximum(d[f >= 400] - LEAK_MAX, 0), .3 * np.array(leak),
+                     .02 * np.maximum(d[(f >= 400) & in6] - LEAK_MAX, 0),
+                     (W_LOUD * np.maximum(LP.rel_dBA(f, g, m.gt) - LOUD_MAX, 0) if LOUD_MAX is not None else []), .3 * np.array(leak),
                      .16 * np.diff(p[:-1], 2), W_DC * np.maximum(over, 0) / (cap / cap[1]),
                      .05 * max(t[2] + t[5] - V_TOT, 0),
                      (2.0 * max(t[1] + 4.18 * t[0] - BLEED_TOT_MAX, 0) if BLEED_TOT_MAX else 0.),
@@ -165,6 +182,10 @@ if __name__ == "__main__":
                dc_Pa=dc(p, t), same_f_ratio=np.abs(r).tolist(), phase_deg=np.angle(r, deg=True).tolist(),
                target_transfer_dB=d[i].tolist(), leak=Q7.leak_stats(dense.f, d),
                main_cc=float(B.vol(p)), chambers_cc=float(t[2] + t[5]),
-               settings=dict(LEAK_MEAN=LEAK_MEAN, LEAK_MAX=LEAK_MAX, V_TOT=V_TOT, MARGIN=MARGIN, RELF=RELF, W_DC=W_DC, W_SPUR=W_SPUR, RELT=RELT, SPUR=SPUR, W_P8=W_P8, BLEED_TOT_MAX=BLEED_TOT_MAX, START=START))
+               settings=dict(LEAK_MEAN=LEAK_MEAN, LEAK_MAX=LEAK_MAX, V_TOT=V_TOT, MARGIN=MARGIN, RELF=RELF, W_DC=W_DC, W_SPUR=W_SPUR, RELT=RELT, SPUR=SPUR, W_P8=W_P8, LOUD_MAX=LOUD_MAX, NEAR_HZ=NEAR_HZ, W_NEAR=W_NEAR, W_LOUD=W_LOUD, BLEED_TOT_MAX=BLEED_TOT_MAX, START=START))
+    import loud_proxy as LP
+    fl = np.unique(np.r_[np.arange(50, 8001, 2.), LP.freqs()]); ml = E.Model(fl, n=140)
+    zl, gl = evaluate(ml, p, t, n=160)
+    res["loud_proxy_dBA"] = {"3kPa": LP.rel_dBA(fl, gl, ml.gt, pm=3000.).tolist(), "5kPa": LP.rel_dBA(fl, gl, ml.gt, pm=5000.).tolist()}
     json.dump(res, open(os.path.join(HERE, "results", OUTFILE), "w"), indent=1)
     print(json.dumps({k: (np.round(v, 2).tolist() if isinstance(v, (list, float)) else v) for k, v in res.items() if k != "main"}, indent=0))

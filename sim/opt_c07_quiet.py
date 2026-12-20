@@ -116,7 +116,19 @@ def load(fname):
     p = np.array(r["main"]); t = np.array(list(r["termination"].values()))
     if r.get("model") == "c08":
         import opt_c08_lowres as C8
-        return (lambda m: C8.evaluate(m, p, t, n=160)), (lambda q: C8.dc(p, t, q))
+        r1, r2 = r.get("chamber_r_mm", [30., 30.])
+        def ev8(m):
+            # chamber radius is a module global in opt_c08_lowres (env CH_R at
+            # optimisation time); it MUST be restored from the result file.
+            # Bug until 2026-12-20: it was left at the default 30 mm, so every
+            # evaluation of C08 results with CH_R != 30 used a wrong geometry.
+            old = (C8.CH_R1, C8.CH_R2)
+            C8.CH_R1, C8.CH_R2 = r1, r2
+            try:
+                return C8.evaluate(m, p, t, n=160)
+            finally:
+                C8.CH_R1, C8.CH_R2 = old
+        return ev8, (lambda q: C8.dc(p, t, q))
     if len(t) == 8:
         r1, r2 = r.get("chamber_r_mm", [30., 30.])
         def ev(m):
