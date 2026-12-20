@@ -4,6 +4,10 @@
 
 
 
+## 2026-12-20 — ChatGPT C12主管と閉端枝の強奏スラー探索（1D計算）
+
+Linux sim、export OPENBLAS_NUM_THREADS=1、python review/forte_pair.py（8案と対照。cap4 ms、静圧損比、相対音量proxy dB(A)）、python review/forte_pair.py P2 > review/P2_feel.json、同様にP5、python review/forte_report.py。Claudeのfeel_robustと同じ評価。P2はC12主管−2 mm、P5はさらに閉端枝の径+0.1 mm、長さ+1 mm。公称cap4はC12/P2/P5で11645/4465/3730 ms。設計値を除く共通5条件（−2、+4 cent、seed7の最初の3個体に+2.5 cent）では平均7907/7304/8229 ms。P2は4/5条件で改善。ただしcap2は6016/6255/6633 ms。6条件最悪静圧損比は全て約1.046、推定減音は−34.53/−34.23/−34.22 dB(A)。P2はE5最小8→9、G4最小3→2、C4公称7→6（最小4のまま）。P2は強奏検討用、全面採用保留。次は独立公差・弱奏と低音を含む探索。吹奏時の動的抵抗、3D連成、実測・試奏未確認。
+
 ## 2026-12-20 — Claude 性能評価：C11とC12の全指標（計算）
 
 オーナー指示「性能評価」。1Dモデルと唇モデルによる計算で、実測ではない。誤差込みの値は review_c12_warp.json（共鳴ずれ5通り＋印刷誤差6通り）から。
