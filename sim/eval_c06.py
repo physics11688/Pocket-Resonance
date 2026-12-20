@@ -16,12 +16,8 @@ def z_of(fname, f):
     cwd = os.getcwd(); os.chdir(os.path.join(HERE, "review"))
     import e05_broadband as B
     os.chdir(cwd)
-    r = json.load(open(os.path.join(HERE, "results", fname)))
-    os.environ["CH_R"] = str(r.get("chamber_r_mm", 21.0))
-    import importlib, opt_c04_feel as C
-    C = importlib.reload(C)
-    m = B.E.Model(f, n=140)
-    return C.evaluate(m, np.array(r["main"]), np.array(list(r["termination"].values())), n=160)[0]
+    import opt_c07_quiet as Q7
+    return Q7.load(fname)[0](B.E.Model(f, n=140))[0]
 
 
 if __name__ == "__main__":

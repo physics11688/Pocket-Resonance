@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(HERE, "review")); sys.path.insert(0, HERE)
 os.chdir(os.path.join(HERE, "review"))
 import g02_retention as G
 import opt_c04_feel as C
+import opt_c07_quiet as Q7
 
 if __name__ == "__main__":
     files = sys.argv[1:]
@@ -20,13 +21,11 @@ if __name__ == "__main__":
     m = C.E.Model(f, n=140)
     names = list(G.BASE)
     for fn in files:
-        r = json.load(open(os.path.join(HERE, "results", fn)))
-        C.CH_R = r.get("chamber_r_mm", 21.0)
-        p = np.array(r["main"]); t = np.array(list(r["termination"].values()))
-        z, _ = C.evaluate(m, p, t, n=160)
+        ev, dcf = Q7.load(fn)
+        z, _ = ev(m)
         n = fn.replace(".json", "").replace("_try", "")
         G.LC.Z[n] = np.fft.irfft(z, G.LC.L.NFFT)[:G.LC.L.NFFT // 2]
-        G.LC.pt[n] = np.array([G.F.S.R.mp(q) + (C.dc(p, t, q) if q else 0.) for q in G.F.Q])
+        G.LC.pt[n] = np.array([G.F.S.R.mp(q) + (dcf(q) if q else 0.) for q in G.F.Q])
         names.append(n)
     jobs = [(n, i, rr, pm, d, 50, .25) for n in names for i, rr, pm in G.STARTS for d in (-1, 1)]
     with mp.get_context("fork").Pool(4) as pool:

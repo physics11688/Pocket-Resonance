@@ -41,26 +41,6 @@
    "gap_other_ms": 320.0,
    "settle_total_ms": 5105.0
   },
-  "c06_try_a@2000": {
-   "partials_held": 7,
-   "width_sum": 3324.156728817437,
-   "hysteresis_sum": 2253.3481165942067,
-   "slur_fail": 0,
-   "gap_total_ms": 875.0000000000001,
-   "gap_C4G4_ms": 860.0000000000001,
-   "gap_other_ms": 15.0,
-   "settle_total_ms": 3985.0
-  },
-  "c06_try_a@4000": {
-   "partials_held": 7,
-   "width_sum": 4363.715209266249,
-   "hysteresis_sum": 2630.584881599486,
-   "slur_fail": 0,
-   "gap_total_ms": 685.0,
-   "gap_C4G4_ms": 515.0,
-   "gap_other_ms": 170.0,
-   "settle_total_ms": 10195.0
-  },
   "c06_try_b@2000": {
    "partials_held": 7,
    "width_sum": 3830.708774288978,
@@ -81,25 +61,65 @@
    "gap_other_ms": 195.0,
    "settle_total_ms": 8545.0
   },
-  "c06_try_c@2000": {
+  "c07_try_a@2000": {
    "partials_held": 7,
-   "width_sum": 3478.448065258227,
-   "hysteresis_sum": 2351.5335125110723,
+   "width_sum": 3956.14785008969,
+   "hysteresis_sum": 2586.906845450314,
    "slur_fail": 0,
-   "gap_total_ms": 1285.0,
-   "gap_C4G4_ms": 1280.0,
+   "gap_total_ms": 855.0,
+   "gap_C4G4_ms": 850.0,
    "gap_other_ms": 5.0,
-   "settle_total_ms": 2145.0
+   "settle_total_ms": 390.0
   },
-  "c06_try_c@4000": {
+  "c07_try_a@4000": {
    "partials_held": 7,
-   "width_sum": 4958.302370189222,
-   "hysteresis_sum": 3174.5408874203085,
+   "width_sum": 3604.6864314370555,
+   "hysteresis_sum": 2388.9374728603552,
    "slur_fail": 0,
-   "gap_total_ms": 640.0,
-   "gap_C4G4_ms": 640.0,
+   "gap_total_ms": 730.0,
+   "gap_C4G4_ms": 720.0,
+   "gap_other_ms": 10.0,
+   "settle_total_ms": 1555.0
+  },
+  "c07_try_c@2000": {
+   "partials_held": 7,
+   "width_sum": 4065.2828168501064,
+   "hysteresis_sum": 2225.4153935572717,
+   "slur_fail": 0,
+   "gap_total_ms": 1360.0,
+   "gap_C4G4_ms": 770.0,
+   "gap_other_ms": 590.0,
+   "settle_total_ms": 7125.000000000001
+  },
+  "c07_try_c@4000": {
+   "partials_held": 7,
+   "width_sum": 4696.474647744243,
+   "hysteresis_sum": 2664.9119276613364,
+   "slur_fail": 0,
+   "gap_total_ms": 315.0,
+   "gap_C4G4_ms": 315.0,
    "gap_other_ms": 0.0,
-   "settle_total_ms": 4480.0
+   "settle_total_ms": 4165.0
+  },
+  "c07_try_d@2000": {
+   "partials_held": 7,
+   "width_sum": 3610.9605072369436,
+   "hysteresis_sum": 1971.3400804433861,
+   "slur_fail": 0,
+   "gap_total_ms": 1300.0,
+   "gap_C4G4_ms": 1295.0,
+   "gap_other_ms": 5.0,
+   "settle_total_ms": 2075.0
+  },
+  "c07_try_d@4000": {
+   "partials_held": 7,
+   "width_sum": 4687.1236576569245,
+   "hysteresis_sum": 2632.1834623557143,
+   "slur_fail": 0,
+   "gap_total_ms": 645.0,
+   "gap_C4G4_ms": 520.0,
+   "gap_other_ms": 125.0,
+   "settle_total_ms": 6730.0
   }
  }
 }
