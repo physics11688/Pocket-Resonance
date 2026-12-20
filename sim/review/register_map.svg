@@ -1,0 +1,444 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 800" width="1080" height="800"><rect width="100%" height="100%" fill="#fafbfd"/><g font-family="sans-serif" fill="#162943">
+<text x="32" y="49" font-size="29" font-weight="700" text-anchor="start">低いドとソ ｜ 同じ設定で鳴る範囲</text>
+<text x="32" y="82" font-size="16" font-weight="400" text-anchor="start">縦軸  口腔圧（kPa）　　横軸  唇の固有振動数 ÷ 目標周波数　　各マスは独立した発音試験</text>
+<rect x="32" y="106" width="17" height="17" rx="3" fill="#00786a"/>
+<text x="55" y="120" font-size="15" font-weight="400" text-anchor="start">両方・差±10 cent以内</text>
+<rect x="254" y="106" width="17" height="17" rx="3" fill="#e3a137"/>
+<text x="277" y="120" font-size="15" font-weight="400" text-anchor="start">両方・差10 cent超</text>
+<rect x="466" y="106" width="17" height="17" rx="3" fill="#c64558"/>
+<text x="489" y="120" font-size="15" font-weight="400" text-anchor="start">基準管のみ</text>
+<rect x="647" y="106" width="17" height="17" rx="3" fill="#5179c6"/>
+<text x="670" y="120" font-size="15" font-weight="400" text-anchor="start">器具のみ</text>
+<rect x="821" y="106" width="17" height="17" rx="3" fill="#e1e7ef"/>
+<text x="844" y="120" font-size="15" font-weight="400" text-anchor="start">両方とも対象音外</text>
+<rect x="77" y="350" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.64  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="111" y="350" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.66  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="145" y="350" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.68  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="179" y="350" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.70  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="213" y="350" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.72  基準 239.3 Hz  DA23 239.3 Hz</title></rect>
+<rect x="247" y="350" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.74  基準 235.1 Hz  DA23 235.3 Hz</title></rect>
+<rect x="281" y="350" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.76  基準 235.5 Hz  DA23 235.7 Hz</title></rect>
+<rect x="315" y="350" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.78  基準 235.8 Hz  DA23 236.0 Hz</title></rect>
+<rect x="349" y="350" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.80  基準 236.4 Hz  DA23 236.5 Hz</title></rect>
+<rect x="383" y="350" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.82  基準 237.2 Hz  DA23 237.2 Hz</title></rect>
+<rect x="417" y="350" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.84  基準 238.3 Hz  DA23 238.3 Hz</title></rect>
+<rect x="451" y="350" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.86  基準 239.6 Hz  DA23 239.8 Hz</title></rect>
+<rect x="485" y="350" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.88  基準 241.0 Hz  DA23 241.4 Hz</title></rect>
+<rect x="77" y="323" width="31" height="24" rx="3" fill="#e1e7ef"><title>1500 Pa / 0.64  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="111" y="323" width="31" height="24" rx="3" fill="#e1e7ef"><title>1500 Pa / 0.66  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="145" y="323" width="31" height="24" rx="3" fill="#e1e7ef"><title>1500 Pa / 0.68  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="179" y="323" width="31" height="24" rx="3" fill="#e3a137"><title>1500 Pa / 0.70  基準 234.7 Hz  DA23 238.3 Hz</title></rect>
+<rect x="213" y="323" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.72  基準 234.9 Hz  DA23 235.1 Hz</title></rect>
+<rect x="247" y="323" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.74  基準 235.2 Hz  DA23 235.4 Hz</title></rect>
+<rect x="281" y="323" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.76  基準 235.5 Hz  DA23 235.7 Hz</title></rect>
+<rect x="315" y="323" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.78  基準 235.9 Hz  DA23 236.1 Hz</title></rect>
+<rect x="349" y="323" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.80  基準 236.4 Hz  DA23 236.6 Hz</title></rect>
+<rect x="383" y="323" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.82  基準 237.3 Hz  DA23 237.3 Hz</title></rect>
+<rect x="417" y="323" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.84  基準 238.5 Hz  DA23 238.4 Hz</title></rect>
+<rect x="451" y="323" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.86  基準 239.8 Hz  DA23 240.1 Hz</title></rect>
+<rect x="485" y="323" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.88  基準 241.4 Hz  DA23 241.8 Hz</title></rect>
+<rect x="77" y="296" width="31" height="24" rx="3" fill="#e1e7ef"><title>2000 Pa / 0.64  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="111" y="296" width="31" height="24" rx="3" fill="#e1e7ef"><title>2000 Pa / 0.66  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="145" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.68  基準 239.8 Hz  DA23 239.5 Hz</title></rect>
+<rect x="179" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.70  基準 234.7 Hz  DA23 234.8 Hz</title></rect>
+<rect x="213" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.72  基準 235.0 Hz  DA23 235.1 Hz</title></rect>
+<rect x="247" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.74  基準 235.2 Hz  DA23 235.4 Hz</title></rect>
+<rect x="281" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.76  基準 235.5 Hz  DA23 235.7 Hz</title></rect>
+<rect x="315" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.78  基準 235.9 Hz  DA23 236.1 Hz</title></rect>
+<rect x="349" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.80  基準 236.5 Hz  DA23 236.6 Hz</title></rect>
+<rect x="383" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.82  基準 237.4 Hz  DA23 237.4 Hz</title></rect>
+<rect x="417" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.84  基準 238.6 Hz  DA23 238.6 Hz</title></rect>
+<rect x="451" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.86  基準 240.0 Hz  DA23 240.3 Hz</title></rect>
+<rect x="485" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.88  基準 241.7 Hz  DA23 242.2 Hz</title></rect>
+<rect x="77" y="269" width="31" height="24" rx="3" fill="#e1e7ef"><title>2500 Pa / 0.64  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="111" y="269" width="31" height="24" rx="3" fill="#e1e7ef"><title>2500 Pa / 0.66  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="145" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.68  基準 234.6 Hz  DA23 234.5 Hz</title></rect>
+<rect x="179" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.70  基準 234.8 Hz  DA23 234.8 Hz</title></rect>
+<rect x="213" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.72  基準 235.0 Hz  DA23 235.1 Hz</title></rect>
+<rect x="247" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.74  基準 235.2 Hz  DA23 235.4 Hz</title></rect>
+<rect x="281" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.76  基準 235.5 Hz  DA23 235.7 Hz</title></rect>
+<rect x="315" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.78  基準 235.9 Hz  DA23 236.1 Hz</title></rect>
+<rect x="349" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.80  基準 236.5 Hz  DA23 236.6 Hz</title></rect>
+<rect x="383" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.82  基準 237.4 Hz  DA23 237.4 Hz</title></rect>
+<rect x="417" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.84  基準 238.7 Hz  DA23 238.7 Hz</title></rect>
+<rect x="451" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.86  基準 240.1 Hz  DA23 240.5 Hz</title></rect>
+<rect x="485" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.88  基準 242.2 Hz  DA23 242.6 Hz</title></rect>
+<rect x="77" y="242" width="31" height="24" rx="3" fill="#e1e7ef"><title>3000 Pa / 0.64  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="111" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.66  基準 240.0 Hz  DA23 239.7 Hz</title></rect>
+<rect x="145" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.68  基準 234.5 Hz  DA23 234.6 Hz</title></rect>
+<rect x="179" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.70  基準 234.8 Hz  DA23 234.8 Hz</title></rect>
+<rect x="213" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.72  基準 235.0 Hz  DA23 235.1 Hz</title></rect>
+<rect x="247" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.74  基準 235.2 Hz  DA23 235.4 Hz</title></rect>
+<rect x="281" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.76  基準 235.5 Hz  DA23 235.8 Hz</title></rect>
+<rect x="315" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.78  基準 236.0 Hz  DA23 236.1 Hz</title></rect>
+<rect x="349" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.80  基準 236.6 Hz  DA23 236.7 Hz</title></rect>
+<rect x="383" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.82  基準 237.5 Hz  DA23 237.5 Hz</title></rect>
+<rect x="417" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.84  基準 238.8 Hz  DA23 238.8 Hz</title></rect>
+<rect x="451" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.86  基準 240.2 Hz  DA23 240.6 Hz</title></rect>
+<rect x="485" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.88  基準 242.5 Hz  DA23 242.9 Hz</title></rect>
+<rect x="77" y="215" width="31" height="24" rx="3" fill="#e1e7ef"><title>3500 Pa / 0.64  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="111" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.66  基準 240.6 Hz  DA23 240.3 Hz</title></rect>
+<rect x="145" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.68  基準 234.6 Hz  DA23 234.6 Hz</title></rect>
+<rect x="179" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.70  基準 234.8 Hz  DA23 234.9 Hz</title></rect>
+<rect x="213" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.72  基準 235.0 Hz  DA23 235.1 Hz</title></rect>
+<rect x="247" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.74  基準 235.3 Hz  DA23 235.5 Hz</title></rect>
+<rect x="281" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.76  基準 235.6 Hz  DA23 235.8 Hz</title></rect>
+<rect x="315" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.78  基準 236.0 Hz  DA23 236.2 Hz</title></rect>
+<rect x="349" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.80  基準 236.6 Hz  DA23 236.7 Hz</title></rect>
+<rect x="383" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.82  基準 237.6 Hz  DA23 237.5 Hz</title></rect>
+<rect x="417" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.84  基準 238.8 Hz  DA23 238.9 Hz</title></rect>
+<rect x="451" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.86  基準 240.4 Hz  DA23 240.7 Hz</title></rect>
+<rect x="485" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.88  基準 243.1 Hz  DA23 243.2 Hz</title></rect>
+<rect x="77" y="188" width="31" height="24" rx="3" fill="#e1e7ef"><title>4000 Pa / 0.64  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="111" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.66  基準 241.0 Hz  DA23 240.7 Hz</title></rect>
+<rect x="145" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.68  基準 234.6 Hz  DA23 234.6 Hz</title></rect>
+<rect x="179" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.70  基準 234.8 Hz  DA23 234.9 Hz</title></rect>
+<rect x="213" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.72  基準 235.0 Hz  DA23 235.2 Hz</title></rect>
+<rect x="247" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.74  基準 235.3 Hz  DA23 235.5 Hz</title></rect>
+<rect x="281" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.76  基準 235.6 Hz  DA23 235.8 Hz</title></rect>
+<rect x="315" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.78  基準 236.0 Hz  DA23 236.2 Hz</title></rect>
+<rect x="349" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.80  基準 236.7 Hz  DA23 236.7 Hz</title></rect>
+<rect x="383" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.82  基準 237.6 Hz  DA23 237.6 Hz</title></rect>
+<rect x="417" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.84  基準 239.0 Hz  DA23 239.0 Hz</title></rect>
+<rect x="451" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.86  基準 240.6 Hz  DA23 240.9 Hz</title></rect>
+<rect x="485" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.88  基準 243.2 Hz  DA23 243.7 Hz</title></rect>
+<text x="77" y="170" font-size="20" font-weight="700" text-anchor="start">DA23   低いド  C4</text>
+<text x="517" y="170" font-size="16" font-weight="600" text-anchor="end">音程一致  76 / 77</text>
+<text x="65" y="206" font-size="14" font-weight="400" text-anchor="end">4.0</text>
+<text x="65" y="233" font-size="14" font-weight="400" text-anchor="end">3.5</text>
+<text x="65" y="260" font-size="14" font-weight="400" text-anchor="end">3.0</text>
+<text x="65" y="287" font-size="14" font-weight="400" text-anchor="end">2.5</text>
+<text x="65" y="314" font-size="14" font-weight="400" text-anchor="end">2.0</text>
+<text x="65" y="341" font-size="14" font-weight="400" text-anchor="end">1.5</text>
+<text x="65" y="368" font-size="14" font-weight="400" text-anchor="end">1.0</text>
+<text x="92" y="398" font-size="14" font-weight="400" text-anchor="middle">0.64</text>
+<text x="160" y="398" font-size="14" font-weight="400" text-anchor="middle">0.68</text>
+<text x="228" y="398" font-size="14" font-weight="400" text-anchor="middle">0.72</text>
+<text x="296" y="398" font-size="14" font-weight="400" text-anchor="middle">0.76</text>
+<text x="364" y="398" font-size="14" font-weight="400" text-anchor="middle">0.80</text>
+<text x="432" y="398" font-size="14" font-weight="400" text-anchor="middle">0.84</text>
+<text x="500" y="398" font-size="14" font-weight="400" text-anchor="middle">0.88</text>
+<rect x="601" y="350" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.64  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="635" y="350" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.66  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="669" y="350" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.68  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="703" y="350" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.70  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="737" y="350" width="31" height="24" rx="3" fill="#e3a137"><title>1000 Pa / 0.72  基準 239.3 Hz  C16 235.2 Hz</title></rect>
+<rect x="771" y="350" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.74  基準 235.1 Hz  C16 234.7 Hz</title></rect>
+<rect x="805" y="350" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.76  基準 235.5 Hz  C16 235.0 Hz</title></rect>
+<rect x="839" y="350" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.78  基準 235.8 Hz  C16 235.5 Hz</title></rect>
+<rect x="873" y="350" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.80  基準 236.4 Hz  C16 235.9 Hz</title></rect>
+<rect x="907" y="350" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.82  基準 237.2 Hz  C16 236.5 Hz</title></rect>
+<rect x="941" y="350" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.84  基準 238.3 Hz  C16 237.5 Hz</title></rect>
+<rect x="975" y="350" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.86  基準 239.6 Hz  C16 238.8 Hz</title></rect>
+<rect x="1009" y="350" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.88  基準 241.0 Hz  C16 240.4 Hz</title></rect>
+<rect x="601" y="323" width="31" height="24" rx="3" fill="#e1e7ef"><title>1500 Pa / 0.64  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="635" y="323" width="31" height="24" rx="3" fill="#e1e7ef"><title>1500 Pa / 0.66  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="669" y="323" width="31" height="24" rx="3" fill="#e1e7ef"><title>1500 Pa / 0.68  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="703" y="323" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.70  基準 234.7 Hz  C16 234.2 Hz</title></rect>
+<rect x="737" y="323" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.72  基準 234.9 Hz  C16 234.4 Hz</title></rect>
+<rect x="771" y="323" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.74  基準 235.2 Hz  C16 234.7 Hz</title></rect>
+<rect x="805" y="323" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.76  基準 235.5 Hz  C16 235.1 Hz</title></rect>
+<rect x="839" y="323" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.78  基準 235.9 Hz  C16 235.5 Hz</title></rect>
+<rect x="873" y="323" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.80  基準 236.4 Hz  C16 236.0 Hz</title></rect>
+<rect x="907" y="323" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.82  基準 237.3 Hz  C16 236.6 Hz</title></rect>
+<rect x="941" y="323" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.84  基準 238.5 Hz  C16 237.6 Hz</title></rect>
+<rect x="975" y="323" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.86  基準 239.8 Hz  C16 239.0 Hz</title></rect>
+<rect x="1009" y="323" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.88  基準 241.4 Hz  C16 240.7 Hz</title></rect>
+<rect x="601" y="296" width="31" height="24" rx="3" fill="#e1e7ef"><title>2000 Pa / 0.64  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="635" y="296" width="31" height="24" rx="3" fill="#e1e7ef"><title>2000 Pa / 0.66  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="669" y="296" width="31" height="24" rx="3" fill="#e3a137"><title>2000 Pa / 0.68  基準 239.8 Hz  C16 236.4 Hz</title></rect>
+<rect x="703" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.70  基準 234.7 Hz  C16 234.2 Hz</title></rect>
+<rect x="737" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.72  基準 235.0 Hz  C16 234.5 Hz</title></rect>
+<rect x="771" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.74  基準 235.2 Hz  C16 234.8 Hz</title></rect>
+<rect x="805" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.76  基準 235.5 Hz  C16 235.1 Hz</title></rect>
+<rect x="839" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.78  基準 235.9 Hz  C16 235.5 Hz</title></rect>
+<rect x="873" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.80  基準 236.5 Hz  C16 236.0 Hz</title></rect>
+<rect x="907" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.82  基準 237.4 Hz  C16 236.7 Hz</title></rect>
+<rect x="941" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.84  基準 238.6 Hz  C16 237.8 Hz</title></rect>
+<rect x="975" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.86  基準 240.0 Hz  C16 239.1 Hz</title></rect>
+<rect x="1009" y="296" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.88  基準 241.7 Hz  C16 241.0 Hz</title></rect>
+<rect x="601" y="269" width="31" height="24" rx="3" fill="#e1e7ef"><title>2500 Pa / 0.64  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="635" y="269" width="31" height="24" rx="3" fill="#5179c6"><title>2500 Pa / 0.66  基準 0.0 Hz  C16 238.9 Hz</title></rect>
+<rect x="669" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.68  基準 234.6 Hz  C16 234.0 Hz</title></rect>
+<rect x="703" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.70  基準 234.8 Hz  C16 234.2 Hz</title></rect>
+<rect x="737" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.72  基準 235.0 Hz  C16 234.5 Hz</title></rect>
+<rect x="771" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.74  基準 235.2 Hz  C16 234.8 Hz</title></rect>
+<rect x="805" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.76  基準 235.5 Hz  C16 235.2 Hz</title></rect>
+<rect x="839" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.78  基準 235.9 Hz  C16 235.6 Hz</title></rect>
+<rect x="873" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.80  基準 236.5 Hz  C16 236.0 Hz</title></rect>
+<rect x="907" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.82  基準 237.4 Hz  C16 236.7 Hz</title></rect>
+<rect x="941" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.84  基準 238.7 Hz  C16 237.9 Hz</title></rect>
+<rect x="975" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.86  基準 240.1 Hz  C16 239.3 Hz</title></rect>
+<rect x="1009" y="269" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.88  基準 242.2 Hz  C16 241.2 Hz</title></rect>
+<rect x="601" y="242" width="31" height="24" rx="3" fill="#e1e7ef"><title>3000 Pa / 0.64  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="635" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.66  基準 240.0 Hz  C16 239.5 Hz</title></rect>
+<rect x="669" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.68  基準 234.5 Hz  C16 234.1 Hz</title></rect>
+<rect x="703" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.70  基準 234.8 Hz  C16 234.2 Hz</title></rect>
+<rect x="737" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.72  基準 235.0 Hz  C16 234.5 Hz</title></rect>
+<rect x="771" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.74  基準 235.2 Hz  C16 234.8 Hz</title></rect>
+<rect x="805" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.76  基準 235.5 Hz  C16 235.2 Hz</title></rect>
+<rect x="839" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.78  基準 236.0 Hz  C16 235.6 Hz</title></rect>
+<rect x="873" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.80  基準 236.6 Hz  C16 236.1 Hz</title></rect>
+<rect x="907" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.82  基準 237.5 Hz  C16 236.8 Hz</title></rect>
+<rect x="941" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.84  基準 238.8 Hz  C16 238.0 Hz</title></rect>
+<rect x="975" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.86  基準 240.2 Hz  C16 239.4 Hz</title></rect>
+<rect x="1009" y="242" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.88  基準 242.5 Hz  C16 241.5 Hz</title></rect>
+<rect x="601" y="215" width="31" height="24" rx="3" fill="#e1e7ef"><title>3500 Pa / 0.64  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="635" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.66  基準 240.6 Hz  C16 239.9 Hz</title></rect>
+<rect x="669" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.68  基準 234.6 Hz  C16 234.1 Hz</title></rect>
+<rect x="703" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.70  基準 234.8 Hz  C16 234.3 Hz</title></rect>
+<rect x="737" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.72  基準 235.0 Hz  C16 234.5 Hz</title></rect>
+<rect x="771" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.74  基準 235.3 Hz  C16 234.8 Hz</title></rect>
+<rect x="805" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.76  基準 235.6 Hz  C16 235.2 Hz</title></rect>
+<rect x="839" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.78  基準 236.0 Hz  C16 235.6 Hz</title></rect>
+<rect x="873" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.80  基準 236.6 Hz  C16 236.1 Hz</title></rect>
+<rect x="907" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.82  基準 237.6 Hz  C16 236.8 Hz</title></rect>
+<rect x="941" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.84  基準 238.8 Hz  C16 238.0 Hz</title></rect>
+<rect x="975" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.86  基準 240.4 Hz  C16 239.5 Hz</title></rect>
+<rect x="1009" y="215" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.88  基準 243.1 Hz  C16 241.7 Hz</title></rect>
+<rect x="601" y="188" width="31" height="24" rx="3" fill="#e1e7ef"><title>4000 Pa / 0.64  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="635" y="188" width="31" height="24" rx="3" fill="#e3a137"><title>4000 Pa / 0.66  基準 241.0 Hz  C16 234.5 Hz</title></rect>
+<rect x="669" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.68  基準 234.6 Hz  C16 234.1 Hz</title></rect>
+<rect x="703" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.70  基準 234.8 Hz  C16 234.3 Hz</title></rect>
+<rect x="737" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.72  基準 235.0 Hz  C16 234.5 Hz</title></rect>
+<rect x="771" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.74  基準 235.3 Hz  C16 234.9 Hz</title></rect>
+<rect x="805" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.76  基準 235.6 Hz  C16 235.2 Hz</title></rect>
+<rect x="839" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.78  基準 236.0 Hz  C16 235.7 Hz</title></rect>
+<rect x="873" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.80  基準 236.7 Hz  C16 236.1 Hz</title></rect>
+<rect x="907" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.82  基準 237.6 Hz  C16 236.9 Hz</title></rect>
+<rect x="941" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.84  基準 239.0 Hz  C16 238.1 Hz</title></rect>
+<rect x="975" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.86  基準 240.6 Hz  C16 239.6 Hz</title></rect>
+<rect x="1009" y="188" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.88  基準 243.2 Hz  C16 242.3 Hz</title></rect>
+<text x="601" y="170" font-size="20" font-weight="700" text-anchor="start">C16   低いド  C4</text>
+<text x="1041" y="170" font-size="16" font-weight="600" text-anchor="end">音程一致  74 / 77</text>
+<text x="589" y="206" font-size="14" font-weight="400" text-anchor="end">4.0</text>
+<text x="589" y="233" font-size="14" font-weight="400" text-anchor="end">3.5</text>
+<text x="589" y="260" font-size="14" font-weight="400" text-anchor="end">3.0</text>
+<text x="589" y="287" font-size="14" font-weight="400" text-anchor="end">2.5</text>
+<text x="589" y="314" font-size="14" font-weight="400" text-anchor="end">2.0</text>
+<text x="589" y="341" font-size="14" font-weight="400" text-anchor="end">1.5</text>
+<text x="589" y="368" font-size="14" font-weight="400" text-anchor="end">1.0</text>
+<text x="616" y="398" font-size="14" font-weight="400" text-anchor="middle">0.64</text>
+<text x="684" y="398" font-size="14" font-weight="400" text-anchor="middle">0.68</text>
+<text x="752" y="398" font-size="14" font-weight="400" text-anchor="middle">0.72</text>
+<text x="820" y="398" font-size="14" font-weight="400" text-anchor="middle">0.76</text>
+<text x="888" y="398" font-size="14" font-weight="400" text-anchor="middle">0.80</text>
+<text x="956" y="398" font-size="14" font-weight="400" text-anchor="middle">0.84</text>
+<text x="1024" y="398" font-size="14" font-weight="400" text-anchor="middle">0.88</text>
+<rect x="77" y="636" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.64  基準 0.0 Hz  DA23 253.3 Hz</title></rect>
+<rect x="111" y="636" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.66  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="145" y="636" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.68  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="179" y="636" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.70  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="213" y="636" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.72  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="247" y="636" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.74  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="281" y="636" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.76  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="315" y="636" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.78  基準 363.6 Hz  DA23 362.7 Hz</title></rect>
+<rect x="349" y="636" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.80  基準 359.6 Hz  DA23 358.6 Hz</title></rect>
+<rect x="383" y="636" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.82  基準 360.6 Hz  DA23 359.7 Hz</title></rect>
+<rect x="417" y="636" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.84  基準 361.8 Hz  DA23 361.4 Hz</title></rect>
+<rect x="451" y="636" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.86  基準 363.1 Hz  DA23 363.9 Hz</title></rect>
+<rect x="485" y="636" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.88  基準 365.1 Hz  DA23 365.8 Hz</title></rect>
+<rect x="77" y="609" width="31" height="24" rx="3" fill="#e1e7ef"><title>1500 Pa / 0.64  基準 0.0 Hz  DA23 254.8 Hz</title></rect>
+<rect x="111" y="609" width="31" height="24" rx="3" fill="#e1e7ef"><title>1500 Pa / 0.66  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="145" y="609" width="31" height="24" rx="3" fill="#e1e7ef"><title>1500 Pa / 0.68  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="179" y="609" width="31" height="24" rx="3" fill="#e1e7ef"><title>1500 Pa / 0.70  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="213" y="609" width="31" height="24" rx="3" fill="#e1e7ef"><title>1500 Pa / 0.72  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="247" y="609" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.74  基準 362.9 Hz  DA23 362.1 Hz</title></rect>
+<rect x="281" y="609" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.76  基準 358.1 Hz  DA23 357.3 Hz</title></rect>
+<rect x="315" y="609" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.78  基準 358.8 Hz  DA23 357.8 Hz</title></rect>
+<rect x="349" y="609" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.80  基準 359.7 Hz  DA23 358.6 Hz</title></rect>
+<rect x="383" y="609" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.82  基準 360.8 Hz  DA23 359.8 Hz</title></rect>
+<rect x="417" y="609" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.84  基準 362.0 Hz  DA23 361.9 Hz</title></rect>
+<rect x="451" y="609" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.86  基準 363.4 Hz  DA23 364.8 Hz</title></rect>
+<rect x="485" y="609" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.88  基準 365.5 Hz  DA23 366.5 Hz</title></rect>
+<rect x="77" y="582" width="31" height="24" rx="3" fill="#e1e7ef"><title>2000 Pa / 0.64  基準 0.0 Hz  DA23 255.8 Hz</title></rect>
+<rect x="111" y="582" width="31" height="24" rx="3" fill="#e1e7ef"><title>2000 Pa / 0.66  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="145" y="582" width="31" height="24" rx="3" fill="#e1e7ef"><title>2000 Pa / 0.68  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="179" y="582" width="31" height="24" rx="3" fill="#e1e7ef"><title>2000 Pa / 0.70  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="213" y="582" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.72  基準 362.9 Hz  DA23 362.0 Hz</title></rect>
+<rect x="247" y="582" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.74  基準 357.4 Hz  DA23 357.0 Hz</title></rect>
+<rect x="281" y="582" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.76  基準 358.1 Hz  DA23 357.3 Hz</title></rect>
+<rect x="315" y="582" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.78  基準 358.9 Hz  DA23 357.8 Hz</title></rect>
+<rect x="349" y="582" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.80  基準 359.8 Hz  DA23 358.6 Hz</title></rect>
+<rect x="383" y="582" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.82  基準 360.9 Hz  DA23 360.0 Hz</title></rect>
+<rect x="417" y="582" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.84  基準 362.2 Hz  DA23 362.4 Hz</title></rect>
+<rect x="451" y="582" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.86  基準 363.6 Hz  DA23 365.5 Hz</title></rect>
+<rect x="485" y="582" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.88  基準 367.0 Hz  DA23 367.4 Hz</title></rect>
+<rect x="77" y="555" width="31" height="24" rx="3" fill="#e1e7ef"><title>2500 Pa / 0.64  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="111" y="555" width="31" height="24" rx="3" fill="#e1e7ef"><title>2500 Pa / 0.66  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="145" y="555" width="31" height="24" rx="3" fill="#e1e7ef"><title>2500 Pa / 0.68  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="179" y="555" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.70  基準 362.7 Hz  DA23 361.8 Hz</title></rect>
+<rect x="213" y="555" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.72  基準 356.8 Hz  DA23 356.8 Hz</title></rect>
+<rect x="247" y="555" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.74  基準 357.5 Hz  DA23 357.0 Hz</title></rect>
+<rect x="281" y="555" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.76  基準 358.2 Hz  DA23 357.3 Hz</title></rect>
+<rect x="315" y="555" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.78  基準 358.9 Hz  DA23 357.8 Hz</title></rect>
+<rect x="349" y="555" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.80  基準 359.9 Hz  DA23 358.7 Hz</title></rect>
+<rect x="383" y="555" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.82  基準 361.0 Hz  DA23 360.1 Hz</title></rect>
+<rect x="417" y="555" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.84  基準 362.3 Hz  DA23 363.1 Hz</title></rect>
+<rect x="451" y="555" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.86  基準 364.1 Hz  DA23 365.9 Hz</title></rect>
+<rect x="485" y="555" width="31" height="24" rx="3" fill="#e1e7ef"><title>2500 Pa / 0.88  基準 374.6 Hz  DA23 373.6 Hz</title></rect>
+<rect x="77" y="528" width="31" height="24" rx="3" fill="#e1e7ef"><title>3000 Pa / 0.64  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="111" y="528" width="31" height="24" rx="3" fill="#e1e7ef"><title>3000 Pa / 0.66  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="145" y="528" width="31" height="24" rx="3" fill="#e1e7ef"><title>3000 Pa / 0.68  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="179" y="528" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.70  基準 363.1 Hz  DA23 362.1 Hz</title></rect>
+<rect x="213" y="528" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.72  基準 356.8 Hz  DA23 356.8 Hz</title></rect>
+<rect x="247" y="528" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.74  基準 357.5 Hz  DA23 357.0 Hz</title></rect>
+<rect x="281" y="528" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.76  基準 358.2 Hz  DA23 357.3 Hz</title></rect>
+<rect x="315" y="528" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.78  基準 359.0 Hz  DA23 357.9 Hz</title></rect>
+<rect x="349" y="528" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.80  基準 360.0 Hz  DA23 358.7 Hz</title></rect>
+<rect x="383" y="528" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.82  基準 361.1 Hz  DA23 360.1 Hz</title></rect>
+<rect x="417" y="528" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.84  基準 362.4 Hz  DA23 363.9 Hz</title></rect>
+<rect x="451" y="528" width="31" height="24" rx="3" fill="#e3a137"><title>3000 Pa / 0.86  基準 364.5 Hz  DA23 366.7 Hz</title></rect>
+<rect x="485" y="528" width="31" height="24" rx="3" fill="#e1e7ef"><title>3000 Pa / 0.88  基準 375.2 Hz  DA23 374.1 Hz</title></rect>
+<rect x="77" y="501" width="31" height="24" rx="3" fill="#e1e7ef"><title>3500 Pa / 0.64  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="111" y="501" width="31" height="24" rx="3" fill="#e1e7ef"><title>3500 Pa / 0.66  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="145" y="501" width="31" height="24" rx="3" fill="#5179c6"><title>3500 Pa / 0.68  基準 0.0 Hz  DA23 361.8 Hz</title></rect>
+<rect x="179" y="501" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.70  基準 356.2 Hz  DA23 356.6 Hz</title></rect>
+<rect x="213" y="501" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.72  基準 356.8 Hz  DA23 356.8 Hz</title></rect>
+<rect x="247" y="501" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.74  基準 357.5 Hz  DA23 357.0 Hz</title></rect>
+<rect x="281" y="501" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.76  基準 358.2 Hz  DA23 357.3 Hz</title></rect>
+<rect x="315" y="501" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.78  基準 359.0 Hz  DA23 357.9 Hz</title></rect>
+<rect x="349" y="501" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.80  基準 360.0 Hz  DA23 358.8 Hz</title></rect>
+<rect x="383" y="501" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.82  基準 361.3 Hz  DA23 360.2 Hz</title></rect>
+<rect x="417" y="501" width="31" height="24" rx="3" fill="#e3a137"><title>3500 Pa / 0.84  基準 362.5 Hz  DA23 364.7 Hz</title></rect>
+<rect x="451" y="501" width="31" height="24" rx="3" fill="#5179c6"><title>3500 Pa / 0.86  基準 372.8 Hz  DA23 370.0 Hz</title></rect>
+<rect x="485" y="501" width="31" height="24" rx="3" fill="#e1e7ef"><title>3500 Pa / 0.88  基準 375.7 Hz  DA23 374.6 Hz</title></rect>
+<rect x="77" y="474" width="31" height="24" rx="3" fill="#e1e7ef"><title>4000 Pa / 0.64  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="111" y="474" width="31" height="24" rx="3" fill="#e1e7ef"><title>4000 Pa / 0.66  基準 0.0 Hz  DA23 0.0 Hz</title></rect>
+<rect x="145" y="474" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.68  基準 363.2 Hz  DA23 362.3 Hz</title></rect>
+<rect x="179" y="474" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.70  基準 356.1 Hz  DA23 356.6 Hz</title></rect>
+<rect x="213" y="474" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.72  基準 356.8 Hz  DA23 356.8 Hz</title></rect>
+<rect x="247" y="474" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.74  基準 357.5 Hz  DA23 357.0 Hz</title></rect>
+<rect x="281" y="474" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.76  基準 358.3 Hz  DA23 357.4 Hz</title></rect>
+<rect x="315" y="474" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.78  基準 359.1 Hz  DA23 357.9 Hz</title></rect>
+<rect x="349" y="474" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.80  基準 360.2 Hz  DA23 358.8 Hz</title></rect>
+<rect x="383" y="474" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.82  基準 361.5 Hz  DA23 360.3 Hz</title></rect>
+<rect x="417" y="474" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.84  基準 363.4 Hz  DA23 364.5 Hz</title></rect>
+<rect x="451" y="474" width="31" height="24" rx="3" fill="#e1e7ef"><title>4000 Pa / 0.86  基準 375.5 Hz  DA23 374.5 Hz</title></rect>
+<rect x="485" y="474" width="31" height="24" rx="3" fill="#e1e7ef"><title>4000 Pa / 0.88  基準 0.0 Hz  DA23 375.1 Hz</title></rect>
+<text x="77" y="456" font-size="20" font-weight="700" text-anchor="start">DA23   低いソ  G4</text>
+<text x="517" y="456" font-size="16" font-weight="600" text-anchor="end">音程一致  56 / 58</text>
+<text x="65" y="492" font-size="14" font-weight="400" text-anchor="end">4.0</text>
+<text x="65" y="519" font-size="14" font-weight="400" text-anchor="end">3.5</text>
+<text x="65" y="546" font-size="14" font-weight="400" text-anchor="end">3.0</text>
+<text x="65" y="573" font-size="14" font-weight="400" text-anchor="end">2.5</text>
+<text x="65" y="600" font-size="14" font-weight="400" text-anchor="end">2.0</text>
+<text x="65" y="627" font-size="14" font-weight="400" text-anchor="end">1.5</text>
+<text x="65" y="654" font-size="14" font-weight="400" text-anchor="end">1.0</text>
+<text x="92" y="684" font-size="14" font-weight="400" text-anchor="middle">0.64</text>
+<text x="160" y="684" font-size="14" font-weight="400" text-anchor="middle">0.68</text>
+<text x="228" y="684" font-size="14" font-weight="400" text-anchor="middle">0.72</text>
+<text x="296" y="684" font-size="14" font-weight="400" text-anchor="middle">0.76</text>
+<text x="364" y="684" font-size="14" font-weight="400" text-anchor="middle">0.80</text>
+<text x="432" y="684" font-size="14" font-weight="400" text-anchor="middle">0.84</text>
+<text x="500" y="684" font-size="14" font-weight="400" text-anchor="middle">0.88</text>
+<rect x="601" y="636" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.64  基準 0.0 Hz  C16 253.2 Hz</title></rect>
+<rect x="635" y="636" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.66  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="669" y="636" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.68  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="703" y="636" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.70  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="737" y="636" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.72  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="771" y="636" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.74  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="805" y="636" width="31" height="24" rx="3" fill="#e1e7ef"><title>1000 Pa / 0.76  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="839" y="636" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.78  基準 363.6 Hz  C16 363.0 Hz</title></rect>
+<rect x="873" y="636" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.80  基準 359.6 Hz  C16 358.6 Hz</title></rect>
+<rect x="907" y="636" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.82  基準 360.6 Hz  C16 359.4 Hz</title></rect>
+<rect x="941" y="636" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.84  基準 361.8 Hz  C16 360.7 Hz</title></rect>
+<rect x="975" y="636" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.86  基準 363.1 Hz  C16 362.7 Hz</title></rect>
+<rect x="1009" y="636" width="31" height="24" rx="3" fill="#00786a"><title>1000 Pa / 0.88  基準 365.1 Hz  C16 365.4 Hz</title></rect>
+<rect x="601" y="609" width="31" height="24" rx="3" fill="#e1e7ef"><title>1500 Pa / 0.64  基準 0.0 Hz  C16 254.7 Hz</title></rect>
+<rect x="635" y="609" width="31" height="24" rx="3" fill="#e1e7ef"><title>1500 Pa / 0.66  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="669" y="609" width="31" height="24" rx="3" fill="#e1e7ef"><title>1500 Pa / 0.68  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="703" y="609" width="31" height="24" rx="3" fill="#e1e7ef"><title>1500 Pa / 0.70  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="737" y="609" width="31" height="24" rx="3" fill="#e1e7ef"><title>1500 Pa / 0.72  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="771" y="609" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.74  基準 362.9 Hz  C16 362.3 Hz</title></rect>
+<rect x="805" y="609" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.76  基準 358.1 Hz  C16 357.7 Hz</title></rect>
+<rect x="839" y="609" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.78  基準 358.8 Hz  C16 358.0 Hz</title></rect>
+<rect x="873" y="609" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.80  基準 359.7 Hz  C16 358.5 Hz</title></rect>
+<rect x="907" y="609" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.82  基準 360.8 Hz  C16 359.4 Hz</title></rect>
+<rect x="941" y="609" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.84  基準 362.0 Hz  C16 360.9 Hz</title></rect>
+<rect x="975" y="609" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.86  基準 363.4 Hz  C16 363.3 Hz</title></rect>
+<rect x="1009" y="609" width="31" height="24" rx="3" fill="#00786a"><title>1500 Pa / 0.88  基準 365.5 Hz  C16 366.1 Hz</title></rect>
+<rect x="601" y="582" width="31" height="24" rx="3" fill="#e1e7ef"><title>2000 Pa / 0.64  基準 0.0 Hz  C16 255.7 Hz</title></rect>
+<rect x="635" y="582" width="31" height="24" rx="3" fill="#e1e7ef"><title>2000 Pa / 0.66  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="669" y="582" width="31" height="24" rx="3" fill="#e1e7ef"><title>2000 Pa / 0.68  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="703" y="582" width="31" height="24" rx="3" fill="#e1e7ef"><title>2000 Pa / 0.70  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="737" y="582" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.72  基準 362.9 Hz  C16 362.2 Hz</title></rect>
+<rect x="771" y="582" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.74  基準 357.4 Hz  C16 357.4 Hz</title></rect>
+<rect x="805" y="582" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.76  基準 358.1 Hz  C16 357.7 Hz</title></rect>
+<rect x="839" y="582" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.78  基準 358.9 Hz  C16 358.0 Hz</title></rect>
+<rect x="873" y="582" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.80  基準 359.8 Hz  C16 358.5 Hz</title></rect>
+<rect x="907" y="582" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.82  基準 360.9 Hz  C16 359.4 Hz</title></rect>
+<rect x="941" y="582" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.84  基準 362.2 Hz  C16 361.0 Hz</title></rect>
+<rect x="975" y="582" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.86  基準 363.6 Hz  C16 364.1 Hz</title></rect>
+<rect x="1009" y="582" width="31" height="24" rx="3" fill="#00786a"><title>2000 Pa / 0.88  基準 367.0 Hz  C16 366.8 Hz</title></rect>
+<rect x="601" y="555" width="31" height="24" rx="3" fill="#e1e7ef"><title>2500 Pa / 0.64  基準 0.0 Hz  C16 256.3 Hz</title></rect>
+<rect x="635" y="555" width="31" height="24" rx="3" fill="#e1e7ef"><title>2500 Pa / 0.66  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="669" y="555" width="31" height="24" rx="3" fill="#e1e7ef"><title>2500 Pa / 0.68  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="703" y="555" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.70  基準 362.7 Hz  C16 362.2 Hz</title></rect>
+<rect x="737" y="555" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.72  基準 356.8 Hz  C16 357.2 Hz</title></rect>
+<rect x="771" y="555" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.74  基準 357.5 Hz  C16 357.4 Hz</title></rect>
+<rect x="805" y="555" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.76  基準 358.2 Hz  C16 357.7 Hz</title></rect>
+<rect x="839" y="555" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.78  基準 358.9 Hz  C16 358.0 Hz</title></rect>
+<rect x="873" y="555" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.80  基準 359.9 Hz  C16 358.5 Hz</title></rect>
+<rect x="907" y="555" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.82  基準 361.0 Hz  C16 359.5 Hz</title></rect>
+<rect x="941" y="555" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.84  基準 362.3 Hz  C16 361.2 Hz</title></rect>
+<rect x="975" y="555" width="31" height="24" rx="3" fill="#00786a"><title>2500 Pa / 0.86  基準 364.1 Hz  C16 365.1 Hz</title></rect>
+<rect x="1009" y="555" width="31" height="24" rx="3" fill="#e1e7ef"><title>2500 Pa / 0.88  基準 374.6 Hz  C16 372.8 Hz</title></rect>
+<rect x="601" y="528" width="31" height="24" rx="3" fill="#e1e7ef"><title>3000 Pa / 0.64  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="635" y="528" width="31" height="24" rx="3" fill="#e1e7ef"><title>3000 Pa / 0.66  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="669" y="528" width="31" height="24" rx="3" fill="#e1e7ef"><title>3000 Pa / 0.68  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="703" y="528" width="31" height="24" rx="3" fill="#e3a137"><title>3000 Pa / 0.70  基準 363.1 Hz  C16 360.3 Hz</title></rect>
+<rect x="737" y="528" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.72  基準 356.8 Hz  C16 357.2 Hz</title></rect>
+<rect x="771" y="528" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.74  基準 357.5 Hz  C16 357.4 Hz</title></rect>
+<rect x="805" y="528" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.76  基準 358.2 Hz  C16 357.7 Hz</title></rect>
+<rect x="839" y="528" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.78  基準 359.0 Hz  C16 358.0 Hz</title></rect>
+<rect x="873" y="528" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.80  基準 360.0 Hz  C16 358.6 Hz</title></rect>
+<rect x="907" y="528" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.82  基準 361.1 Hz  C16 359.5 Hz</title></rect>
+<rect x="941" y="528" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.84  基準 362.4 Hz  C16 361.2 Hz</title></rect>
+<rect x="975" y="528" width="31" height="24" rx="3" fill="#00786a"><title>3000 Pa / 0.86  基準 364.5 Hz  C16 365.0 Hz</title></rect>
+<rect x="1009" y="528" width="31" height="24" rx="3" fill="#e1e7ef"><title>3000 Pa / 0.88  基準 375.2 Hz  C16 374.6 Hz</title></rect>
+<rect x="601" y="501" width="31" height="24" rx="3" fill="#e1e7ef"><title>3500 Pa / 0.64  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="635" y="501" width="31" height="24" rx="3" fill="#e1e7ef"><title>3500 Pa / 0.66  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="669" y="501" width="31" height="24" rx="3" fill="#5179c6"><title>3500 Pa / 0.68  基準 0.0 Hz  C16 362.2 Hz</title></rect>
+<rect x="703" y="501" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.70  基準 356.2 Hz  C16 357.1 Hz</title></rect>
+<rect x="737" y="501" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.72  基準 356.8 Hz  C16 357.3 Hz</title></rect>
+<rect x="771" y="501" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.74  基準 357.5 Hz  C16 357.5 Hz</title></rect>
+<rect x="805" y="501" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.76  基準 358.2 Hz  C16 357.7 Hz</title></rect>
+<rect x="839" y="501" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.78  基準 359.0 Hz  C16 358.0 Hz</title></rect>
+<rect x="873" y="501" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.80  基準 360.0 Hz  C16 358.6 Hz</title></rect>
+<rect x="907" y="501" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.82  基準 361.3 Hz  C16 359.6 Hz</title></rect>
+<rect x="941" y="501" width="31" height="24" rx="3" fill="#00786a"><title>3500 Pa / 0.84  基準 362.5 Hz  C16 361.3 Hz</title></rect>
+<rect x="975" y="501" width="31" height="24" rx="3" fill="#5179c6"><title>3500 Pa / 0.86  基準 372.8 Hz  C16 365.5 Hz</title></rect>
+<rect x="1009" y="501" width="31" height="24" rx="3" fill="#e1e7ef"><title>3500 Pa / 0.88  基準 375.7 Hz  C16 375.1 Hz</title></rect>
+<rect x="601" y="474" width="31" height="24" rx="3" fill="#e1e7ef"><title>4000 Pa / 0.64  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="635" y="474" width="31" height="24" rx="3" fill="#e1e7ef"><title>4000 Pa / 0.66  基準 0.0 Hz  C16 0.0 Hz</title></rect>
+<rect x="669" y="474" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.68  基準 363.2 Hz  C16 362.7 Hz</title></rect>
+<rect x="703" y="474" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.70  基準 356.1 Hz  C16 357.1 Hz</title></rect>
+<rect x="737" y="474" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.72  基準 356.8 Hz  C16 357.3 Hz</title></rect>
+<rect x="771" y="474" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.74  基準 357.5 Hz  C16 357.5 Hz</title></rect>
+<rect x="805" y="474" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.76  基準 358.3 Hz  C16 357.7 Hz</title></rect>
+<rect x="839" y="474" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.78  基準 359.1 Hz  C16 358.1 Hz</title></rect>
+<rect x="873" y="474" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.80  基準 360.2 Hz  C16 358.6 Hz</title></rect>
+<rect x="907" y="474" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.82  基準 361.5 Hz  C16 359.6 Hz</title></rect>
+<rect x="941" y="474" width="31" height="24" rx="3" fill="#00786a"><title>4000 Pa / 0.84  基準 363.4 Hz  C16 361.4 Hz</title></rect>
+<rect x="975" y="474" width="31" height="24" rx="3" fill="#e1e7ef"><title>4000 Pa / 0.86  基準 375.5 Hz  C16 374.9 Hz</title></rect>
+<rect x="1009" y="474" width="31" height="24" rx="3" fill="#e1e7ef"><title>4000 Pa / 0.88  基準 0.0 Hz  C16 375.5 Hz</title></rect>
+<text x="601" y="456" font-size="20" font-weight="700" text-anchor="start">C16   低いソ  G4</text>
+<text x="1041" y="456" font-size="16" font-weight="600" text-anchor="end">音程一致  57 / 58</text>
+<text x="589" y="492" font-size="14" font-weight="400" text-anchor="end">4.0</text>
+<text x="589" y="519" font-size="14" font-weight="400" text-anchor="end">3.5</text>
+<text x="589" y="546" font-size="14" font-weight="400" text-anchor="end">3.0</text>
+<text x="589" y="573" font-size="14" font-weight="400" text-anchor="end">2.5</text>
+<text x="589" y="600" font-size="14" font-weight="400" text-anchor="end">2.0</text>
+<text x="589" y="627" font-size="14" font-weight="400" text-anchor="end">1.5</text>
+<text x="589" y="654" font-size="14" font-weight="400" text-anchor="end">1.0</text>
+<text x="616" y="684" font-size="14" font-weight="400" text-anchor="middle">0.64</text>
+<text x="684" y="684" font-size="14" font-weight="400" text-anchor="middle">0.68</text>
+<text x="752" y="684" font-size="14" font-weight="400" text-anchor="middle">0.72</text>
+<text x="820" y="684" font-size="14" font-weight="400" text-anchor="middle">0.76</text>
+<text x="888" y="684" font-size="14" font-weight="400" text-anchor="middle">0.80</text>
+<text x="956" y="684" font-size="14" font-weight="400" text-anchor="middle">0.84</text>
+<text x="1024" y="684" font-size="14" font-weight="400" text-anchor="middle">0.88</text>
+<text x="32" y="734" font-size="16" font-weight="400" text-anchor="start">基準管はトランペットの計算モデル。対象音は C4＝233 Hz、G4＝349.5 Hz を中心に±100 cent。</text>
+<text x="32" y="765" font-size="15" font-weight="400" text-anchor="start">音程一致の分母は基準管で対象音が出た条件数。開始から0.8秒のうち末尾150 msを解析。実測・保持試験は未実施。</text>
+</g></svg>
