@@ -1,0 +1,144 @@
+"""C08: blowing resistance equal to the trumpet's (owner: 「いやだから抵抗」).
+
+C07 breakdown (sim/opt_c07_quiet.dc, 0.2 / 0.4 L/s, mouthpiece excluded):
+  trumpet 9.2 / 33.8 Pa;  C07 49 / 198 Pa, of which main bore 10 / 37 Pa and
+  ~60 % are sudden contraction/expansion losses (k = 2 per tube) at the
+  three tubes of the muffler.  At forte the device was ~6x the trumpet.
+C08 keeps the C07 two-chamber topology but every tube gets
+  - a rounded bell-mouth inlet (short cone 1.5d -> d over 0.75 d, k_in 0.05)
+  - a 5 deg half-angle conical diffuser outlet (d -> 1.6 d, length 3.43 d):
+    exit loss 1/AR^2 = 0.15 + diffuser loss 0.2 * (1 - 1/AR^2) = 0.17
+  => k = 0.37 per tube instead of 2 (textbook values, Idelchik-type; to be
+     measured), both cones included in the ACOUSTIC chain as well.
+Tubes may be wider (up to 20 mm) and longer.  Objective = C07 terms with
+quietness kept (leak power mean <= LEAK_MEAN) and the static pressure drop
+constrained to the trumpet's curve: dc(q) <= trumpet(q) + margin at 0.1, 0.2,
+0.3, 0.4 L/s (mouthpiece common to both, not included).
+1D, computed only.  Usage: OPENBLAS_NUM_THREADS=1 python3 sim/opt_c08_lowres.py
+-> sim/results/c08_lowres.json (OUT=...)"""
+import os, sys, json
+import numpy as np
+from scipy.optimize import least_squares
+from scipy.signal import find_peaks
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "review"))
+import opt_c07_quiet as Q7
+_cwd = os.getcwd(); os.chdir(os.path.join(HERE, "review"))
+import resistance_check as R
+os.chdir(_cwd)
+B, E, A, O = Q7.B, Q7.E, Q7.A, Q7.O
+N, FLOW = Q7.N, Q7.FLOW
+AR = 1.6 ** 2
+K_IN, K_OUT = 0.05, 1 / AR ** 2 + 0.2 * (1 - 1 / AR ** 2)
+LEAK_MEAN = float(os.environ.get("LEAK_MEAN", -46.0))
+LEAK_MAX = float(os.environ.get("LEAK_MAX", -33.0))
+V_TOT = float(os.environ.get("V_TOT", 450.0))
+MARGIN = float(os.environ.get("MARGIN", 1.0))      # Pa over trumpet at 0.2 L/s (scaled with q^2)
+RELF = float(os.environ.get("RELF", 1.0))          # allowed factor on the trumpet bore's own drop
+W_DC = float(os.environ.get("W_DC", 0.4))
+# spurious resonances between the partials (C08h had a 95 MPa.s/m3 peak at
+# 955 Hz, 90 cents above C6, and C6 stopped speaking from rest): penalise
+# |Z| above SPUR x trumpet away from the 7 peaks, 170-1400 Hz.  0 = off.
+W_P8 = float(os.environ.get("W_P8", 0.0))
+# bleed physical length incl. bell-mouth + diffuser: its half-wave resonance
+# (C08h: 188 mm -> ~950 Hz) lands just above C6.  Cap it (mm); 0 = off.
+BLEED_TOT_MAX = float(os.environ.get("BLEED_TOT_MAX", 0.0))
+W_SPUR = float(os.environ.get("W_SPUR", 0.0)); SPUR = float(os.environ.get("SPUR", 1.25))
+CH_R1 = CH_R2 = float(os.environ.get("CH_R", 30.0))
+START = os.environ.get("START", "c07_try_a.json")
+OUTFILE = os.environ.get("OUT", "c08_lowres.json")
+NAMES = Q7.NAMES
+QS = (1e-4, 2e-4, 3e-4, 4e-4)
+
+
+def tube(w, d, L, flow=FLOW):
+    """bell-mouth inlet + cylinder L + 5 deg diffuser; lengths in mm."""
+    a = d * .0005
+    return A.chain([A.cone(w, 1.5 * a, a, .75 * d * .001), A.cyl(w, a, L * .001),
+                    A.cone(w, a, 1.6 * a, 3.43 * d * .001),
+                    A.series_R((K_IN + K_OUT) * A.RHO * flow / (np.pi * a * a) ** 2)])
+
+
+def term_chain(w, t):
+    bd, bL, V1, cd, cL, V2, od, oL = t
+    seq = [tube(w, bd, bL), E.chamber(w, V1, CH_R1), tube(w, cd, cL), E.chamber(w, V2, CH_R2), tube(w, od, oL)]
+    a_exit = 1.6 * od * .0005
+    seq += [A.cyl(w, a_exit, .6 * a_exit)]            # end correction of the flared exit
+    return A.chain(seq), a_exit
+
+
+def evaluate(m, p, t, n=110):
+    T, a = term_chain(m.w, t)
+    z, u = A.zin_and_uout(A.mm(B.matrix(m, p, n=n), T), A.z_rad(m.w, a))
+    return z, abs(u * z)
+
+
+def dc(p, t, q=FLOW, stress=False):
+    rough, mult, kf = (1e-4, 2, 1.5) if stress else (0., 1, 1.)
+    def drop(d, l):
+        s = np.pi * (d * .0005) ** 2; v = q / s; re = A.RHO * v * d * .001 / A.ETA
+        return (mult * O._darcy(re, rough / (d * .001)) * (l + .75 * d) / d + (K_IN + K_OUT) * kf) * A.RHO * v * v / 2
+    return B.friction(p, q, rough, mult) + drop(t[0], t[1]) + drop(t[3], t[4]) + drop(t[6], t[7])
+
+
+def physical_mm(t):
+    """tube lengths including inlet cone and diffuser."""
+    return {n: t[i] + 4.18 * t[i - 1] for i, n in ((1, "bleed_total_mm"), (4, "conn_total_mm"), (7, "outlet_total_mm"))}
+
+
+if __name__ == "__main__":
+    dense = E.Model(np.arange(100., 6000.01, 1.), n=140)
+    pi = find_peaks(abs(dense.zt[dense.f < 3700]))[0]
+    peaks = np.array([dense.f[pi[np.argmin(abs(dense.f[pi] - t))]] for t in E.TARGET])
+    # 8th resonance (trumpet ~1021 Hz, unplayed) also pinned: when it drifts
+    # down toward C6 (C08h: 955 Hz) C6 stops speaking from rest.
+    P8 = float(dense.f[pi[np.argmin(abs(dense.f[pi] - 1021))]]) if W_P8 else None
+    f = np.unique(np.r_[np.arange(170, 6001, 5.), peaks, np.ravel(peaks[:, None] + np.array([-10, -5., 5., 10.])[None, :])])
+    if P8:
+        f = np.unique(np.r_[f, P8 + np.array([-10, -5., 0., 5., 10.])])
+    m = E.Model(f, n=140); idx = np.searchsorted(f, peaks)
+    i8 = np.searchsorted(f, P8) if P8 else None
+    near = np.min(abs(f[:, None] - peaks), axis=1) <= 10
+    high = (f > 1000) & (f <= 3400); low = f <= 1000
+    bands = [(f >= lo) & (f < hi) for lo, hi in ((400, 1000), (1000, 2000), (2000, 4000), (4000, 6001))]
+    scale = np.maximum(1e6, abs(m.zt))
+    spur = (f >= 170) & (f <= 1400) & ~near
+    st = json.load(open(os.path.join(HERE, "results", START)))
+    x0 = np.r_[st["main"], list(st["termination"].values())]
+    lo = np.r_[np.full(N, 3.6), 1.25, 6.0, 40, 40, 6.0, 40, 40, 6.0, 40]
+    hi = np.r_[np.full(N, 10.), 1.50, 20., 400, 400, 20., 400, 400, 20., 400]
+    cap = np.array([RELF * R.trumpet(q) + MARGIN * (q / 2e-4) ** 2 for q in QS])
+
+    def error(x):
+        p, t = x[:N + 1], x[N + 1:]
+        z, g = evaluate(m, p, t)
+        r = z[idx] / m.zt[idx]; d = E.db(g, m.gt)
+        er = (z - scale) / (z + scale) - (m.zt - scale) / (m.zt + scale)
+        leak = [max(10 * np.log10(np.mean(10 ** (d[s] / 10))) - LEAK_MEAN, 0) for s in bands]
+        over = np.array([dc(p, t, q) for q in QS]) - cap
+        return np.r_[4 * np.log(abs(r)), 5 * np.angle(r), .9 * er[near].real, .9 * er[near].imag,
+                     .4 * er[high].real, .4 * er[high].imag, .36 * er[low].real, .36 * er[low].imag,
+                     .3 * np.maximum(d[idx] - (LEAK_MEAN + 5), 0),
+                     .02 * np.maximum(d[f >= 400] - LEAK_MAX, 0), .3 * np.array(leak),
+                     .16 * np.diff(p[:-1], 2), W_DC * np.maximum(over, 0) / (cap / cap[1]),
+                     .05 * max(t[2] + t[5] - V_TOT, 0),
+                     (2.0 * max(t[1] + 4.18 * t[0] - BLEED_TOT_MAX, 0) if BLEED_TOT_MAX else 0.),
+                     (W_P8 * np.r_[np.log(abs(z[i8] / m.zt[i8])), np.angle(z[i8] / m.zt[i8])] if P8 else []),
+                     W_SPUR * np.maximum(np.log(abs(z[spur]) / abs(m.zt[spur]) / SPUR), 0)]
+
+    fit = least_squares(error, np.clip(x0, lo + 1e-8, hi - 1e-8), bounds=(lo, hi), max_nfev=int(os.environ.get("NFEV", 160)),
+                        x_scale="jac", ftol=2e-6, xtol=2e-6, verbose=1)
+    x = fit.x; p, t = x[:N + 1], x[N + 1:]
+    z, g = evaluate(dense, p, t, n=160)
+    i = [np.argmin(abs(dense.f - q)) for q in peaks]
+    r = z[i] / dense.zt[i]; d = E.db(g, dense.gt)
+    res = dict(status="1D computed only; not printed/measured; minor-loss k from textbook values", model="c08",
+               main=p.tolist(), termination=dict(zip(NAMES, t.tolist())), physical=physical_mm(t),
+               chamber_r_mm=[CH_R1, CH_R2], k_tube=K_IN + K_OUT,
+               dc_curve=dict(q_Lps=[q * 1e3 for q in QS], device_Pa=[dc(p, t, q) for q in QS],
+                             trumpet_Pa=[R.trumpet(q) for q in QS], stress_device_Pa=[dc(p, t, q, True) for q in QS]),
+               dc_Pa=dc(p, t), same_f_ratio=np.abs(r).tolist(), phase_deg=np.angle(r, deg=True).tolist(),
+               target_transfer_dB=d[i].tolist(), leak=Q7.leak_stats(dense.f, d),
+               main_cc=float(B.vol(p)), chambers_cc=float(t[2] + t[5]),
+               settings=dict(LEAK_MEAN=LEAK_MEAN, LEAK_MAX=LEAK_MAX, V_TOT=V_TOT, MARGIN=MARGIN, RELF=RELF, W_DC=W_DC, W_SPUR=W_SPUR, SPUR=SPUR, W_P8=W_P8, BLEED_TOT_MAX=BLEED_TOT_MAX, START=START))
+    json.dump(res, open(os.path.join(HERE, "results", OUTFILE), "w"), indent=1)
+    print(json.dumps({k: (np.round(v, 2).tolist() if isinstance(v, (list, float)) else v) for k, v in res.items() if k != "main"}, indent=0))

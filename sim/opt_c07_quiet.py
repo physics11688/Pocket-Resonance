@@ -114,6 +114,9 @@ def load(fname):
     """(evaluate(m) -> (Z, |Uout/Uin|), dc(q) -> Pa) for any C04/C06/C07 result file."""
     r = json.load(open(os.path.join(HERE, "results", fname)))
     p = np.array(r["main"]); t = np.array(list(r["termination"].values()))
+    if r.get("model") == "c08":
+        import opt_c08_lowres as C8
+        return (lambda m: C8.evaluate(m, p, t, n=160)), (lambda q: C8.dc(p, t, q))
     if len(t) == 8:
         r1, r2 = r.get("chamber_r_mm", [30., 30.])
         def ev(m):
