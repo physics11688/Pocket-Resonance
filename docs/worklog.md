@@ -4,6 +4,10 @@
 
 
 
+## 2026-12-20 — ChatGPT 低音の発音領域と音程一致（1D計算）
+
+Linux sim/review、OPENBLAS_NUM_THREADS=1 python register_map.py、python register_plot.py → register_map.svg。1〜4 kPaを500 Pa刻み、唇比0.64〜0.88を0.02刻み、各音91点。独立した0.8秒の発音で末尾150 msを評価。基準管が対象±100 centに入ったC4 77、G4 58条件は両案とも対象音域。基準との差±10 cent以内はDA23 76/77・56/58、C16 74/77・57/58。平均絶対差はDA23 1.52/4.36、C16 5.47/4.24 cent。器具のみ対象音は順に0/2、1/2。C16低Cで最大−47.7 cent。旧4音評価とは格子が違う。保持幅、実測・練習の転移は未評価。次は同じ格子でC5/E5と発音後の保持を比較。
+
 ## 2026-12-20 — ChatGPT 音程優先、早い立ち上がりは減点しない（1D計算）
 
 Linux sim/reviewで OPENBLAS_NUM_THREADS=1 python pitch_priority.py > pitch_priority.json、python pitch_report.py。公称、1.75/2.25/3 kPa、8唇設定、0.8秒末尾150 ms。トランペットが対象音±100 centで鳴った76件を分母とし、候補も同音域かつ同一条件の発音周波数差±10 cent以内を集計。C4/G4/C5/E5の順でC16は23/17/17/12（計69）、DA23は21/17/17/3（58）、G00は57、G10は55。E5差の中央値はC16 −1.0、DA23 −17.2 cent。Claudeの11条件平均と唇・圧力・統計量が異なる。次はE5の条件依存性、B♭5/C6と公差。実測未確認。
