@@ -4,6 +4,14 @@
 
 
 
+## 2026-12-20 — ChatGPT R10 二重閉端枝と公差（1D計算）
+
+Claudeのreview_v2指摘を参照。sim/reviewでLinux fork、export OPENBLAS_NUM_THREADS=1 後 r10_dual.py, r10_check.py, r10_split.py, r10_flow.py, r10_report.py, r10_tolerance.pyをpythonで順に実行。R9主管に2本目を追加（17位置×4径×25長、各位置から1案を連成試験）。R10は136/160地点、内径1.4 mm、長さ170 mmを追加。既存枝は144/160。元枝も細くした6案は選抜2条件で第7立上り短縮もソ保持未達。枝はr10_dual.split/loadで再現、旧評価器は位置や2本目を無視する。
+
+R9/R10/R10F順、基準が目標±100 centの32条件で音程差±10は31/31/24。第7立上り差中央値+85/+75/+85 ms、第8+30/+40/+50 ms。ソ上200保持4/5/2（各8）、600往復復帰全8。選抜条件を含む。第7選抜と本試験は一部重複。保持の差1件は周波数分解能にも注意。推定放射−34.14/−34.15/−33.31 dB。
+
+R10Fはbleed内径+0.5 mm。共通MP込み0.1〜0.5 L/s、印刷誤差seed7の100例で選択、別seed81の500例で静的圧損比1.05超がR10 143→R10F 0。分岐局所損失・誤差時の音響・3D・実測未評価。R10Fは低いドの基準±10が8→2/8のため採用保留。次は流路拡大に合わせ主管を再調整。
+
 ## 2026-12-20 — ChatGPT R9 閉端枝の位置と太さ（1D計算）
 
 sim/review で Linux fork、export OPENBLAS_NUM_THREADS=1 後 python r8_branch.py → python r8_branch_test.py → python r8_branch_report.py。R8/TF1の既存枝を主管160区間上で20位置×4径、計160案の第2〜8倍音複素Zを評価。末端配置は元モデルとの一致を確認。区間別8案の保持は未達。R9はR8の枝を144/160地点、径2.2 mmにして主管半径14変数も調整。r8_branch_test.json geometry。旧評価器はstub_sectionを無視するため必ずr8_branch.responseを使用。
