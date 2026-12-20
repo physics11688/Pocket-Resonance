@@ -39,6 +39,8 @@ MC_WARP = float(os.environ.get("MC_WARP", 0.0))  # shift (cents) applied to the 
 METRIC = os.environ.get("METRIC", "v1")
 W_PITCH = float(os.environ.get("W_PITCH", 1.0)); PTOL = float(os.environ.get("PTOL", 10.0))
 PITCH_SILENT = 5.0
+ROBUST_STATIC = os.environ.get("ROBUST_STATIC", "0") == "1"   # v2: dc/loud limits on all copies
+DC_ALL = float(os.environ.get("DC_ALL", 1.048))
 W_RAD = float(os.environ.get("W_RAD", 0.0))       # step (mm) on the main bore radii; 0 = fixed
 
 
@@ -55,6 +57,9 @@ def score2(ms):
         v += W_PITCH * sum(PITCH_SILENT if c is None else max(0, abs(c) - PTOL) / 10 for c in m["cents"])
         return v
     s = np.mean([one(m) for m in ms])
+    if ROBUST_STATIC:   # every copy (print tolerance) must meet the static limits
+        dc = max(m["dc_max"] for m in ms); ld = max(m["loud_max"] for m in ms)
+        return float(s + W_DC * max(0, dc - DC_ALL) + W_LOUD * max(0, ld - LOUD) + W_DC * max(0, nom["dc_max"] - DC_NOM))
     return float(s + W_DC * max(0, nom["dc_max"] - DC_NOM) + W_LOUD * max(0, nom["loud_max"] - LOUD))
 
 
@@ -119,5 +124,5 @@ if __name__ == "__main__":
                   f"onset {bm['onset']} cap {bm['cap2']:.0f}/{bm['cap4']:.0f} t {time.time()-t0:.0f}s", flush=True)
         r = dict(best, status="computed: 1D + one-mass lip, tolerance-aware (opt_feel_robust.py)",
                  feel_score=bs, feel_metrics=bm, history=hist,
-                 settings=dict(METRIC=METRIC, W_PITCH=W_PITCH, PTOL=PTOL, W_RAD=W_RAD, W_NOTE=W_NOTE, MC_WARP=MC_WARP, W_DC=W_DC, WARPS=WARPS, W_LEN=W_LEN, W_ON=W_ON, W_LOUD=W_LOUD, N_MC=N_MC, LAM=LAM, DC_NOM=DC_NOM, LOUD=LOUD, start=os.path.basename(sys.argv[1])))
+                 settings=dict(ROBUST_STATIC=ROBUST_STATIC, DC_ALL=DC_ALL, METRIC=METRIC, W_PITCH=W_PITCH, PTOL=PTOL, W_RAD=W_RAD, W_NOTE=W_NOTE, MC_WARP=MC_WARP, W_DC=W_DC, WARPS=WARPS, W_LEN=W_LEN, W_ON=W_ON, W_LOUD=W_LOUD, N_MC=N_MC, LAM=LAM, DC_NOM=DC_NOM, LOUD=LOUD, start=os.path.basename(sys.argv[1])))
         json.dump(r, open(out, "w"), indent=1)
