@@ -35,6 +35,11 @@ V_TOT = float(os.environ.get("V_TOT", 450.0))
 MARGIN = float(os.environ.get("MARGIN", 1.0))      # Pa over trumpet at 0.2 L/s (scaled with q^2)
 RELF = float(os.environ.get("RELF", 1.0))          # allowed factor on the trumpet bore's own drop
 W_DC = float(os.environ.get("W_DC", 0.4))
+# RELT: cap on the WHOLE player-felt drop incl. the common mouthpiece,
+# dc_dev(q) <= RELT*(mp+trumpet)(q) - mp(q)  (owner 2026-12-20: 抵抗は1.1倍まで).
+# 0 = use RELF/MARGIN form.
+RELT = float(os.environ.get("RELT", 0.0))
+CH_R1 = CH_R2 = float(os.environ.get("CH_R", 30.0))
 # spurious resonances between the partials (C08h had a 95 MPa.s/m3 peak at
 # 955 Hz, 90 cents above C6, and C6 stopped speaking from rest): penalise
 # |Z| above SPUR x trumpet away from the 7 peaks, 170-1400 Hz.  0 = off.
@@ -47,7 +52,7 @@ CH_R1 = CH_R2 = float(os.environ.get("CH_R", 30.0))
 START = os.environ.get("START", "c07_try_a.json")
 OUTFILE = os.environ.get("OUT", "c08_lowres.json")
 NAMES = Q7.NAMES
-QS = (1e-4, 2e-4, 3e-4, 4e-4)
+QS = (1e-4, 2e-4, 3e-4, 4e-4, 5e-4)
 
 
 def tube(w, d, L, flow=FLOW):
@@ -58,9 +63,22 @@ def tube(w, d, L, flow=FLOW):
                     A.series_R((K_IN + K_OUT) * A.RHO * flow / (np.pi * a * a) ** 2)])
 
 
+ABS = int(os.environ.get("ABS", 0))
+
+
+def absorber(w, d, L):
+    """Flow-free dead-end narrow tube (closed far end) shunted at the bore's
+    closed end: viscothermal loss damps the upper resonances like the bell's
+    radiation would, without adding ANY static resistance.  d, L in mm."""
+    T = A.cyl(w, d * .0005, L * .001)
+    y = T[1, 0] / T[0, 0]                     # input admittance, closed end
+    one, zero = np.ones_like(w, dtype=complex), np.zeros_like(w, dtype=complex)
+    return np.array([[one, zero], [y, one]])
+
+
 def term_chain(w, t):
-    bd, bL, V1, cd, cL, V2, od, oL = t
-    seq = [tube(w, bd, bL), E.chamber(w, V1, CH_R1), tube(w, cd, cL), E.chamber(w, V2, CH_R2), tube(w, od, oL)]
+    bd, bL, V1, cd, cL, V2, od, oL = t[:8]
+    seq = ([absorber(w, t[8], t[9])] if len(t) == 10 else []) + [tube(w, bd, bL), E.chamber(w, V1, CH_R1), tube(w, cd, cL), E.chamber(w, V2, CH_R2), tube(w, od, oL)]
     a_exit = 1.6 * od * .0005
     seq += [A.cyl(w, a_exit, .6 * a_exit)]            # end correction of the flared exit
     return A.chain(seq), a_exit
@@ -106,7 +124,15 @@ if __name__ == "__main__":
     x0 = np.r_[st["main"], list(st["termination"].values())]
     lo = np.r_[np.full(N, 3.6), 1.25, 6.0, 40, 40, 6.0, 40, 40, 6.0, 40]
     hi = np.r_[np.full(N, 10.), 1.50, 20., 400, 400, 20., 400, 400, 20., 400]
+    if ABS:
+        if len(x0) == len(lo):
+            x0 = np.r_[x0, 3.0, 80.]
+        # ABS_LMAX: keep the absorber's own quarter-wave above the playing range
+        # (b1-b4: 98 mm sat on Bb5 and Bb5 stopped speaking).
+        lo = np.r_[lo, 2.0, 15.]; hi = np.r_[hi, 6.0, float(os.environ.get("ABS_LMAX", 250.))]
     cap = np.array([RELF * R.trumpet(q) + MARGIN * (q / 2e-4) ** 2 for q in QS])
+    if RELT:
+        cap = np.array([RELT * (R.mp(q) + R.trumpet(q)) - R.mp(q) for q in QS])
 
     def error(x):
         p, t = x[:N + 1], x[N + 1:]
@@ -132,13 +158,13 @@ if __name__ == "__main__":
     i = [np.argmin(abs(dense.f - q)) for q in peaks]
     r = z[i] / dense.zt[i]; d = E.db(g, dense.gt)
     res = dict(status="1D computed only; not printed/measured; minor-loss k from textbook values", model="c08",
-               main=p.tolist(), termination=dict(zip(NAMES, t.tolist())), physical=physical_mm(t),
+               main=p.tolist(), termination=dict(zip(NAMES + ["absorber_d_mm", "absorber_L_mm"], t.tolist())), physical=physical_mm(t),
                chamber_r_mm=[CH_R1, CH_R2], k_tube=K_IN + K_OUT,
                dc_curve=dict(q_Lps=[q * 1e3 for q in QS], device_Pa=[dc(p, t, q) for q in QS],
                              trumpet_Pa=[R.trumpet(q) for q in QS], stress_device_Pa=[dc(p, t, q, True) for q in QS]),
                dc_Pa=dc(p, t), same_f_ratio=np.abs(r).tolist(), phase_deg=np.angle(r, deg=True).tolist(),
                target_transfer_dB=d[i].tolist(), leak=Q7.leak_stats(dense.f, d),
                main_cc=float(B.vol(p)), chambers_cc=float(t[2] + t[5]),
-               settings=dict(LEAK_MEAN=LEAK_MEAN, LEAK_MAX=LEAK_MAX, V_TOT=V_TOT, MARGIN=MARGIN, RELF=RELF, W_DC=W_DC, W_SPUR=W_SPUR, SPUR=SPUR, W_P8=W_P8, BLEED_TOT_MAX=BLEED_TOT_MAX, START=START))
+               settings=dict(LEAK_MEAN=LEAK_MEAN, LEAK_MAX=LEAK_MAX, V_TOT=V_TOT, MARGIN=MARGIN, RELF=RELF, W_DC=W_DC, W_SPUR=W_SPUR, RELT=RELT, SPUR=SPUR, W_P8=W_P8, BLEED_TOT_MAX=BLEED_TOT_MAX, START=START))
     json.dump(res, open(os.path.join(HERE, "results", OUTFILE), "w"), indent=1)
     print(json.dumps({k: (np.round(v, 2).tolist() if isinstance(v, (list, float)) else v) for k, v in res.items() if k != "main"}, indent=0))

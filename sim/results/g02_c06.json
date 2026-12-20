@@ -22,33 +22,26 @@
    "median_pitch_30cent": 200.0,
    "dc_Pa_at_0p2Lps": 232.16512644323254
   },
-  "c07_a": {
+  "c08_a2": {
    "valid": 12,
    "common_n": 12,
    "median_mode_cent": 375.0,
    "median_pitch_30cent": 200.0,
-   "dc_Pa_at_0p2Lps": 90.83393686247193
+   "dc_Pa_at_0p2Lps": 55.737607879489474
   },
-  "c08_h": {
-   "valid": 12,
-   "common_n": 12,
-   "median_mode_cent": 375.0,
-   "median_pitch_30cent": 225.0,
-   "dc_Pa_at_0p2Lps": 66.05132017550936
-  },
-  "c08_u": {
-   "valid": 12,
-   "common_n": 12,
-   "median_mode_cent": 375.0,
+  "c08_c2": {
+   "valid": 11,
+   "common_n": 11,
+   "median_mode_cent": 400.0,
    "median_pitch_30cent": 200.0,
-   "dc_Pa_at_0p2Lps": 64.33118324482763
+   "dc_Pa_at_0p2Lps": 55.286000720733455
   },
-  "c08_x": {
+  "c08_c3": {
    "valid": 11,
    "common_n": 11,
    "median_mode_cent": 400.0,
    "median_pitch_30cent": 250.0,
-   "dc_Pa_at_0p2Lps": 61.84860807451605
+   "dc_Pa_at_0p2Lps": 55.228547440338296
   }
  }
 }
