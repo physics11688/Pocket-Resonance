@@ -4,6 +4,12 @@
 
 
 
+## 2026-12-20 — ChatGPT 弱圧と低音の同一条件比較（1D計算）
+
+Linux sim/review、export OPENBLAS_NUM_THREADS=1。python low_pair.py（screen）、python low_pair.py C12 P2 L4_-1 B5_1 B7_-1 B9_1 B13_-1（low_pair_results.json）、python low_match.py low_pair_results.json、python low_pair_verify.py 1 B5_1 B7_-1 B9_1 B13_-1、python low_slow.py C12 P2 L4_-1 B5_1、python low_length.py、python low_extend.py（feel引数で全音域）。low_pairの行はHz、末尾150 ms RMS Pa、90%振幅に達した先頭ブロックms（過渡も拾うため発音時刻には不使用）。
+
+従来±50 centのG4が4→2でもL4の外れ2件は持続し基準管に近い。別集計で基準管が目標±100 cent内の条件に限定し基準と±10 centで比較。弱圧1250/1750/2250 Paと通常30条件合算、C4/G4はC12 21/26・12/22、L4とB5_1は23/26・22/22。B5_1はL4の第6制御点半径+0.10 mm。公称cap2は6285→4050 ms、cap4は8055→9495 ms。定常抵抗比1.0375、E5 9/30。弱圧C4の2250 Pa比.68はL4とB5で450 ms時未検出、600 msで検出。主管+12 mmで改善するがG4一致3/22で不採用。印刷公差、3D、実測・試奏は未確認。次はC4の成長速度とG4を同時に制約。
+
 ## 2026-12-20 — ChatGPT C4発音の再判定と主管変更（1D計算）
 
 Linux sim/reviewで export OPENBLAS_NUM_THREADS=1、python low_gate.py、python low_gate.py L0_1 L4_-1 L8_1 L10_-1 L12_-1、python low_verify.py 1 L0_1 L4_-1 L8_1 L10_-1、python low_timing.py C12 P2 L0_1 L4_-1 L8_1 L10_-1 L12_-1。順にlow_gate.json、low_mc.json、low_nominal.json、low_timing.json。timing列はPa、唇比、従来Hz、150/200 ms補間Hz、末尾RMS Pa、口腔圧2%/末尾RMS90%を10 ms×3連続で超えた先頭ms。過渡成分も含む。
