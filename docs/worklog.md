@@ -4,6 +4,12 @@
 
 
 
+## 2026-12-20 — ChatGPT TS2 唇条件感度と消音室の縮小（1D計算）
+
+sim/review、Linux fork、export OPENBLAS_NUM_THREADS=1 後 python tf_size.py → python tf_quiet.py → python tf_variants.py → python tf_compare.py → python tf_report.py。TF1から消音室25組、両室85%のTS1で管長45組。TS2は接続管+20%（+22.1 mm）、形状はtf_final.json。2室合計704.2→598.6 cc、外寸未検証。共通MP込み0.1〜0.5 L/sで最大定常圧損比1.043。3/5 kPa基準流量のA補正放射推定最大値は基準管比TF1 −36.06、TS1 −32.78、TS2 −34.85 dB。実測音量ではない。
+
+固定Q、標準と剛性・質量各±15%、静止開口±30%を単独変更。第2・3倍音×1500/3000 Pa×.74/.82×7＝56件、基準が目標±100 centの49件のみ比較。基準±10 centはTF1/TS1/TS2で49/48/49件。TS2の立上り差中央値はド−40、ソ−20 ms（前回と同じ90%指標）。2500 Pa・.78で上200 centまで初期±30保持はソ基準4/7、TF1・TS2各2/7。上600往復後は各5/7。標準と開口小で保持差。次はこの差と上位倍音、管の収納性を検証。3D・試奏・実測未実施。
+
 ## 2026-12-20 — ChatGPT TF1/TF2 基準管との同条件比較（1D計算）
 
 sim/review、Linux fork、export OPENBLAS_NUM_THREADS=1 後 python transfer_fit.py → python transfer_mid.py → python transfer_report.py。DA23先頭14変数を第2〜6倍音±0,6,12 Hzで複素Z比を1へ寄せたTF1と中間形状TF2。別20周波数で比−1のRMSはDA23/GB3/TF1/TF2順0.348/0.723/0.062/0.193。TF1定常圧損0.2 L/sで11.01 Pa（基準9.16）。
