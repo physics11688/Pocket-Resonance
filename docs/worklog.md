@@ -4,6 +4,12 @@
 
 
 
+## 2026-12-20 — ChatGPT TS2からソの保持と発音を再探索（1D計算）
+
+sim/review、Linux fork、export OPENBLAS_NUM_THREADS=1 後 ts_hold.py, ts_hold_fit.py, ts_hold_mix.py, ts_hold_check.py, ts_hold_eval.py, ts_hold_load.py, ts_hold_report.py の順にpythonで実行。14変数±0.12単独28案、上位倍音Z適合6案、GB3主経路との補間6案。標準・開口小の2500 Pa、.78で上200 centまでの初期±30保持を調査。別16条件は同2開口×1800/3200 Pa×.75/.77/.79/.81。
+
+追加保持は基準8、TS2 2、M0.75 8（基準と同じ条件）、R8_0.4 4。600往復復帰は各16。M0.75は高いソの立上り差中央値+140 ms、低いソの基準±10 centが0/21で見送り。R8_0.4（ts_hold_fit.json）は基準が目標±100 centの81/92件すべて基準±10 cent。高いソの立上り差中央値はTS2 +40→−10 ms、20 ms超遅れ7→2/9。低いド自然倍音±30は16→22/28。ただし低いソ自然倍音±30は基準同様0/28、元の7条件保持は2/7のまま。MP込み定常圧損比最大1.052、推定放射−34.37 dB。次は.77付近の保持と絶対音程を再検討。3D、収納、実測、試奏未確認。
+
 ## 2026-12-20 — ChatGPT TS2 唇条件感度と消音室の縮小（1D計算）
 
 sim/review、Linux fork、export OPENBLAS_NUM_THREADS=1 後 python tf_size.py → python tf_quiet.py → python tf_variants.py → python tf_compare.py → python tf_report.py。TF1から消音室25組、両室85%のTS1で管長45組。TS2は接続管+20%（+22.1 mm）、形状はtf_final.json。2室合計704.2→598.6 cc、外寸未検証。共通MP込み0.1〜0.5 L/sで最大定常圧損比1.043。3/5 kPa基準流量のA補正放射推定最大値は基準管比TF1 −36.06、TS1 −32.78、TS2 −34.85 dB。実測音量ではない。
