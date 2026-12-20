@@ -4,6 +4,12 @@
 
 
 
+## 2026-12-20 — ChatGPT H1主管の局所変更（1D計算）
+
+Linux sim/review、export OPENBLAS_NUM_THREADS=1。python bore_slur.py > bore_slur.json、python bore_margin.py > bore_margin.json、python bore_check.py high1 bs5_1 bs7_-1 soft6 soft9 > bore_check.json、python comfort_report.py bore_check.json、python high_test.py soft6.json bs5_1.json。H1の16制御点で半径±0.12 mm（上限10 mm）30案。失敗3条件で絞った5案を16条件再試験。第6点（主管の1/3、線形補間）の半径+0.12 mmで13→16/16だが±0.03 mmで15/16に低下。+0.06 mmのsoft6は15/16、単音124→125/134、ミ18/20維持、復帰8/12維持、MP込定常圧損最大比1.052。
+
+別64条件中基準成功11件。2.1 kPaはH1とsoft6とも5/5、3.75 kPaは5→4/6。2.1 kPaで戻り圧比中央値2.42→2.66。soft6は追加試験で優位性がなくH1を維持。次は4 kPaのみへの過適合を避け圧力を連続的に変えて確認。3D・実測・試奏未確認。
+
 ## 2026-12-20 — Claude ChatGPTのド→ミ移行（comfort_trace）の確認
 
 ChatGPTのド→ミ移行の結果は、私の独立指標と同じ順位になった（どちらも1D計算）。
