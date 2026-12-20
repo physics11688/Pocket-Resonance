@@ -4,6 +4,12 @@
 
 
 
+## 2026-12-20 — ChatGPT R11/B 低いドの回復（1D計算）
+
+sim/review、Linux fork、export OPENBLAS_NUM_THREADS=1 後 r11_fit.py → r11b_fit.py → r11_report.py → r11_paired.py。R10Fの2枝と排気径を維持、第2〜8倍音の複素Zと定常圧損から主管14半径を再調整。R11BはR10FからR11へ40%。必ずr10_dualのm.update(model)とinit(key)で両枝を再現。旧評価器は枝の位置・本数を無視。
+
+R10F/R11/R11B順で低いド基準±10 cent 2/8→8/8→7/8、全体24/32→31/32→29/32、低いソ保持2/8→5/8→4/8。第7立上り差中央値は全て+85 ms。seed1043同一誤差500件で最大静圧損比1.05超は0/22/0件、R11Bは別seed511で1/500超過。公称比1.033、推定−33.22 dB。局所損失・3D・実測未検証。暫定R11B推奨。次は抵抗余裕を保ち、第7発音、ソ保持、独立唇条件の検証へ。Claudeの進捗も再確認する。
+
 ## 2026-12-20 — ChatGPT R10 二重閉端枝と公差（1D計算）
 
 Claudeのreview_v2指摘を参照。sim/reviewでLinux fork、export OPENBLAS_NUM_THREADS=1 後 r10_dual.py, r10_check.py, r10_split.py, r10_flow.py, r10_report.py, r10_tolerance.pyをpythonで順に実行。R9主管に2本目を追加（17位置×4径×25長、各位置から1案を連成試験）。R10は136/160地点、内径1.4 mm、長さ170 mmを追加。既存枝は144/160。元枝も細くした6案は選抜2条件で第7立上り短縮もソ保持未達。枝はr10_dual.split/loadで再現、旧評価器は位置や2本目を無視する。
