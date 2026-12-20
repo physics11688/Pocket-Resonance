@@ -4,6 +4,12 @@
 
 
 
+## 2026-12-20 — ChatGPT H1の発音とスラーの二成分評価（1D計算）
+
+Linux sim/review で export OPENBLAS_NUM_THREADS=1、python phrase_probe.py high1 high4、python phrase_score.py high1 high4、python phrase_adapt.py、python phrase_spectrum.py high1 main100、python high_test.py main100.json。500–3000 Paを250刻み、20 ms立上り、毎回静止から。基準で±50 centに入った60/99のうちH1は60件が同じ判定、基準±10 centは58。各音×唇比の最低成功圧は7/9一致、ミ.79とソ.84でH1が500 Pa低い。真の閾値ではない。
+
+固定比24往復は基準も全音成功ゼロ。音別設定54組から基準で成立した3組（最初のド→ミは同じ設定）で40 ms移行、320 ms保持、質量は初音固定。H1の上行ミは自己相関115 Hzだが末尾150 msの最大ピークは592 Hz、488 Hzが−4.0 dB。基準596/491 Hz、−5.3 dB。phrase_spectrum.jsonはソ設定.79/.82/.85順、各音の[Hz,最大比dB]。H1は最大ピークなら全15音が基準ピーク±15 cent内。多成分のため安定発音と断定しない。f主管＋H1終端main100は489 Hz成分−9.9 dBだが単音117/134でH1の124に及ばず保留。次は移行中の両帯域の時間推移。実測・試奏未確認。
+
 ## 2026-12-20 — ChatGPT J16-1の高音域と復帰（1D計算）
 
 625 Hz以下はJ16-1、755 Hz以上はfの複素Zを目標に中間を補間。室容積固定。Linuxで cd sim/review、export OPENBLAS_NUM_THREADS=1、python joint_high.py、python high_test.py high1.json high4.json、python high_blind.py、python joint_temp.py high1.json high4.json。high4はhigh1の主管を0.75 mm短縮。既存＋追加でJ16-1→high1は118→124/134（基準発音から±10 cent）、第7・8は30→38、ミ20→18。ミの±400 cent操作後の復帰7→8/12。短縮で125/134だが復帰7。別グリッドhigh_blind.jsonはtrumpet/f/high1順で56/51/54件一致、ミ8/5/8。high1を比較候補に残す。MP込定常圧損最大比1.052、出口流量比最悪+14.30 dB。3D、発音閾値、実測、試奏未確認。
