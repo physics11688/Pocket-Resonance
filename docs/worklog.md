@@ -4,6 +4,26 @@
 
 
 
+## 2026-12-21 — Claude A案 bb150d：共鳴の高さもトランペットに合わせた（計算、実測なし）
+
+オーナー指示「a」。再現：`cd sim && BB_CORR=bellbox_axi_corr_bb150c.npz W_PK=0.5 FCMAX=3000 FREE=r1,r2,r3,r4,r5,tune_L_mm,vent_d_mm,muff_cc,out_L_mm ITERS=2 W_VOL=0 python3 bellbox_opt.py <out> bb150c.json`。bellbox_opt.py に、ピーク高さ差（第2〜6・8）の重み W_PK を追加した。検証は `DF=2 MESH_MM=2 python3 bellbox_axi.py bb150d.json`、`BB_CORR=bellbox_axi_corr_bb150d.npz python3 zpartials.py bb150d.json`、印刷誤差64通り（seed 777）→ results/bb150d_static_mc.json。
+
+- メッシュ比通気抵抗は手前から 約20/97/182/295/1071 rayl。bb150cでは奥が強かったが、奥ほど段階的に強くなる配分になった。消音室1は374 cc、管長+7.3 mm。
+- 全体3Dで再検証：トランペットとの重み付き|Z|差 0.68→0.43 dB（150〜1450 Hz）。
+- 倍音別（3D補正込み、+2.5 cent込み、ピーク位置cent / 高さdB / Q比 / トランペットのピーク周波数での位相差）：
+
+| 倍音 | ピーク位置 | 高さ | Q比 | 位相差 |
+|---|---|---|---|---|
+| 第2 | +3.7 cent | −0.38 dB | 0.96 | 6° |
+| 第3 | +6.4 cent | −0.56 dB | 0.93 | 14° |
+| 第4 | +3.7 cent | −0.66 dB | 0.93 | 9° |
+| 第5 | +1.5 cent | −0.52 dB | 0.94 | 4° |
+| 第6 | +2.2 cent | −0.44 dB | 0.94 | 6° |
+| 第8 | −0.4 cent | +0.02 dB | 1.00 | −1° |
+
+  （bb150cは高さ約−1 dB、Q比0.86〜0.91だった）
+- 抵抗・音量（1D）：公称は抵抗1.021倍、音量−39.2 dB。印刷誤差64通りでは抵抗最大1.022倍、音量最悪−35.7 dB、−35超0件、1.05超0件。メッシュ抵抗±10%も誤差に含めた。
+
 ## 2026-12-21 — Claude A案ベル内蔵型（bbin60）と倍音別の入力Z表（計算、実測なし）
 
 再現：`cd sim && DF=2 MESH_MM=2 python3 bellbox_axi.py bbin60_start.json`、続けて `BB_CORR=bellbox_axi_corr_bbin60_start.npz FCMAX=3000 FREE=r1,r2,r3,r4,r5,tune_L_mm,vent_d_mm,muff_cc,out_L_mm ITERS=2 W_VOL=0 python3 bellbox_opt.py <out> bbin60_start.json`、`python3 bellbox_axi.py bbin60.json`。倍音別の表は `BB_CORR=bellbox_axi_corr_bb150h.npz python3 zpartials.py bb150c.json gpt_R40Q.json c22.json` → results/zpartials.json。

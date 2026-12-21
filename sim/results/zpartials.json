@@ -38,62 +38,62 @@
   }
  ],
  "designs": {
-  "bbin60.json": [
+  "bb150d.json": [
    {
     "partial": 2,
-    "cents": 7.5,
-    "dB": -0.12,
-    "Q_ratio": 0.992,
-    "Zratio_dB_at_trumpet_peak": -0.37,
-    "phase_deg_at_trumpet_peak": 12.7
+    "cents": 3.7,
+    "dB": -0.38,
+    "Q_ratio": 0.956,
+    "Zratio_dB_at_trumpet_peak": -0.44,
+    "phase_deg_at_trumpet_peak": 6.1
    },
    {
     "partial": 3,
-    "cents": 9.8,
-    "dB": -0.04,
-    "Q_ratio": 0.996,
-    "Zratio_dB_at_trumpet_peak": -0.62,
-    "phase_deg_at_trumpet_peak": 19.6
+    "cents": 6.4,
+    "dB": -0.56,
+    "Q_ratio": 0.929,
+    "Zratio_dB_at_trumpet_peak": -0.8,
+    "phase_deg_at_trumpet_peak": 13.5
    },
    {
     "partial": 4,
-    "cents": 6.3,
-    "dB": 0.05,
-    "Q_ratio": 1.021,
-    "Zratio_dB_at_trumpet_peak": -0.29,
-    "phase_deg_at_trumpet_peak": 15.1
+    "cents": 3.7,
+    "dB": -0.66,
+    "Q_ratio": 0.932,
+    "Zratio_dB_at_trumpet_peak": -0.77,
+    "phase_deg_at_trumpet_peak": 9.2
    },
    {
     "partial": 5,
-    "cents": 3.3,
-    "dB": 0.38,
-    "Q_ratio": 1.046,
-    "Zratio_dB_at_trumpet_peak": 0.27,
-    "phase_deg_at_trumpet_peak": 7.8
+    "cents": 1.5,
+    "dB": -0.52,
+    "Q_ratio": 0.935,
+    "Zratio_dB_at_trumpet_peak": -0.54,
+    "phase_deg_at_trumpet_peak": 3.8
    },
    {
     "partial": 6,
-    "cents": 2.0,
-    "dB": 0.85,
-    "Q_ratio": 1.114,
-    "Zratio_dB_at_trumpet_peak": 0.81,
-    "phase_deg_at_trumpet_peak": 4.5
+    "cents": 2.2,
+    "dB": -0.44,
+    "Q_ratio": 0.94,
+    "Zratio_dB_at_trumpet_peak": -0.49,
+    "phase_deg_at_trumpet_peak": 5.9
    },
    {
     "partial": 7,
-    "cents": -1.7,
-    "dB": 1.08,
-    "Q_ratio": 1.153,
-    "Zratio_dB_at_trumpet_peak": 1.05,
-    "phase_deg_at_trumpet_peak": -4.8
+    "cents": 1.5,
+    "dB": -0.32,
+    "Q_ratio": 0.972,
+    "Zratio_dB_at_trumpet_peak": -0.34,
+    "phase_deg_at_trumpet_peak": 3.1
    },
    {
     "partial": 8,
-    "cents": -7.3,
-    "dB": 1.35,
-    "Q_ratio": 1.195,
-    "Zratio_dB_at_trumpet_peak": 0.82,
-    "phase_deg_at_trumpet_peak": -15.8
+    "cents": -0.4,
+    "dB": 0.02,
+    "Q_ratio": 1.004,
+    "Zratio_dB_at_trumpet_peak": 0.02,
+    "phase_deg_at_trumpet_peak": -0.7
    }
   ]
  }

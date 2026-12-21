@@ -10,6 +10,7 @@ os.environ.setdefault("MODE", "curve")
 import feel_robust as FR, peak_match as PM, bellbox as BB, opt_c07_quiet as Q7
 LOUD_T = float(os.environ.get("LOUD_T", -36.5)); DC_T = float(os.environ.get("DC_T", 1.035))
 W_VOL = float(os.environ.get("W_VOL", 0.05))   # per litre of box
+W_PK = float(os.environ.get("W_PK", 0.0))       # per dB rms of peak-height difference (2-6, 8)
 BOUNDS = dict(mouth_mm=(60, 110), box_d_mm=(120, 260), box_L_mm=(60, 320),
               r1=(.05, 5), r2=(.05, 5), r3=(.05, 5), r4=(.05, 5), r5=(.05, 10),
               vent_d_mm=(6, 30), vent_L_mm=(10, 200), muff_cc=(50, 1500), conn_d_mm=(6, 30), conn_L_mm=(10, 200),
@@ -35,8 +36,8 @@ def metrics(p):
     ev, _ = BB.load(d)
     z = ev(FCM)[0] if True else None
     curve = float(np.sqrt(np.mean((PM.WC * (20 * np.log10(abs(z)) - PM.LZT)) ** 2)))
-    pk = PM.peaks(BB.evaluate(PM.Q7.E.Model(PM.F, n=140), p)[0])
-    cents = 1200 * np.log2(pk / PM.PT)
+    pk, hh = PM.peaks(BB.evaluate(PM.Q7.E.Model(PM.F, n=140), p)[0], True)
+    cents = 1200 * np.log2(pk / PM.PT); metrics.dh = hh - PM.HT
     dc, loud = FR.static(d, "bbopt")
     vol = np.pi * (p["box_d_mm"] / 2) ** 2 * p["box_L_mm"] * 1e-6 + (p["muff_cc"] + p["muff2_cc"]) * 1e-3
     return curve, cents, dc, loud, vol
@@ -44,7 +45,8 @@ def metrics(p):
 
 def J(x):
     p = to_p(x); c, ce, dc, ld, vol = metrics(p)
-    return c + float(np.sqrt(np.mean(ce[:7] ** 2))) / 5 + 3 * max(0, ld - LOUD_T) + 200 * max(0, dc - DC_T) + W_VOL * vol
+    dh = metrics.dh[[0, 1, 2, 3, 4, 6]]   # peak height difference (dB), partials 2-6, 8
+    return W_PK * float(np.sqrt(np.mean(dh ** 2))) + c + float(np.sqrt(np.mean(ce[:7] ** 2))) / 5 + 3 * max(0, ld - LOUD_T) + 200 * max(0, dc - DC_T) + W_VOL * vol
 
 
 if __name__ == "__main__":
@@ -59,7 +61,7 @@ if __name__ == "__main__":
         v = J(x)
         if v < best[0]:
             best[0], best[1] = v, x; c, ce, dc, ld, vol = metrics(to_p(x))
-            print(f"J {v:.3f} curve {c:.2f} cents {np.round(ce[:7],0)} dc {dc:.3f} loud {ld:.1f} vol {vol:.1f} L", flush=True)
+            print(f"J {v:.3f} dh {np.round(metrics.dh[:7],1)} curve {c:.2f} cents {np.round(ce[:7],0)} dc {dc:.3f} loud {ld:.1f} vol {vol:.1f} L", flush=True)
             json.dump(dict(model="bellbox", bb=to_p(x), status="computed: bellbox_opt.py (1D, plan A)"), open(out, "w"), indent=1)
     r = minimize(J, x0, method="Powell", callback=cb, options=dict(maxiter=int(os.environ.get("ITERS", 6)), xtol=1e-2, ftol=1e-3))
     cb(r.x)
