@@ -4,6 +4,15 @@
 
 
 
+## 2026-12-21 — Claude A案の3D確認・外形・試作手順（計算、実測なし）
+
+再現：`cd sim && DF=2 MESH_MM=2 python3 bellbox_axi.py bb150h.json`（MESH_MM=1.2でも同じ値）、`python3 pack_bellbox.py bb150h.json`。手順書は docs/plan-a-test.md。
+
+- 軸対称3D（P2 FEM）。範囲はベル半径12 mmの断面から先、ベル口と箱まで。メッシュは2 mm厚の抵抗層（複素密度）、排気は前板の環状開口にRobin条件で近似。トランペットとの重み付き|Z|差は1D 0.50 dB→3D 1.01 dB（150〜1450 Hz）。第5/7/8共鳴は−5.9/−4.3/−7.6 cent（2 Hz刻み）。格子1.2 mmでも同じ値で、収束を確認。C22 3.00 dB、R16E 3.13 dBより依然かなり近い。
+- 外形の概略：約274×154×154 mm（6.5 L）。管1.31 mを4周に巻いてベルの横に置き、ベルの直線部115 mmの先に箱Φ150×120 mmと消音器。figures/pack_bellbox.png。CADではない。
+- 試作の提案：既製のB♭ポケットトランペットに印刷した箱を付け、同じ楽器の箱なしと比べる。マウスピースの入力インピーダンスを、毛細管音源とマイクの簡易法で測る。メッシュ比通気抵抗は計算上 約48/26/35/48/2230 rayl。
+- 注意：壁の透過、実メッシュの値、側面排気、製品化時の既存特許は未確認。
+
 ## 2026-12-21 — Claude A案「小ベル＋吸音箱」と評価の天井（1D計算、実測なし）
 
 オーナー指示「Aでやってみて」。再現：`cd sim && python3 bell_think.py`、`python3 bellbox_opt.py <out>`。箱寸法は `SET="box_d_mm=150,box_L_mm=120" FREE=... ITERS=2`、高域込みは `FCMAX=3000`。続けて `python3 review_v2.py bb150h.json`、`python3 review_v2.py trumpet_ref.json`、`python3 zcompare.py trumpet_ref.json c22.json gpt_R16E.json pm_c26.json bb1.json bb180h.json bb150h.json`。

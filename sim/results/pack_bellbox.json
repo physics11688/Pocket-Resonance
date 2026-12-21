@@ -1,0 +1,15 @@
+{
+ "design": "bb150h.json",
+ "status": "geometry estimate only",
+ "loops": 4,
+ "length_mm": 274,
+ "height_mm": 154,
+ "width_mm": 154,
+ "bell_straight_mm": 115,
+ "wound_tube_mm": 1312,
+ "loop_straight_mm": 70,
+ "box_d_mm": 150.0,
+ "box_L_mm": 120.0,
+ "muffler_L_mm": 16,
+ "envelope_L": 6.49
+}
