@@ -20,7 +20,10 @@ import opt_c08_lowres as C8
 DEFAULT = dict(mouth_mm=80.0, box_d_mm=240.0, box_L_mm=300.0,
                r1=0.3, r2=0.5, r3=0.8, r4=1.2, r5=2.0,          # screen resistances / (rho c / S_box), front -> back
                vent_d_mm=25.0, vent_L_mm=60.0, muff_cc=300.0, conn_d_mm=20.0, conn_L_mm=80.0, muff2_cc=300.0,
-               out_d_mm=20.0, out_L_mm=100.0, tune_L_mm=0.0)
+               out_d_mm=20.0, out_L_mm=100.0, tune_L_mm=0.0, back_L_mm=0.0)
+# back_L_mm > 0 (2026-12-21, shorter layout): the bell's last back_L_mm reach INTO
+# the box; the annulus around the bell (box wall to bell outside, 1.5 mm wall)
+# is a closed side cavity at the mouth plane in 1D (3D: bellbox_axi2.py).
 NS = 5
 
 
@@ -45,6 +48,16 @@ def absorber_Y(w, p):
     mats += [A.cyl(w, Rb, L / (NS + 1))]
     T = A.chain(mats)
     return T[1, 0] / T[0, 0]     # closed back wall
+
+
+def back_Y(w, p, a_mouth):
+    """closed annular cavity around the bell inside the box, as a closed tube of
+    the mean annulus area (bell radius averaged over the overlap)."""
+    Rb = p["box_d_mm"] * 5e-4; L = p["back_L_mm"] * 1e-3
+    import bellbox_axi as AX
+    zb, rb, _, _ = AX.bell_profile(p["mouth_mm"]); rr = rb[zb >= -L].mean() + 1.5e-3
+    Seq = np.pi * (Rb ** 2 - rr ** 2); T = A.cyl(w, np.sqrt(Seq / np.pi), L)
+    return T[1, 0] / T[0, 0]
 
 
 def vent_chain(w, p):
@@ -84,7 +97,10 @@ def _evaluate1d(m, p):
     w = m.w; T, a = bore(w, p["mouth_mm"], p["tune_L_mm"]); Rb = p["box_d_mm"] * 5e-4
     one, zero = np.ones_like(w, dtype=complex), np.zeros_like(w, dtype=complex)
     mass = np.array([[one, 1j * w * A.RHO * 0.6 * a * (1 - a / Rb) / (np.pi * a * a)], [zero, one]])
-    shunt = np.array([[one, zero], [absorber_Y(w, p), one]])
+    Y = absorber_Y(w, p)
+    if p.get("back_L_mm", 0) > 0:
+        Y = Y + back_Y(w, p, a)
+    shunt = np.array([[one, zero], [Y, one]])
     a_exit = 1.6 * p["out_d_mm"] * 5e-4
     full = A.chain([T, mass, shunt, vent_chain(w, p), A.cyl(w, a_exit, .6 * a_exit)])
     z, u = A.zin_and_uout(full, A.z_rad(w, a_exit))

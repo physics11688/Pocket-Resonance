@@ -17,7 +17,7 @@ import scipy.sparse as sp
 from scipy.sparse.linalg import spsolve
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import acoustics as A, bellbox as BB, feel_robust as FR
-R_IN = 12e-3; H_SCR = 2e-3; MESH = float(os.environ.get("MESH_MM", 2.0))
+R_IN = 12e-3; H_SCR = 2e-3; WALLT = 1.5e-3; MESH = float(os.environ.get("MESH_MM", 2.0))
 
 
 def bell_profile(mouth_mm):
@@ -45,6 +45,16 @@ def build_mesh(p):
     zc = [(i + 1) * L / (NS + 1) for i in range(NS)]
     cuts = sorted([0.0, L] + [c - H_SCR / 2 for c in zc] + [c + H_SCR / 2 for c in zc])
     rects = [occ.addRectangle(cuts[i], 0, 0, cuts[i + 1] - cuts[i], Rb) for i in range(len(cuts) - 1)]
+    Lback = p.get("back_L_mm", 0) * 1e-3
+    if Lback > 0:   # annulus around the bell (outside the 1.5 mm wall) back to the box's back wall
+        sel = zb >= -Lback - 1e-9; zw, rw = zb[sel], rb[sel]
+        kk = max(1, len(zw) // 60); zw, rw = np.r_[zw[::kk], 0.0], np.r_[rw[::kk], a_m]
+        poly = [(z, r + WALLT) for z, r in zip(zw, rw)] + [(0.0, Rb), (-Lback, Rb)]
+        if poly[0][0] > -Lback + 1e-9: poly.insert(0, (-Lback, poly[0][1]))
+        pp = [occ.addPoint(z, r, 0) for z, r in poly]
+        ll = [occ.addLine(pp[i], pp[(i + 1) % len(pp)]) for i in range(len(pp))]
+        rects.append(occ.addPlaneSurface([occ.addCurveLoop(ll)]))
+        # the rim (wall end face) at z = 0 between a_m and a_m + WALLT is a rigid boundary
     occ.fragment([(2, bell)], [(2, r) for r in rects]); occ.synchronize()
     gmsh.option.setNumber("Mesh.MeshSizeMax", MESH * 1e-3); gmsh.option.setNumber("Mesh.MeshSizeMin", MESH * 2.5e-4)
     gmsh.model.mesh.generate(2)
@@ -74,10 +84,14 @@ def section_Z(p, f):
         bi = Basis(m, e, elements=ind)
         Ks.append(asm(BilinearForm(lambda u, v, w: dot(grad(u), grad(v)) * w.x[1]), bi))
     fin = m.facets_satisfying(lambda x: x[0] < zb[0] + 1e-7, boundaries_only=True)
-    fve = m.facets_satisfying(lambda x: (np.abs(x[0]) < 1e-7) & (x[1] > a_m + 1e-6), boundaries_only=True)
+    if p.get("back_L_mm", 0) > 0:
+        fve = m.facets_satisfying(lambda x: (np.abs(x[1] - Rb) < 1e-7) & (np.abs(x[0]) < 5e-3), boundaries_only=True)
+    else:
+        fve = m.facets_satisfying(lambda x: (np.abs(x[0]) < 1e-7) & (x[1] > a_m + 1e-6), boundaries_only=True)
     bin_ = FacetBasis(m, e, facets=fin); bve = FacetBasis(m, e, facets=fve)
     Fin = asm(LinearForm(lambda v, w: v * w.x[1]), bin_); Ain = R_IN ** 2 / 2   # int r dr over the inlet
-    Mve = asm(BilinearForm(lambda u, v, w: u * v * w.x[1]), bve); Ave = (Rb ** 2 - a_m ** 2) / 2
+    Mve = asm(BilinearForm(lambda u, v, w: u * v * w.x[1]), bve)
+    Ave = float(asm(LinearForm(lambda v, w: v * w.x[1]), bve).sum())   # int r dl over the vent facets
     w = 2 * np.pi * f
     # vent input impedance from the 1D chain (bellbox.vent_chain + exit radiation)
     a_exit = 1.6 * p["out_d_mm"] * 5e-4
@@ -112,7 +126,8 @@ def section_Z1(p, f):
         a = an; mats.append(A.cyl(w, a, Lb / 300))
     Rb = p["box_d_mm"] * 5e-4; one, zero = np.ones_like(w, dtype=complex), np.zeros_like(w, dtype=complex)
     mass = np.array([[one, 1j * w * A.RHO * 0.6 * a * (1 - a / Rb) / (np.pi * a * a)], [zero, one]])
-    shunt = np.array([[one, zero], [BB.absorber_Y(w, p), one]]); a_exit = 1.6 * p["out_d_mm"] * 5e-4
+    Y = BB.absorber_Y(w, p) + (BB.back_Y(w, p, a) if p.get("back_L_mm", 0) > 0 else 0)
+    shunt = np.array([[one, zero], [Y, one]]); a_exit = 1.6 * p["out_d_mm"] * 5e-4
     T = A.chain(mats + [mass, shunt, BB.vent_chain(w, p), A.cyl(w, a_exit, .6 * a_exit)]); Zr = A.z_rad(w, a_exit)
     return (T[0, 0] * Zr + T[0, 1]) / (T[1, 0] * Zr + T[1, 1])
 

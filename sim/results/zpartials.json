@@ -1,0 +1,100 @@
+{
+ "note": "partial 7 is reference only (owner 2026-12-21)",
+ "trumpet": [
+  {
+   "f": 231.4,
+   "dB": 156.93,
+   "Q": 28.2
+  },
+  {
+   "f": 353.6,
+   "dB": 157.67,
+   "Q": 35.7
+  },
+  {
+   "f": 463.9,
+   "dB": 159.43,
+   "Q": 39.0
+  },
+  {
+   "f": 583.9,
+   "dB": 160.8,
+   "Q": 41.1
+  },
+  {
+   "f": 698.4,
+   "dB": 161.91,
+   "Q": 41.6
+  },
+  {
+   "f": 802.4,
+   "dB": 163.14,
+   "Q": 39.7
+  },
+  {
+   "f": 907.7,
+   "dB": 161.18,
+   "Q": 37.8
+  }
+ ],
+ "designs": {
+  "bbin60.json": [
+   {
+    "partial": 2,
+    "cents": 7.5,
+    "dB": -0.12,
+    "Q_ratio": 0.992,
+    "Zratio_dB_at_trumpet_peak": -0.37,
+    "phase_deg_at_trumpet_peak": 12.7
+   },
+   {
+    "partial": 3,
+    "cents": 9.8,
+    "dB": -0.04,
+    "Q_ratio": 0.996,
+    "Zratio_dB_at_trumpet_peak": -0.62,
+    "phase_deg_at_trumpet_peak": 19.6
+   },
+   {
+    "partial": 4,
+    "cents": 6.3,
+    "dB": 0.05,
+    "Q_ratio": 1.021,
+    "Zratio_dB_at_trumpet_peak": -0.29,
+    "phase_deg_at_trumpet_peak": 15.1
+   },
+   {
+    "partial": 5,
+    "cents": 3.3,
+    "dB": 0.38,
+    "Q_ratio": 1.046,
+    "Zratio_dB_at_trumpet_peak": 0.27,
+    "phase_deg_at_trumpet_peak": 7.8
+   },
+   {
+    "partial": 6,
+    "cents": 2.0,
+    "dB": 0.85,
+    "Q_ratio": 1.114,
+    "Zratio_dB_at_trumpet_peak": 0.81,
+    "phase_deg_at_trumpet_peak": 4.5
+   },
+   {
+    "partial": 7,
+    "cents": -1.7,
+    "dB": 1.08,
+    "Q_ratio": 1.153,
+    "Zratio_dB_at_trumpet_peak": 1.05,
+    "phase_deg_at_trumpet_peak": -4.8
+   },
+   {
+    "partial": 8,
+    "cents": -7.3,
+    "dB": 1.35,
+    "Q_ratio": 1.195,
+    "Zratio_dB_at_trumpet_peak": 0.82,
+    "phase_deg_at_trumpet_peak": -15.8
+   }
+  ]
+ }
+}

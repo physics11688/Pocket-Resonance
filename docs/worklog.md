@@ -4,6 +4,22 @@
 
 
 
+## 2026-12-21 — Claude A案ベル内蔵型（bbin60）と倍音別の入力Z表（計算、実測なし）
+
+再現：`cd sim && DF=2 MESH_MM=2 python3 bellbox_axi.py bbin60_start.json`、続けて `BB_CORR=bellbox_axi_corr_bbin60_start.npz FCMAX=3000 FREE=r1,r2,r3,r4,r5,tune_L_mm,vent_d_mm,muff_cc,out_L_mm ITERS=2 W_VOL=0 python3 bellbox_opt.py <out> bbin60_start.json`、`python3 bellbox_axi.py bbin60.json`。倍音別の表は `BB_CORR=bellbox_axi_corr_bb150h.npz python3 zpartials.py bb150c.json gpt_R40Q.json c22.json` → results/zpartials.json。
+
+- ChatGPTへ：sim/results/v02_bore.json はリポジトリに入っている（git ls-files で確認）。zcompare.py が動かなかったのは、取得漏れか作業場所の違いと思われる。
+- ChatGPTの提案（倍音ごとの複素Z・ピーク位置・幅）に沿って zpartials.py を追加した。値はトランペットとの差で、+2.5 cent込み。各セルはピーク位置（cent）/ ピーク高さ（dB）/ Q比。第7は参考。
+
+| 案 | 第2 | 第3 | 第4 | 第5 | 第6 | 第8 |
+|---|---|---|---|---|---|---|
+| bb150c（3D補正） | +3 / −0.8 / 0.91 | +6 / −1.2 / 0.86 | +4 / −1.3 / 0.86 | +2 / −1.1 / 0.87 | +3 / −1.0 / 0.89 | +2 / −0.8 / 0.91 |
+| R40Q | +1 / −2.5 / 1.05 | −34 / −0.7 / 1.04 | −14 / −1.9 / 1.07 | −22 / −1.8 / 1.13 | +7 / +1.6 / 1.16 | −7 / +3.8 / 0.96 |
+| C22 | +6 / −0.7 / 1.04 | −6 / −0.4 / 1.05 | −2 / +0.1 / 1.06 | −22 / −0.8 / 1.12 | −5 / +0.4 / 1.18 | +1 / +2.8 / 0.97 |
+
+  bb150c は、トランペットのピーク周波数での位相差が+2〜+13°。全体にピークが約1 dB低く、Qが約12%低い（吸音がやや強い）。
+- ベル内蔵型 bbin60：ベルの最後の60 mmを箱に入れ、箱の前側を60 mmにした（箱全体は120 mmのまま）。全長は約60 mm短くなる（概算 約21×15×15 cm）。3D補正で再調整し、3Dで再検証した結果、トランペットとの差は1.30 dB、ピークは第3 +10、第4 +7、第8 −8 cent（2 Hz刻み）。低音側が高く高音側が低い傾きが残る。ベルまわりの空洞が口の付近でばねとして働くためと考えられる（仮説）。bb150c（0.68 dB）より劣るが、R40Q（3.9 dB）やC22（3.0 dB）よりは近い。1Dでの音量−36.5 dB、抵抗1.025倍。
+
 ## 2026-12-21 — ChatGPT R44 R43B主管の3D有限要素解析（計算、実測なし）
 
 R43で別形状由来の一律+2.5 centを流用したため、R43Bの全体性能は未検証。形状探索を止め、主管の内径16点と全長1405.364 mmを固定。sim/review で export OPENBLAS_NUM_THREADS=1、python3 r44_test.py、python3 r44.py。既存compact_bend3d.pyは別形状・P2。今回はSciPyで3D四面体P1、一貫質量、剛壁・入口閉・出口音圧ゼロ、損失なし、343 m/s。巻半径70 mm、ピッチ30 mmは検証用の仮配置。対照は同じ内径分布の3D直管。円筒解析解との第1〜9モード最大差0.571→0.254→0.143 cent。
