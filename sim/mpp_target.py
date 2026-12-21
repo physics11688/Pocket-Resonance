@@ -28,6 +28,9 @@ if __name__ == "__main__":
     MESH = os.environ.get("MESH", "0") == "1"
     grid = (itertools.product([float(x) for x in os.environ.get("XS", "1").split(",")], (0.5, 1, 2, 4, 8), (5, 10, 20, 40)) if MESH else
             itertools.product((0.5, 0.7, 1.0), (10, 20, 40, 80, 160, 300), (1, 2, 4, 8, 15)))
+    if os.environ.get("RS"):
+        RS = [float(x) for x in os.environ["RS"].split(",")]; VS = [float(x) for x in os.environ.get("VS", "5,10,20").split(",")]
+        grid = itertools.product([float(x) for x in os.environ.get("XS", "1").split(",")], RS, VS)
     for hd, n, v in grid:
         d = copy.deepcopy(base)
         if MESH:   # hd unused; n = R [MPa s/m3]; v = cavity cc
@@ -36,8 +39,12 @@ if __name__ == "__main__":
             d["termination"].update(mpp_hole_d_mm=hd, mpp_N_n=n, mpp_cav_cc=v)
         q, c = measure(d, "mt1"); r = np.log(np.array(q) / QT)
         rows.append(dict(x=hd, n=n, v=v, Q=np.round(q, 1).tolist(), comb=round(c, 3),
-                         qerr57=float(np.sqrt(np.mean(r[3:6] ** 2))), q8=float(q[6] / QT[6]), q9=float(q[7] / QT[7])))
-    rows.sort(key=lambda r: r["qerr57"] + max(0, 0.9 - r["q8"]) * 3 + 0.3 * max(0, r["comb"] - CT))
+                         qerr57=float(np.sqrt(np.mean(r[3:6] ** 2))),
+                         qlow=float(sum(max(0, -x - 0.03) for j, x in enumerate(r) if j in (0, 1, 2, 3, 4, 6))), q8=float(q[6] / QT[6]), q9=float(q[7] / QT[7])))
+    if os.environ.get("RS"):   # primary notes (2-6, 8) must keep >= ~97 % of the trumpet's Q
+        rows.sort(key=lambda r: 5 * r["qlow"] + r["qerr57"] + 0.3 * max(0, r["comb"] - CT))
+    else:
+        rows.sort(key=lambda r: r["qerr57"] + max(0, 0.9 - r["q8"]) * 3 + 0.3 * max(0, r["comb"] - CT))
     for r in rows[:12]: print(r)
     json.dump(dict(design=name, trumpet_Q=QT, trumpet_comb=CT, device_Q=q0, device_comb=c0, rows=rows),
-              open(os.path.join(FR.HERE, "results", ("mesh_target_" if MESH else "mpp_target_") + name.replace(".json", "") + ".json"), "w"), indent=1)
+              open(os.path.join(FR.HERE, "results", ("mesh_target2_" if os.environ.get("RS") else "mesh_target_" if MESH else "mpp_target_") + name.replace(".json", "") + ".json"), "w"), indent=1)
