@@ -100,6 +100,23 @@ def section_Z(p, f):
     return np.array(out), dict(dofs=int(b.N), elements=int(m.t.shape[1]))
 
 
+def section_Z1(p, f):
+    """1D model of the same section (from the R_IN plane): bell -> mouth mass -> absorber shunt -> vent."""
+    w = 2 * np.pi * f; zb, rb, xi, xm = bell_profile(p["mouth_mm"])
+    Lb, r0, r1, eps = 0.47, 5.85e-3, 61e-3, 0.75
+    x0 = Lb / ((r1 / r0) ** (1 / eps) - 1); B = r1 * x0 ** eps; xs = np.linspace(0, Lb, 301); mats = []; a = R_IN
+    for i in range(300):
+        xc = .5 * (xs[i] + xs[i + 1]); an = B / (x0 + Lb - xc) ** eps
+        if xc < xi: continue
+        if an > p["mouth_mm"] * 5e-4: break
+        a = an; mats.append(A.cyl(w, a, Lb / 300))
+    Rb = p["box_d_mm"] * 5e-4; one, zero = np.ones_like(w, dtype=complex), np.zeros_like(w, dtype=complex)
+    mass = np.array([[one, 1j * w * A.RHO * 0.6 * a * (1 - a / Rb) / (np.pi * a * a)], [zero, one]])
+    shunt = np.array([[one, zero], [BB.absorber_Y(w, p), one]]); a_exit = 1.6 * p["out_d_mm"] * 5e-4
+    T = A.chain(mats + [mass, shunt, BB.vent_chain(w, p), A.cyl(w, a_exit, .6 * a_exit)]); Zr = A.z_rad(w, a_exit)
+    return (T[0, 0] * Zr + T[0, 1]) / (T[1, 0] * Zr + T[1, 1])
+
+
 def full_Z(p, f, Zsec=None):
     """bore up to the R_IN plane + (3D section | 1D section)."""
     w = 2 * np.pi * f
@@ -143,3 +160,7 @@ if __name__ == "__main__":
                mesh=info, R_IN_mm=R_IN * 1e3, one_d=r1, three_d=r3,
                f=f[::5].tolist(), Z3_abs=np.abs(Z3full)[::5].tolist(), Z1_abs=np.abs(Z1full)[::5].tolist(), Zt_abs=np.abs(zt)[::5].tolist())
     json.dump(out, open(os.path.join(HERE, "results", "bellbox_axi_" + name.replace(".json", "") + ".json"), "w"), indent=1)
+    Z1s = section_Z1(p, f)
+    np.savez(os.path.join(HERE, "results", "bellbox_axi_corr_" + name.replace(".json", "") + ".npz"), f=f, Z3=Z3, Z1=Z1s)
+    print("1D-section consistency: full_Z(Z1sec) vs bellbox 1D, max dB diff",
+          float(np.max(np.abs(20 * np.log10(np.abs(full_Z(p, f, Z1s)) / np.abs(Z1full))))))

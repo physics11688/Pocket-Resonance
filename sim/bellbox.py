@@ -53,7 +53,34 @@ def vent_chain(w, p):
                     C8.tube(w, p["out_d_mm"], p["out_L_mm"])])
 
 
+_CORR = {}
+
+
+def _corr(f):
+    """BB_CORR=<npz from bellbox_axi.py>: ratio Z3/Z1 of the bell-mouth+box section
+    (3D axisymmetric over 1D) at the reference design, applied to the 1D section
+    of the design being evaluated (first-order 3D correction; valid near the
+    reference geometry only).  Ratio = 1 outside the solved band."""
+    fn = os.environ.get("BB_CORR")
+    if not fn:
+        return None
+    if fn not in _CORR:
+        d = np.load(fn if os.path.isabs(fn) else os.path.join(HERE, "results", fn)); _CORR[fn] = (d["f"], d["Z3"] / d["Z1"])
+    fr, r = _CORR[fn]
+    return np.where((f >= fr[0]) & (f <= fr[-1]), np.interp(f, fr, r.real) + 1j * np.interp(f, fr, r.imag), 1.0)
+
+
 def evaluate(m, p):
+    c = _corr(np.asarray(m.f))
+    if c is not None:   # 3D-corrected input impedance; loudness transfer stays 1D
+        import bellbox_axi as AX
+        z1 = _evaluate1d(m, p)
+        z = AX.full_Z(p, np.asarray(m.f), AX.section_Z1(p, np.asarray(m.f)) * c)
+        return z, z1[1]
+    return _evaluate1d(m, p)
+
+
+def _evaluate1d(m, p):
     w = m.w; T, a = bore(w, p["mouth_mm"], p["tune_L_mm"]); Rb = p["box_d_mm"] * 5e-4
     one, zero = np.ones_like(w, dtype=complex), np.zeros_like(w, dtype=complex)
     mass = np.array([[one, 1j * w * A.RHO * 0.6 * a * (1 - a / Rb) / (np.pi * a * a)], [zero, one]])

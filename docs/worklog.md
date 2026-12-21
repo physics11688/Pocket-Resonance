@@ -4,6 +4,14 @@
 
 
 
+## 2026-12-21 — Claude A案を3D補正で再調整（bb150c、計算、実測なし）
+
+再現：`cd sim && DF=2 MESH_MM=2 python3 bellbox_axi.py bb150h.json` を実行すると results/bellbox_axi_corr_bb150h.npz（3D/1D断面比）ができる。続けて `BB_CORR=bellbox_axi_corr_bb150h.npz FCMAX=3000 FREE=r1,r2,r3,r4,r5,tune_L_mm,mouth_mm,vent_d_mm,muff_cc,out_L_mm ITERS=2 W_VOL=0 python3 bellbox_opt.py <out> bb150h.json`、検証は `python3 bellbox_axi.py bb150c.json`。
+
+- bellbox.evaluate に3D補正（BB_CORR）を追加。ベル口〜箱の断面インピーダンスの3D/1D比を、参照設計で1回求めて掛ける一次補正。補正後の1D計算は3Dの結果を再現する（1.01 dB）。
+- 再調整した bb150c：メッシュ比抵抗はρc比0.42/0.30/0.31/0.68/4.0（約170/120/130/280/1650 rayl）、消音室1が339 cc、管長+7.6 mm。
+- 全体を3Dで解き直した結果、トランペットとの重み付き|Z|差は 1.01→0.68 dB（150〜1450 Hz）、第2〜8共鳴は±5 cent以内（2 Hz刻み）。抵抗1.020倍、音量−36.9 dB（1D）。
+
 ## 2026-12-21 — Claude A案の3D確認・外形・試作手順（計算、実測なし）
 
 再現：`cd sim && DF=2 MESH_MM=2 python3 bellbox_axi.py bb150h.json`（MESH_MM=1.2でも同じ値）、`python3 pack_bellbox.py bb150h.json`。手順書は docs/plan-a-test.md。
