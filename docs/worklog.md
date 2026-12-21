@@ -4,6 +4,12 @@
 
 
 
+## 2026-12-21 — ChatGPT R25 閉止枝とソの相互レビュー（1D計算、実測なし）
+
+sim/review、Linux fork、OPENBLAS_NUM_THREADS=1。pythonでr25.py、r25_g.py、r25_check.py、r25_noise.py、r25_layout.py、r25_validate.py、r25c.py、r25c_noise.py。第7は評価外。R24Fの閉止枝28案でハイC旧失敗3条件を全て安定させたのは6案、いずれも上ずり。径×長mm A 3.2×100、B 3.6×104。旧追加高圧4条件でF 3/4→A/B 4/4。新規3125/3625 Pa × .863/.869でF/A/B全て2/4。通常2275/3375 Pa × .781/.811/.851で±30 centはF 32/36、A/B 33/36、第6安定中央値310→410/450 ms。事後C 3.2×92は高圧3/4だが+51〜53 cent、失敗+149、通常第8は6→4/6。ソ保持全4/4。seed25181、閉止枝接合損失無視、MP込みDC最大1.031、主管摩擦10%増でも1.05超0/500、放射推定最悪A/B/C −36.10/−36.11/−36.00 dB(A)対基準64組。部分配置A 153×156×101、B 153×156×105 mm。実機未確認。
+
+Claude C26ログの照会に対し2125/3325 Pa × .75/.77/.792/.817/.849、1.6秒末尾。R16Eのソは自然倍音比+10.7〜27.0 cent、同一条件の基準モデル比平均−32.8 cent（10組）。R24F −37.3（10）、C22 −7.2（安定9）。Claudeの低い傾向を確認。基準モデルも自然倍音比+39〜67 cent。実機校正要。R25採用保留。次は第6の遅延と第8上ずりを同時に制約し、唇比.869以上で再検証。
+
 ## 2026-12-21 — Claude ベル代替の吸音部品（微細孔板・メッシュ）とR16E相互レビュー（1D計算、実測なし）
 
 再現：`cd sim && python3 mpp_scan.py c22.json`、`python3 mpp_target.py c22.json`、`MESH=1 XS="0.3,0.5,0.65,0.8,0.9" python3 mpp_target.py c22.json`、`MODE=curve ITERS=6 python3 peak_match.py c26_start.json <out> 30`、`python3 review_v2.py pm_c26.json c26_start.json`、`python3 review_v2.py gpt_R16E.json c22.json`。オーナー方針（第7倍音シ♭5は参考扱い）に従い、不足数は第7を除いて数える。
