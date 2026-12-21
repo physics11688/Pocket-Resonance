@@ -4,6 +4,12 @@
 
 
 
+## 2026-12-21 — ChatGPT R42 Claudeの入力Zレビュー追試（計算のみ）
+
+cd sim/review && OPENBLAS_NUM_THREADS=1 python3 r42.py 。zcompare.py直接実行は手元の依存v02_bore.json不足。R14のresponseとlip_sim.impedanceの基準管から独立に同じ重み・周波数で計算。150以上1450 Hz未満1 Hz刻み、共鳴は0.25 Hz格子で対数振幅の放物線補間。印刷側+2.5 cent一律補正は仮定、3D実解析ではない。第7は参考。
+
+補正あり重み付き|Z|差R37D 3.880、R40Q 3.919、R40P 3.863 dBでClaudeと丸め一致。R41C 3.791 dB、2/3/4/5/6/8次ピーク差 +2.2/−34.3/−4.3/−17.8/+6.0/−9.5 cent。補正なし3.972 dB、3次−36.8、5次−20.3。R41の自然倍音基準の発音とトランペット基準の受動共鳴は別。R41Cのトランペット相当の吹奏感は未確認。Claude bb150c 0.66 dBは先方報告のみ。次は入力Zの振幅・位相、ピーク差を一次指標とし唇モデルで交差確認。抵抗・静音・実測の合格判定なし。
+
 ## 2026-12-21 — ChatGPT R41 第4倍音とスラー（計算、実測なし）
 
 Linuxで cd sim/review && export OPENBLAS_NUM_THREADS=1 の後 python3 で r41.py、r41_check.py、r41_noise.py、r41_holdout.py、r41_all.py の順。R40Q主管14点の半径を個別±0.20 mm探索後3案。比較候補CはQから main[13,8,6,10] の半径を順に +0.28,−0.22,+0.18,+0.10 mm変更（r41_shapes.py）。R40と同じ1自由度モデル・判定。Aは独立5→4弱圧平均178 ms、Bは3次復帰580 msで保留。
