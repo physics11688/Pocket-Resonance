@@ -96,6 +96,8 @@ def feel_many(designs, pool, glide=True):
 
 
 def perturb(d, rng):
+    if d.get("model") == "trumpet_ref":   # no geometry to perturb
+        return copy.deepcopy(d)
     if d.get("model") == "bellbox":   # same print tolerances; screen resistance +-10 % (1 sigma)
         d = copy.deepcopy(d); off = rng.uniform(-0.1, 0.1); p = d["bb"]
         for k in list(p):

@@ -113,6 +113,9 @@ if __name__ == "__main__":
 def load(fname):
     """(evaluate(m) -> (Z, |Uout/Uin|), dc(q) -> Pa) for any C04/C06/C07 result file."""
     r = json.load(open(os.path.join(HERE, "results", fname)))
+    if r.get("model") == "trumpet_ref":   # the reference trumpet itself (metric ceiling under the same warps)
+        _c = os.getcwd(); os.chdir(os.path.join(HERE, "review")); import resistance_check as RC; os.chdir(_c)
+        return (lambda m: (m.zt, m.gt)), (lambda q: RC.trumpet(q))
     if r.get("model") == "bellbox":   # plan A: small bell into an absorbing box (bellbox.py)
         import bellbox
         return bellbox.load(r)
