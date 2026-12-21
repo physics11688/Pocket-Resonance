@@ -59,12 +59,17 @@ def copies(d):
     return [dict(d, _warp_cents=w) for w in WARPS] + [dict(FR.perturb(d, rng), _warp_cents=MC_WARP) for _ in range(N_MC)]
 
 
+# PITCH_W: per-note weight on the pitch term (owner 2026-12-21 via ChatGPT log:
+# the 7th partial Bb5 is reference only -> "1,1,1,1,1,0,1" with W_NOTE "...,0,...")
+PITCH_W = [float(x) for x in os.environ.get("PITCH_W", "1,1,1,1,1,1,1").split(",")]
+
+
 def score2(ms):
     nom = ms[0]; T2 = FR.TRUMPET2
     def one(m):
         v = (m["capN2"] + m["capN4"]) / 1000
         v += W_ON * sum(w * max(0, t - s) for w, t, s in zip(W_NOTE, T2["sound100"], m["sound100"]))
-        v += W_PITCH * sum(PITCH_SILENT if c is None else max(0, abs(c) - PTOL) / 10 for c in m["cents"])
+        v += W_PITCH * sum(pw * (PITCH_SILENT if c is None else max(0, abs(c) - PTOL) / 10) for pw, c in zip(PITCH_W, m["cents"]))
         return v
     s = np.mean([one(m) for m in ms if not m.get("_static_only")])
     if ROBUST_STATIC:   # every copy (print tolerance) must meet the static limits
