@@ -96,6 +96,19 @@ def feel_many(designs, pool, glide=True):
 
 
 def perturb(d, rng):
+    if d.get("model") == "bellbox":   # same print tolerances; screen resistance +-10 % (1 sigma)
+        d = copy.deepcopy(d); off = rng.uniform(-0.1, 0.1); p = d["bb"]
+        for k in list(p):
+            if k.endswith("_d_mm") or k == "mouth_mm":
+                p[k] += off + rng.normal(0, 0.05)
+            elif k.endswith("_L_mm") and k != "tune_L_mm":
+                p[k] += rng.normal(0, 0.5)
+            elif k.endswith("_cc"):
+                p[k] *= 1 + rng.normal(0, 0.01)
+            elif k[0] == "r" and k[1:].isdigit():
+                p[k] *= 1 + rng.normal(0, 0.1)
+        p["tune_L_mm"] = p.get("tune_L_mm", 0.0) + rng.normal(0, 0.5)
+        return d
     d = copy.deepcopy(d); off = rng.uniform(-0.1, 0.1)
     main = np.array(d["main"], float)
     main[:-1] += (off + rng.normal(0, 0.05, len(main) - 1)) / 2   # radii (mm): half the diameter error

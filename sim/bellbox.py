@@ -1,0 +1,77 @@
+"""Plan A (owner 2026-12-21: 「Aでやってみて」): keep a real trumpet bore with a
+SMALL bell (Bessel bell cut at mouth diameter mouth_mm, default 80 mm) and let
+the mouth open into a WIDE closed box instead of free air.  The box holds an
+absorber of N parallel resistive screens (woven mesh, no foam) in front of a
+rigid back wall; the breath leaves through a vent near the mouth plane
+(vent tube -> muffler chamber -> outlet tube), so no flow passes the screens.
+Why (bell_think.py): a bell cut at 80 mm opening into a 3x wider anechoic duct
+reproduces the trumpet's resonances (<= 2 cents, Q within ~10 %).
+Model: 1D plane waves (the box is wider than the first cross-mode cut-on,
+~1.84 c / (pi D) = 850 Hz for D = 240 mm, so 3D is needed later), screens as
+series resistances r_i * rho c / S_box, mouth end mass 0.6 a (1 - a/R_box).
+Computed only.  Design dict: {"model": "bellbox", "bb": {...}}."""
+import os, sys, json
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import acoustics as A
+import bell_think as BT
+import opt_c08_lowres as C8
+
+DEFAULT = dict(mouth_mm=80.0, box_d_mm=240.0, box_L_mm=300.0,
+               r1=0.3, r2=0.5, r3=0.8, r4=1.2, r5=2.0,          # screen resistances / (rho c / S_box), front -> back
+               vent_d_mm=25.0, vent_L_mm=60.0, muff_cc=300.0, conn_d_mm=20.0, conn_L_mm=80.0, muff2_cc=300.0,
+               out_d_mm=20.0, out_L_mm=100.0, tune_L_mm=0.0)
+NS = 5
+
+
+def bore(w, mouth_mm, tune_L_mm=0.0):
+    """trumpet bore (acoustics.trumpet) with the 0.62 m cylinder changed by
+    tune_L_mm and the Bessel bell cut at mouth_mm."""
+    mats = [A.mouthpiece(w), A.cone(w, 4.6e-3, 5.85e-3, 0.24), A.cyl(w, 5.85e-3, 0.62 + tune_L_mm * 1e-3)]
+    Lb, r0, r1, eps = 0.47, 5.85e-3, 61e-3, 0.75
+    x0 = Lb / ((r1 / r0) ** (1 / eps) - 1); B = r1 * x0 ** eps; xs = np.linspace(0, Lb, 301); a = r0
+    for i in range(300):
+        xm = .5 * (xs[i] + xs[i + 1]); an = B / (x0 + Lb - xm) ** eps
+        if an > mouth_mm * 5e-4: break
+        a = an; mats.append(A.cyl(w, a, Lb / 300))
+    return A.chain(mats), a
+
+
+def absorber_Y(w, p):
+    Rb = p["box_d_mm"] * 5e-4; S = np.pi * Rb * Rb; L = p["box_L_mm"] * 1e-3
+    mats = []
+    for i in range(NS):          # screens equally spaced, first at L/(NS+1)... last before the wall
+        mats += [A.cyl(w, Rb, L / (NS + 1)), A.series_R(p[f"r{i+1}"] * A.RHO * A.C / S)]
+    mats += [A.cyl(w, Rb, L / (NS + 1))]
+    T = A.chain(mats)
+    return T[1, 0] / T[0, 0]     # closed back wall
+
+
+def vent_chain(w, p):
+    return A.chain([C8.tube(w, p["vent_d_mm"], p["vent_L_mm"]), C8.E.chamber(w, p["muff_cc"], 40.0),
+                    C8.tube(w, p["conn_d_mm"], p["conn_L_mm"]), C8.E.chamber(w, p["muff2_cc"], 40.0),
+                    C8.tube(w, p["out_d_mm"], p["out_L_mm"])])
+
+
+def evaluate(m, p):
+    w = m.w; T, a = bore(w, p["mouth_mm"], p["tune_L_mm"]); Rb = p["box_d_mm"] * 5e-4
+    one, zero = np.ones_like(w, dtype=complex), np.zeros_like(w, dtype=complex)
+    mass = np.array([[one, 1j * w * A.RHO * 0.6 * a * (1 - a / Rb) / (np.pi * a * a)], [zero, one]])
+    shunt = np.array([[one, zero], [absorber_Y(w, p), one]])
+    a_exit = 1.6 * p["out_d_mm"] * 5e-4
+    full = A.chain([T, mass, shunt, vent_chain(w, p), A.cyl(w, a_exit, .6 * a_exit)])
+    z, u = A.zin_and_uout(full, A.z_rad(w, a_exit))
+    return z, abs(u * z)
+
+
+def dc_vent(p, q):
+    def drop(d, l):
+        s = np.pi * (d * .0005) ** 2; v = q / s; re = A.RHO * v * d * .001 / A.ETA
+        return (C8.O._darcy(re, 0.) * (l + .75 * d) / d + (C8.K_IN + C8.K_OUT)) * A.RHO * v * v / 2
+    return drop(p["vent_d_mm"], p["vent_L_mm"]) + drop(p["conn_d_mm"], p["conn_L_mm"]) + drop(p["out_d_mm"], p["out_L_mm"])
+
+
+def load(r):
+    p = dict(DEFAULT); p.update(r.get("bb", {}))
+    _c = os.getcwd(); os.chdir(os.path.join(HERE, "review")); import resistance_check as RC; os.chdir(_c)
+    return (lambda m: evaluate(m, p)), (lambda q: RC.trumpet(q) + dc_vent(p, q))

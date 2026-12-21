@@ -113,6 +113,9 @@ if __name__ == "__main__":
 def load(fname):
     """(evaluate(m) -> (Z, |Uout/Uin|), dc(q) -> Pa) for any C04/C06/C07 result file."""
     r = json.load(open(os.path.join(HERE, "results", fname)))
+    if r.get("model") == "bellbox":   # plan A: small bell into an absorbing box (bellbox.py)
+        import bellbox
+        return bellbox.load(r)
     p = np.array(r["main"]); t = np.array(list(r["termination"].values()))
     if r.get("model") == "c08":
         import opt_c08_lowres as C8
