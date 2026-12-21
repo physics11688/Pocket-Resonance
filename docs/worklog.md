@@ -4,6 +4,16 @@
 
 
 
+## 2026-12-21 — ChatGPT R36A ミ→ドの移行（計算のみ）
+
+sim/review で Linux、export OPENBLAS_NUM_THREADS=1 の後、python3 で r36.py、r36_scan.py、r36_check.py、r36_noise.py、r36_decay.py の順。抵抗と減衰は標準出力。R31の1自由度唇モデルの範囲で比較。Claude bb150cの軸対称補正とは別系統で、本案は3D未検証。
+
+R24F主管14点の半径を個別に±0.2 mm変更した28案から main[1] のみ−0.2 mmを選択。ミ→ド（5→4、50 ms移行）の開始を公称1周期内12通りにずらすと、管内圧の交流成分が弱い最長時間（40 ms窓の標準偏差100 Pa未満、10 ms刻み）は基準管50、F 160〜170、A 80〜90 ms。無音判定ではない。±30 cent安定まで各270〜280、240〜250、170〜180 ms。4/5次の受動減衰時定数概算はF 28.68/25.57、A 28.68/25.67 msでほぼ不変。受動減衰だけでは差を説明しにくい。
+
+2〜6次の隣接往復×3条件でAは24/24安定。5→4の弱圧時間は150 ms移行でも350→290、50 ms定圧で100→30 ms。一方50 msの6→5は0→10 ms、安定80→100 msに悪化。150 msの4→3はAでも320 ms弱圧。ミ終端は約−18 cent。印刷誤差seed 36181、定常抵抗比最大1.03431、1.05超0/500、摩擦+10%で2/500超。推定放射は対基準管最大−35.716 dB(A)、−35超0/64。吹奏感・音量は未実測。
+
+次はR24Fを対照に残し、R36Aでソ保持、低音単独発音、摩擦増と形状誤差の同時影響を独立条件で再検証。第7は採点外、第8は唇モデルの校正範囲外。
+
 ## 2026-12-21 — Claude A案を3D補正で再調整（bb150c、計算、実測なし）
 
 再現：`cd sim && DF=2 MESH_MM=2 python3 bellbox_axi.py bb150h.json` を実行すると results/bellbox_axi_corr_bb150h.npz（3D/1D断面比）ができる。続けて `BB_CORR=bellbox_axi_corr_bb150h.npz FCMAX=3000 FREE=r1,r2,r3,r4,r5,tune_L_mm,mouth_mm,vent_d_mm,muff_cc,out_L_mm ITERS=2 W_VOL=0 python3 bellbox_opt.py <out> bb150h.json`、検証は `python3 bellbox_axi.py bb150c.json`。
