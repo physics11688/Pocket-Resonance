@@ -31,7 +31,36 @@ def plan(p, Rc):
                 core_needed_mm=round(H_core), end_layer_mm=round(extra, 1), envelope_cc=round(np.pi * ((D_out + 2 * WALL) / 2) ** 2 * H * 1e-3))
 
 
+def plan2(p, Rc_in):
+    """Two-layer helix: the narrow first part of the bore on an inner coil, the wide rest on an outer coil
+    around it (same height); core inside the inner coil as in plan()."""
+    L = p["L_mm"]; xs = np.linspace(0, L, tv.NA); ids = np.array([2 * p[f"a{i}"] for i in range(tv.NA)])
+    s = np.linspace(0, L, 400); od = np.interp(s, xs, ids) + 2 * WALL
+    best = None
+    for f in np.linspace(0.2, 0.8, 61):
+        k = int(f * 399); od_in = od[:k + 1].max(); od_out = od[k:].max()
+        Rc_out = Rc_in + (od_in + od_out) / 2 + 1.0
+        H_in = f * L / (2 * np.pi * Rc_in) * (od_in + 1.0) + od_in
+        H_out = (1 - f) * L / (2 * np.pi * Rc_out) * (od_out + 1.0) + od_out
+        Hc = max(H_in, H_out)
+        if best is None or Hc < best[0]: best = (Hc, f, od_in, od_out, Rc_out)
+    Hc, f, od_in, od_out, Rc_out = best
+    D_out = 2 * Rc_out + od_out; D_core = 2 * Rc_in - od_in - 2 * WALL; core_A = np.pi * (D_core / 2) ** 2
+    vol = (np.pi * (p["box_d_mm"] / 2) ** 2 * p["box_L_mm"] + p["muff_cc"] * 1e3 + p["muff2_cc"] * 1e3
+           + sum(np.pi * (p[d] / 2 + WALL) ** 2 * p[l] for d, l in (("vent_d_mm", "vent_L_mm"), ("conn_d_mm", "conn_L_mm"), ("out_d_mm", "out_L_mm"))))
+    br_od = p["b0d"] + 2 * WALL; need = vol * 1.15 + br_od ** 2 * p["b0L"] * 1.15
+    extra = max(0.0, need - core_A * Hc) / (np.pi * (D_out / 2) ** 2); H = Hc + extra + 3 * WALL
+    id_in = od_in - 2 * WALL
+    return dict(layout="2-layer", Rc_in_mm=Rc_in, Rc_out_mm=round(Rc_out, 1), split=round(f, 2), bend_R_over_d_inner=round(Rc_in / id_in, 2),
+                outer_d_mm=round(D_out + 2 * WALL), height_mm=round(H), core_d_mm=round(D_core), end_layer_mm=round(extra, 1),
+                envelope_cc=round(np.pi * ((D_out + 2 * WALL) / 2) ** 2 * H * 1e-3))
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--two":
+        p = json.load(open(os.path.join(HERE, "results", sys.argv[2])))["tv"]
+        for r in [float(x) for x in sys.argv[3:]] or [18.0, 22.0, 26.0]: print(plan2(p, r))
+        sys.exit()
     name = sys.argv[1]; p = json.load(open(os.path.join(HERE, "results", name)))["tv"]
     Rcs = [float(x) for x in sys.argv[2:]] or [25.0, 30.0, 38.0]
     res = [plan(p, r) for r in Rcs]
