@@ -1,5 +1,5 @@
 {
- "design": "tv_q1_es.json",
+ "design": "tv_q3_es.json",
  "status": "geometry estimate only (not CAD); tight bends not in the 1D acoustics",
  "options": [
   {
@@ -8,11 +8,11 @@
    "tube_id_max_mm": 15.0,
    "turns": 7.7,
    "outer_d_mm": 65,
-   "height_mm": 201,
+   "height_mm": 202,
    "core_d_mm": 23,
-   "core_needed_mm": 398,
-   "end_layer_mm": 32.2,
-   "envelope_cc": 665
+   "core_needed_mm": 409,
+   "end_layer_mm": 33.7,
+   "envelope_cc": 671
   },
   {
    "Rc_mm": 26.0,
@@ -20,11 +20,11 @@
    "tube_id_max_mm": 15.0,
    "turns": 6.5,
    "outer_d_mm": 73,
-   "height_mm": 161,
+   "height_mm": 162,
    "core_d_mm": 31,
-   "core_needed_mm": 219,
-   "end_layer_mm": 15.2,
-   "envelope_cc": 674
+   "core_needed_mm": 225,
+   "end_layer_mm": 16.4,
+   "envelope_cc": 680
   },
   {
    "Rc_mm": 30.0,
@@ -32,11 +32,11 @@
    "tube_id_max_mm": 15.0,
    "turns": 5.6,
    "outer_d_mm": 81,
-   "height_mm": 133,
+   "height_mm": 134,
    "core_d_mm": 39,
-   "core_needed_mm": 138,
-   "end_layer_mm": 3.3,
-   "envelope_cc": 684
+   "core_needed_mm": 142,
+   "end_layer_mm": 4.3,
+   "envelope_cc": 689
   }
  ]
 }
