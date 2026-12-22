@@ -1,0 +1,30 @@
+{
+ "design": "tvT5.json",
+ "status": "geometry estimate only (not CAD); tight bends not in the 1D acoustics",
+ "options": [
+  {
+   "Rc_mm": 25.0,
+   "bend_R_over_d": 1.47,
+   "tube_id_max_mm": 17.0,
+   "turns": 6.8,
+   "outer_d_mm": 73,
+   "height_mm": 179,
+   "core_d_mm": 27,
+   "core_needed_mm": 246,
+   "end_layer_mm": 12.6,
+   "envelope_cc": 748
+  },
+  {
+   "Rc_mm": 30.0,
+   "bend_R_over_d": 1.77,
+   "tube_id_max_mm": 17.0,
+   "turns": 5.6,
+   "outer_d_mm": 83,
+   "height_mm": 143,
+   "core_d_mm": 37,
+   "core_needed_mm": 131,
+   "end_layer_mm": 0.0,
+   "envelope_cc": 771
+  }
+ ]
+}

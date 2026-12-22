@@ -1,0 +1,62 @@
+"""Plan T layout sketch (geometry estimate only, not CAD): the main bore of a
+tv.py design wound as a single-layer helix around a hollow core; the core holds
+the end cavity, the side branch (wound as a small inner helix), the vent tubes
+and the two muffler chambers.  Tube wall WALL mm.  Bend ratio = helix centre
+radius / tube inner diameter (R/d); the acoustics of tight bends is NOT in the
+1D model (ChatGPT R44: +2.7..3.5 cent at 70 mm coil radius), so R/d < 2 needs
+the 3D check.  Usage: python3 pack_tv.py tvT5.json [Rc_mm ...]"""
+import os, sys, json
+import numpy as np
+import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import tv
+WALL = 1.5
+
+
+def plan(p, Rc):
+    L = p["L_mm"]; xs = np.linspace(0, L, tv.NA); ids = np.array([2 * p[f"a{i}"] for i in range(tv.NA)])
+    od_max = ids.max() + 2 * WALL
+    turns = L / (2 * np.pi * Rc); pitch = od_max + 1.0; H_coil = turns * pitch + od_max
+    D_out = 2 * Rc + od_max; D_core = 2 * Rc - od_max - 2 * WALL           # free core diameter inside the coil
+    core_A = np.pi * (D_core / 2) ** 2
+    # core contents, stacked: end cavity + vent + muffler 1 + conn + muffler 2 + outlet (outlet runs along the core)
+    vol = (np.pi * (p["box_d_mm"] / 2) ** 2 * p["box_L_mm"] + p["muff_cc"] * 1e3 + p["muff2_cc"] * 1e3
+           + sum(np.pi * (p[d] / 2 + WALL) ** 2 * p[l] for d, l in (("vent_d_mm", "vent_L_mm"), ("conn_d_mm", "conn_L_mm"), ("out_d_mm", "out_L_mm"))))
+    br_od = p["b0d"] + 2 * WALL; br_vol = br_od ** 2 * p["b0L"] * 1.15
+    need = vol * 1.15 + br_vol; cap = core_A * H_coil          # what does not fit in the core goes to a full-diameter end layer
+    H_core = need / max(core_A, 1.0); extra = max(0.0, need - cap) / (np.pi * (D_out / 2) ** 2)
+    H = H_coil + extra + 3 * WALL
+    return dict(Rc_mm=Rc, bend_R_over_d=round(Rc / ids.max(), 2), tube_id_max_mm=round(float(ids.max()), 1), turns=round(turns, 1),
+                outer_d_mm=round(D_out + 2 * WALL), height_mm=round(H), core_d_mm=round(D_core),
+                core_needed_mm=round(H_core), end_layer_mm=round(extra, 1), envelope_cc=round(np.pi * ((D_out + 2 * WALL) / 2) ** 2 * H * 1e-3))
+
+
+if __name__ == "__main__":
+    name = sys.argv[1]; p = json.load(open(os.path.join(HERE, "results", name)))["tv"]
+    Rcs = [float(x) for x in sys.argv[2:]] or [25.0, 30.0, 38.0]
+    res = [plan(p, r) for r in Rcs]
+    for r in res: print(r)
+    fig, axs = plt.subplots(1, len(res), figsize=(4.2 * len(res), 4.6))
+    ids = np.array([2 * p[f"a{i}"] for i in range(tv.NA)]); xs = np.linspace(0, p["L_mm"], tv.NA)
+    for ax, r in zip(np.atleast_1d(axs), res):
+        Rc = r["Rc_mm"]; H = r["height_mm"]; Ro = r["outer_d_mm"] / 2
+        ax.add_patch(plt.Rectangle((-Ro, 0), 2 * Ro, H, fill=False, lw=1.5, ls="--"))
+        # helix cross-sections on both sides, tube size following the bore profile
+        n = int(np.ceil(r["turns"] * 2)); s = np.linspace(0, p["L_mm"], n)
+        od = np.interp(s, xs, ids) + 2 * WALL; pitch = (ids.max() + 2 * WALL + 1.0) / 2
+        for k in range(n):
+            x = Rc if k % 2 == 0 else -Rc; y = H - WALL - od.max() / 2 - k * pitch
+            ax.add_patch(plt.Circle((x, y), od[k] / 2, fill=False, color="#8a6d10", lw=1))
+            ax.add_patch(plt.Circle((x, y), od[k] / 2 - WALL, color="#c9a227", alpha=.6))
+        cr = r["core_d_mm"] / 2; hc = min(r["core_needed_mm"], H - 2 * WALL)
+        ax.add_patch(plt.Rectangle((-cr, WALL), 2 * cr, hc, color="#7fa7c9", alpha=.35, label="core: cavity, branch, mufflers"))
+        ax.add_patch(plt.Rectangle((-6, H), 12, 18, color="gray", alpha=.5))
+        ax.text(0, H + 21, "mouthpiece", ha="center", fontsize=7)
+        ax.set_aspect("equal"); ax.set_xlim(-Ro - 15, Ro + 15); ax.set_ylim(-10, H + 35)
+        ax.set_title(f"coil R {Rc:.0f} mm (R/d {r['bend_R_over_d']})\n~{r['outer_d_mm']} x {r['height_mm']} mm, {r['envelope_cc']} cc", fontsize=9)
+        ax.set_xlabel("mm")
+    np.atleast_1d(axs)[0].legend(loc="lower left", fontsize=7)
+    fig.suptitle(f"Plan T {name}: main bore {p['L_mm']:.0f} mm wound as a helix (side section, sketch only)", fontsize=10)
+    fig.tight_layout(); fig.savefig(os.path.join(HERE, "..", "figures", "pack_tv.png"), dpi=150)
+    json.dump(dict(design=name, status="geometry estimate only (not CAD); tight bends not in the 1D acoustics", options=res),
+              open(os.path.join(HERE, "results", "pack_tv.json"), "w"), indent=1)
