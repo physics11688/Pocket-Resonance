@@ -31,6 +31,25 @@ def plan(p, Rc):
                 core_needed_mm=round(H_core), end_layer_mm=round(extra, 1), envelope_cc=round(np.pi * ((D_out + 2 * WALL) / 2) ** 2 * H * 1e-3))
 
 
+def plan_bundle(p, Ls):
+    """Trova-like bundle: the main bore cut into straight runs of length Ls joined by U-bends
+    (bend centre radius = OD/2 + 0.5 mm, i.e. tight 180-degree returns), hex-packed side by side; the
+    cavity, branch and muffler chambers are added as extra cross-section over the same height."""
+    L = p["L_mm"]; xs = np.linspace(0, L, tv.NA); ids = np.array([2 * p[f"a{i}"] for i in range(tv.NA)])
+    n = int(np.ceil(L / Ls)); s = (np.arange(n) + 0.5) * L / n
+    od = np.interp(s, xs, ids) + 2 * WALL
+    A_tubes = np.sum((od + 0.6) ** 2) * 0.866                      # hex packing of the runs
+    H = L / n + od.max()                                             # straight run + U-bend allowance
+    vol = (np.pi * (p["box_d_mm"] / 2) ** 2 * p["box_L_mm"] + p["muff_cc"] * 1e3 + p["muff2_cc"] * 1e3
+           + sum(np.pi * (p[d] / 2 + WALL) ** 2 * p[l] for d, l in (("vent_d_mm", "vent_L_mm"), ("conn_d_mm", "conn_L_mm"), ("out_d_mm", "out_L_mm"))))
+    br_od = p["b0d"] + 2 * WALL; need = vol * 1.2 + br_od ** 2 * p["b0L"] * 1.15
+    A = A_tubes * 1.1 + need / H                                     # 10% for walls/fill between runs
+    side = np.sqrt(A)
+    return dict(layout="bundle", run_mm=round(L / n), runs=n, bend_R_over_d=round((od.max() / 2 + 0.5) / ids.max(), 2),
+                height_mm=round(H + 2 * WALL), cross_section_mm=f"{side:.0f}x{side:.0f}",
+                envelope_cc=round(A * (H + 2 * WALL) * 1e-3))
+
+
 def plan2(p, Rc_in):
     """Two-layer helix: the narrow first part of the bore on an inner coil, the wide rest on an outer coil
     around it (same height); core inside the inner coil as in plan()."""
@@ -57,6 +76,10 @@ def plan2(p, Rc_in):
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "--bundle":
+        p = json.load(open(os.path.join(HERE, "results", sys.argv[2])))["tv"]
+        for r in [float(x) for x in sys.argv[3:]] or [120.0, 160.0, 220.0]: print(plan_bundle(p, r))
+        sys.exit()
     if sys.argv[1] == "--two":
         p = json.load(open(os.path.join(HERE, "results", sys.argv[2])))["tv"]
         for r in [float(x) for x in sys.argv[3:]] or [18.0, 22.0, 26.0]: print(plan2(p, r))
