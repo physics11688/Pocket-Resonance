@@ -1,42 +1,42 @@
 {
- "design": "tv_q3_es.json",
+ "design": "tv_q4_es.json",
  "status": "geometry estimate only (not CAD); tight bends not in the 1D acoustics",
  "options": [
   {
    "Rc_mm": 22.0,
-   "bend_R_over_d": 1.47,
-   "tube_id_max_mm": 15.0,
+   "bend_R_over_d": 1.48,
+   "tube_id_max_mm": 14.9,
    "turns": 7.7,
    "outer_d_mm": 65,
-   "height_mm": 202,
+   "height_mm": 200,
    "core_d_mm": 23,
-   "core_needed_mm": 409,
-   "end_layer_mm": 33.7,
-   "envelope_cc": 671
+   "core_needed_mm": 398,
+   "end_layer_mm": 32.8,
+   "envelope_cc": 661
   },
   {
    "Rc_mm": 26.0,
-   "bend_R_over_d": 1.73,
-   "tube_id_max_mm": 15.0,
+   "bend_R_over_d": 1.75,
+   "tube_id_max_mm": 14.9,
    "turns": 6.5,
    "outer_d_mm": 73,
-   "height_mm": 162,
+   "height_mm": 161,
    "core_d_mm": 31,
-   "core_needed_mm": 225,
-   "end_layer_mm": 16.4,
-   "envelope_cc": 680
+   "core_needed_mm": 220,
+   "end_layer_mm": 15.7,
+   "envelope_cc": 670
   },
   {
    "Rc_mm": 30.0,
-   "bend_R_over_d": 2.0,
-   "tube_id_max_mm": 15.0,
+   "bend_R_over_d": 2.02,
+   "tube_id_max_mm": 14.9,
    "turns": 5.6,
    "outer_d_mm": 81,
-   "height_mm": 134,
+   "height_mm": 132,
    "core_d_mm": 39,
-   "core_needed_mm": 142,
-   "end_layer_mm": 4.3,
-   "envelope_cc": 689
+   "core_needed_mm": 139,
+   "end_layer_mm": 3.7,
+   "envelope_cc": 680
   }
  ]
 }
