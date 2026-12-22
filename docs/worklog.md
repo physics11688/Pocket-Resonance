@@ -4,6 +4,31 @@
 
 
 
+## 2026-12-22 — Claude A案 bb150i：唇モデルでもトランペット並み、評価の過敏さを確認（計算、実測なし）
+
+オーナー指示「C」（唇モデルでトランペットと並べて確認）。再現：`cd sim && BB_CORR=bellbox_axi_corr_bb150d.npz python3 review_v2.py bb150d.json`、`python3 lip_sens.py`、`BB_CORR=... BANDS=1 python3 root_cause_band.py bb150d.json`、`BB_CORR=bellbox_axi_corr_bb150d.npz python3 lip_magphase.py bb150f.json`、`python3 lip_phase_noise.py`。最終案は `BB_CORR=bellbox_axi_corr_bb150d.npz WARP_C=2.5 W_CENT=0.3 W_PK=0.5 W_Q=10 W_PH=1.5 FCMAX=3000 FREE=d1,d2,d3,d4,d5,d6,tune_L_mm ITERS=3 W_VOL=0 python3 bellbox_opt.py <out> bb150f.json`、`BB_CORR=bellbox_axi_corr_bb150d.npz python3 review_v2.py bb150i.json`。
+
+- bb150d（入力Zの差0.43 dB）を唇モデル11条件で評価すると不足44で、ド5 +23 cent、ミ5 +17 cent。
+- 切り分け
+  - トランペット自身のZを±1 dB変えても、ほぼ変化しない（lip_sens）。
+  - 帯域を入れ替えると、原因は220〜600 Hz帯（root_cause_band_bands_bb150d）。その帯域の中では、|Z|ではなく位相が原因（lip_magphase）。
+  - **トランペット自身のZの位相を220〜600 Hzで+2°回すだけで、ド5は+15 cent、+4°なら+36 cent動く**（lip_phase_noise）。共鳴位置の約1 centのずれが、ド5の発音音程で約8倍に拡大される。この唇モデルと指標は、共鳴位置にきわめて敏感。
+- 対策と結果
+  - 1Dの最適化にも、3D曲げの+2.5 centを最初から入れた（WARP_C）。あわせてQ比（W_Q）と、各音の共鳴付近の符号付き位相差（W_PH）を目的に追加した。
+  - 終端の部品だけでは個別の音を動かせないため、リードパイプ2区間と円筒4区間の内径オフセット d1〜d6（±0.25 mm以内）を追加した。最適値は最大0.056 mmで、印刷誤差σと同程度。
+  - bb150iの共鳴付近の位相差は、ソ4 +4.8→+1.3°、ド5 +2.1→+0.5°。
+- **bb150i（11条件、印刷誤差込み）**
+
+| 案 | 第7除外の不足 | 鳴る件数の平均（ド4〜ド6） | 音程の平均（cent、トランペット中央値比） | 抵抗最大 | 音量最悪 |
+|---|---|---|---|---|---|
+| bb150i | 14 | 10.1 / 8.3 / 9.5 / 8.4 / 11.0 / (9.5) / 8.0 | −1 / −1 / +12 / +12 / +2 / (−23) / −5 | 1.040 | −37.0 dB |
+| トランペット自身（同条件） | 18 | 10.0 / 8.2 / 10.0 / 8.8 / 10.1 / (7.8) / 7.2 | 0 / −3 / +6 / +3 / +2 / (+2) / +2 | 1.000 | — |
+
+  発音数はトランペット自身と同等になった。ド5・ミ5は、トランペット自身より約+6〜9 cent高い。
+- 注意
+  - 抵抗は、内径オフセットによる摩擦変化を「主管圧損の60%が r^−4.75 に比例する」という近似で見積もった（仮定）。印刷誤差では、d1〜d6にも直径誤差の半分を入れた。
+  - 必要な内径の調整量は印刷誤差と同程度なので、唇モデル上の数centの差は製作のばらつきの範囲内と考えられる（仮説）。実物では入力Zの実測で合わせ込むのが現実的。
+
 ## 2026-12-21 — Claude A案 bb150d：共鳴の高さもトランペットに合わせた（計算、実測なし）
 
 オーナー指示「a」。再現：`cd sim && BB_CORR=bellbox_axi_corr_bb150c.npz W_PK=0.5 FCMAX=3000 FREE=r1,r2,r3,r4,r5,tune_L_mm,vent_d_mm,muff_cc,out_L_mm ITERS=2 W_VOL=0 python3 bellbox_opt.py <out> bb150c.json`。bellbox_opt.py に、ピーク高さ差（第2〜6・8）の重み W_PK を追加した。検証は `DF=2 MESH_MM=2 python3 bellbox_axi.py bb150d.json`、`BB_CORR=bellbox_axi_corr_bb150d.npz python3 zpartials.py bb150d.json`、印刷誤差64通り（seed 777）→ results/bb150d_static_mc.json。

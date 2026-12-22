@@ -107,6 +107,8 @@ def perturb(d, rng):
                 p[k] += rng.normal(0, 0.5)
             elif k.endswith("_cc"):
                 p[k] *= 1 + rng.normal(0, 0.01)
+            elif k[0] == "d" and k[1:].isdigit():   # bore radius offsets: half the diameter tolerance
+                p[k] += (off + rng.normal(0, 0.05)) / 2
             elif k[0] == "r" and k[1:].isdigit():
                 p[k] *= 1 + rng.normal(0, 0.1)
         p["tune_L_mm"] = p.get("tune_L_mm", 0.0) + rng.normal(0, 0.5)

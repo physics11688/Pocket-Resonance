@@ -27,10 +27,25 @@ DEFAULT = dict(mouth_mm=80.0, box_d_mm=240.0, box_L_mm=300.0,
 NS = 5
 
 
+_DR = {}   # per-call radius offsets (mm) for 6 equal pieces of leadpipe (2) + cylinder (4): keys d1..d6
+
+
+def _pipe(w, tune_L_mm):
+    """leadpipe cone 4.6->5.85 mm (0.24 m) + cylinder 5.85 mm (0.62 m + tune), each
+    split into equal pieces whose radius may be offset by _DR['d1'..'d6'] (mm)."""
+    out = []; Lc = 0.62 + tune_L_mm * 1e-3
+    for i in range(2):
+        a0 = 4.6e-3 + 1.25e-3 * i / 2; a1 = 4.6e-3 + 1.25e-3 * (i + 1) / 2; d = _DR.get(f"d{i+1}", 0.0) * 1e-3
+        out.append(A.cone(w, a0 + d, a1 + d, 0.12, n=6))
+    for i in range(4):
+        out.append(A.cyl(w, 5.85e-3 + _DR.get(f"d{i+3}", 0.0) * 1e-3, Lc / 4))
+    return out
+
+
 def bore(w, mouth_mm, tune_L_mm=0.0):
     """trumpet bore (acoustics.trumpet) with the 0.62 m cylinder changed by
     tune_L_mm and the Bessel bell cut at mouth_mm."""
-    mats = [A.mouthpiece(w), A.cone(w, 4.6e-3, 5.85e-3, 0.24), A.cyl(w, 5.85e-3, 0.62 + tune_L_mm * 1e-3)]
+    mats = [A.mouthpiece(w)] + _pipe(w, tune_L_mm)
     Lb, r0, r1, eps = 0.47, 5.85e-3, 61e-3, 0.75
     x0 = Lb / ((r1 / r0) ** (1 / eps) - 1); B = r1 * x0 ** eps; xs = np.linspace(0, Lb, 301); a = r0
     for i in range(300):
@@ -84,6 +99,7 @@ def _corr(f):
 
 
 def evaluate(m, p):
+    _DR.clear(); _DR.update({k: p[k] for k in ("d1", "d2", "d3", "d4", "d5", "d6") if k in p})
     c = _corr(np.asarray(m.f))
     if c is not None:   # 3D-corrected input impedance; loudness transfer stays 1D
         import bellbox_axi as AX
@@ -94,6 +110,7 @@ def evaluate(m, p):
 
 
 def _evaluate1d(m, p):
+    _DR.clear(); _DR.update({k: p[k] for k in ("d1", "d2", "d3", "d4", "d5", "d6") if k in p})
     w = m.w; T, a = bore(w, p["mouth_mm"], p["tune_L_mm"]); Rb = p["box_d_mm"] * 5e-4
     one, zero = np.ones_like(w, dtype=complex), np.zeros_like(w, dtype=complex)
     mass = np.array([[one, 1j * w * A.RHO * 0.6 * a * (1 - a / Rb) / (np.pi * a * a)], [zero, one]])
@@ -117,4 +134,8 @@ def dc_vent(p, q):
 def load(r):
     p = dict(DEFAULT); p.update(r.get("bb", {}))
     _c = os.getcwd(); os.chdir(os.path.join(HERE, "review")); import resistance_check as RC; os.chdir(_c)
-    return (lambda m: evaluate(m, p)), (lambda q: RC.trumpet(q) + dc_vent(p, q))
+    def dcf(q):
+        # radius offsets: scale the pipe part (~60 % of the trumpet bore drop, assumption) by mean (r/r0)^-4.75
+        fac = np.mean([((5.85 + p.get(f"d{i}", 0.0)) / 5.85) ** -4.75 for i in range(1, 7)])
+        return RC.trumpet(q) * (0.4 + 0.6 * fac) + dc_vent(p, q)
+    return (lambda m: evaluate(m, p)), dcf

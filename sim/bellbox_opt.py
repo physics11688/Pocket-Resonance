@@ -17,7 +17,8 @@ W_PK = float(os.environ.get("W_PK", 0.0))       # per dB rms of peak-height diff
 BOUNDS = dict(mouth_mm=(60, 110), box_d_mm=(120, 260), box_L_mm=(60, 320),
               r1=(.05, 5), r2=(.05, 5), r3=(.05, 5), r4=(.05, 5), r5=(.05, 10),
               vent_d_mm=(6, 30), vent_L_mm=(10, 200), muff_cc=(50, 1500), conn_d_mm=(6, 30), conn_L_mm=(10, 200),
-              muff2_cc=(50, 1500), out_d_mm=(6, 30), out_L_mm=(10, 200), tune_L_mm=(-60, 60))
+              muff2_cc=(50, 1500), out_d_mm=(6, 30), out_L_mm=(10, 200), tune_L_mm=(-60, 60),
+              d1=(-.25, .25), d2=(-.25, .25), d3=(-.25, .25), d4=(-.25, .25), d5=(-.25, .25), d6=(-.25, .25))
 FREE = os.environ.get("FREE")   # comma list: only these are searched, others stay at the start value
 # WARP_C: score the device at the printed/bent +WARP_C cent shift (review_v2 uses +2.5)
 WARP = 2 ** (float(os.environ.get("WARP_C", 0.0)) / 1200); W_CENT = float(os.environ.get("W_CENT", 0.2))
@@ -56,8 +57,10 @@ def metrics(p):
     ev, _ = BB.load(d)
     z = ev(FCM)[0] if True else None
     curve = float(np.sqrt(np.mean((PM.WC * (20 * np.log10(abs(z)) - PM.LZT)) ** 2)))
-    ph = np.degrees(np.angle(z / ZTC)); wb = np.abs(ZTC) * ((PM.FC >= 200) & (PM.FC < 1100))
-    metrics.ph = float(np.sqrt(np.sum(wb * ph ** 2) / np.sum(wb)))   # |Z|-weighted rms phase difference 200-1100 Hz (deg)
+    ph = np.degrees(np.angle(z / ZTC)); sg = []
+    for c in (233.1, 349.6, 466.2, 582.7, 699.3, 932.3):   # partials 2-6, 8: |Z|-weighted SIGNED phase within +-3 %
+        b = (PM.FC > c * .97) & (PM.FC < c * 1.03); wb = np.abs(ZTC[b]); sg.append(float(np.sum(wb * ph[b]) / np.sum(wb)))
+    metrics.sg = np.array(sg); metrics.ph = float(np.sqrt(np.mean(metrics.sg ** 2)))
     zp = BB.evaluate(FPM, p)[0]; pk, hh = PM.peaks(zp, True); metrics.qr = qwidth(zp) / QT
     cents = 1200 * np.log2(pk / PM.PT); metrics.dh = hh - PM.HT
     dc, loud = FR.static(d, "bbopt")
@@ -75,7 +78,7 @@ def J(x):
 if __name__ == "__main__":
     QT = qwidth(Q7.E.Model(PM.F, n=140).zt); ZTC = Q7.E.Model(PM.FC, n=140).zt
     out = sys.argv[1]
-    p0 = dict(BB.DEFAULT); p0.update(FR.load(sys.argv[2])["bb"] if len(sys.argv) > 2 else {})
+    p0 = dict(BB.DEFAULT); p0.update({f"d{i}": 0.0 for i in range(1, 7)}); p0.update(FR.load(sys.argv[2])["bb"] if len(sys.argv) > 2 else {})
     for kv in os.environ.get("SET", "").split(","):   # e.g. SET="box_d_mm=150,box_L_mm=120"
         if kv: k, v = kv.split("="); p0[k] = float(v)
     BASE.update(p0)
@@ -85,7 +88,7 @@ if __name__ == "__main__":
         v = J(x)
         if v < best[0]:
             best[0], best[1] = v, x; c, ce, dc, ld, vol = metrics(to_p(x))
-            print(f"J {v:.3f} ph {metrics.ph:.1f} Qr {np.round(metrics.qr,2)} dh {np.round(metrics.dh[:7],1)} curve {c:.2f} cents {np.round(ce[:7],0)} dc {dc:.3f} loud {ld:.1f} vol {vol:.1f} L", flush=True)
+            print(f"J {v:.3f} ph {np.round(metrics.sg,1)} Qr {np.round(metrics.qr,2)} dh {np.round(metrics.dh[:7],1)} curve {c:.2f} cents {np.round(ce[:7],0)} dc {dc:.3f} loud {ld:.1f} vol {vol:.1f} L", flush=True)
             json.dump(dict(model="bellbox", bb=to_p(x), status="computed: bellbox_opt.py (1D, plan A)"), open(out, "w"), indent=1)
     r = minimize(J, x0, method="Powell", callback=cb, options=dict(maxiter=int(os.environ.get("ITERS", 6)), xtol=1e-2, ftol=1e-3))
     cb(r.x)

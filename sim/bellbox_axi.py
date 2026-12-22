@@ -136,7 +136,8 @@ def full_Z(p, f, Zsec=None):
     """bore up to the R_IN plane + (3D section | 1D section)."""
     w = 2 * np.pi * f
     zb, rb, xi, xm = bell_profile(p["mouth_mm"])
-    mats = [A.mouthpiece(w), A.cone(w, 4.6e-3, 5.85e-3, 0.24), A.cyl(w, 5.85e-3, 0.62 + p["tune_L_mm"] * 1e-3)]
+    BB._DR.clear(); BB._DR.update({k: p[k] for k in ("d1", "d2", "d3", "d4", "d5", "d6") if k in p})
+    mats = [A.mouthpiece(w)] + BB._pipe(w, p["tune_L_mm"])
     Lb, r0, r1, eps = 0.47, 5.85e-3, 61e-3, 0.75
     x0 = Lb / ((r1 / r0) ** (1 / eps) - 1); B = r1 * x0 ** eps; xs = np.linspace(0, Lb, 301)
     for i in range(300):
