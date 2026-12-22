@@ -23,7 +23,8 @@ if __name__ == "__main__":
     # LOOPS-loop flat oval beside the bell: loop height h_loop, end radius 30 mm
     r_end = 30.0; per = lambda s: 2 * s + 2 * np.pi * r_end
     s_len = (wound / LOOPS - 2 * np.pi * r_end) / 2             # straight run of each loop
-    length = max(straight, s_len + 2 * r_end) + Lbox
+    bk = p.get("back_L_mm", 0.0)                                # bell end inserted into the box
+    length = max(straight, s_len + 2 * r_end + bk) + Lbox
     muff_L = (p["muff_cc"] + p["muff2_cc"]) * 1e3 / (np.pi * (Rb - WALL) ** 2)   # muffler as a disc behind the box
     total_L = length + muff_L + 2 * WALL
     env = dict(loops=LOOPS, length_mm=round(total_L), height_mm=round(2 * Rb), width_mm=round(2 * Rb),
@@ -31,18 +32,21 @@ if __name__ == "__main__":
                box_d_mm=p["box_d_mm"], box_L_mm=p["box_L_mm"], muffler_L_mm=round(muff_L),
                envelope_L=round(total_L * (2 * Rb) ** 2 * 1e-6, 2))
     print(env)
-    fig, ax = plt.subplots(figsize=(8, 3.6))
+    fig, ax = plt.subplots(figsize=(9, 3.6))
     zb = (xs[(xs >= xb) & (xs <= xm)] - xm) * 1e3; rbz = r[(xs >= xb) & (xs <= xm)] * 1e3
     x_mouth = length - Lbox
     ax.fill_between(zb + x_mouth, -rbz, rbz, color="#c9a227", alpha=.8, label="bell (straight part)")
-    ax.add_patch(plt.Rectangle((x_mouth, -Rb), Lbox, 2 * Rb, fill=False, lw=2, label="absorbing box (mesh screens dotted)"))
+    ax.add_patch(plt.Rectangle((x_mouth - bk, -Rb), Lbox + bk, 2 * Rb, fill=False, lw=2, label="absorbing box (mesh screens dotted)"))
+    if bk > 0:
+        ax.annotate(f"bell inserted {bk:.0f} mm", (x_mouth - bk / 2, Rb - 4), (x_mouth - bk - 95, Rb - 20), fontsize=7, arrowprops=dict(arrowstyle="->", lw=.6))
+    ax.annotate("vent ring -> muffler", (x_mouth + 1, -Rb + 2), (x_mouth + 20, -Rb - 8), fontsize=7, arrowprops=dict(arrowstyle="->", lw=.6))
     for i in range(BB.NS):
         zz = x_mouth + WALL + (i + 1) * p["box_L_mm"] / (BB.NS + 1); ax.plot([zz, zz], [-Rb + WALL, Rb - WALL], ":", c="gray")
     ax.add_patch(plt.Rectangle((length, -Rb), muff_L + 2 * WALL, 2 * Rb, fill=False, lw=1.5, ls="--", label="muffler"))
     for k, y in enumerate([-Rb + 22]):
-        x1 = x_mouth - s_len - 2 * r_end - 3; ax.add_patch(matplotlib.patches.FancyBboxPatch((x1, y - 9), s_len + 2 * r_end, 18,
+        x1 = x_mouth - bk - s_len - 2 * r_end - 3; ax.add_patch(matplotlib.patches.FancyBboxPatch((x1, y - 9), s_len + 2 * r_end, 18,
                                                   boxstyle="round,pad=0,rounding_size=9", fill=False, color="#8a6d10", lw=1.5))
     ax.set_aspect("equal"); ax.set_xlabel("mm"); ax.set_title(f"Plan A {name}: envelope ~{env['length_mm']} x {env['height_mm']} x {env['width_mm']} mm (sketch; tube wound in {LOOPS} loops beside the bell)", fontsize=9)
-    ax.legend(loc="upper left", fontsize=8); ax.set_xlim(-10, total_L + 10); ax.set_ylim(-Rb - 10, Rb + 10)
+    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1), fontsize=8); ax.set_xlim(-10, total_L + 10); ax.set_ylim(-Rb - 10, Rb + 10)
     fig.tight_layout(); fig.savefig(os.path.join(HERE, "..", "figures", "pack_bellbox.png"), dpi=150)
     json.dump(dict(design=name, status="geometry estimate only", **env), open(os.path.join(HERE, "results", "pack_bellbox.json"), "w"), indent=1)

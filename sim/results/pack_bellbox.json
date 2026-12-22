@@ -1,15 +1,15 @@
 {
  "design": "bbin30r.json",
  "status": "geometry estimate only",
- "loops": 4,
- "length_mm": 218,
+ "loops": 5,
+ "length_mm": 215,
  "height_mm": 154,
  "width_mm": 154,
  "bell_straight_mm": 115,
  "wound_tube_mm": 1313,
- "loop_straight_mm": 70,
+ "loop_straight_mm": 37,
  "box_d_mm": 150.0,
  "box_L_mm": 60.0,
  "muffler_L_mm": 20,
- "envelope_L": 5.18
+ "envelope_L": 5.11
 }
