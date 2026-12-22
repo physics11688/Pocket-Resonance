@@ -25,6 +25,7 @@ LZT = 20 * np.log10(np.abs(ZT)); WC = np.sqrt(np.clip(np.abs(ZT) / np.median(np.
 PARTS = [2, 3, 4, 5, 6, 8]
 W_V = float(os.environ.get("W_V", 0.02))   # per cc above VOL_T
 W_PH = float(os.environ.get("W_PH", 0.0)); W_PKMAX = float(os.environ.get("W_PKMAX", 0.0))
+W_LOW = float(os.environ.get("W_LOW", 0.0))   # per dB of peak height below the trumpet (weak partials lose to stronger ones)
 W_EXC = float(os.environ.get("W_EXC", 0.0))
 W_RES = float(os.environ.get("W_RES", 1.0))   # weight of the whole resonance-match part
 
@@ -90,7 +91,8 @@ def metrics(p, loud=False):
 def J(p, loud=False):
     m = metrics(p, loud); ce = np.nan_to_num(m["cents"], nan=300.)
     j = W_RES * (m["curve"] + W_CENT * float(np.sqrt(np.mean(ce ** 2))) + W_PK * float(np.sqrt(np.mean(m["dh"] ** 2))) + W_PKMAX * float(np.max(np.abs(m["dh"])))
-                 + W_PH * float(np.sqrt(np.mean(m["ph"] ** 2))) + W_EXC * m["exc"])
+                 + W_PH * float(np.sqrt(np.mean(m["ph"] ** 2))) + W_EXC * m["exc"]
+                 + W_LOW * float(np.sum(np.maximum(0, -m["dh"] - 0.5))))
     j += 200 * max(0, m["dc"] - DC_HI) + 50 * max(0, DC_LO - m["dc"]) + W_V * max(0, m["vol"] - VOL_T)
     if loud: j += 3 * max(0, m["loud"] - LOUD_T)
     return j, m
