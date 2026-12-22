@@ -15,7 +15,7 @@ import opt_c07_quiet as Q7
 import feel_robust as FR
 _c = os.getcwd(); os.chdir(os.path.join(tv.HERE, "review")); import resistance_check as RC; os.chdir(_c)
 
-FCMAX = float(os.environ.get("FCMAX", 1100)); F = np.arange(150, FCMAX, 1.0)
+FCMAX = float(os.environ.get("FCMAX", 1100)); F = np.arange(float(os.environ.get("FMIN", 150)), FCMAX, 1.0)
 VOL_T = float(os.environ.get("VOL_T", 450)); LOUD_T = float(os.environ.get("LOUD_T", -37))
 DC_LO, DC_HI = float(os.environ.get("DC_LO", 0.95)), float(os.environ.get("DC_HI", 1.035))
 W_PK = float(os.environ.get("W_PK", 0.5)); W_CENT = float(os.environ.get("W_CENT", 0.3))
@@ -23,13 +23,16 @@ WARP = 2 ** (float(os.environ.get("WARP_C", 2.5)) / 1200)   # score at the +2.5 
 M = Q7.E.Model(F / WARP, n=140); ZT = Q7.E.Model(F, n=140).zt
 LZT = 20 * np.log10(np.abs(ZT)); WC = np.sqrt(np.clip(np.abs(ZT) / np.median(np.abs(ZT)), .2, 20)); WC /= np.sqrt(np.mean(WC ** 2))
 PARTS = [2, 3, 4, 5, 6, 8]
+W_V = float(os.environ.get("W_V", 0.02))   # per cc above VOL_T
+W_PH = float(os.environ.get("W_PH", 0.0)); W_PKMAX = float(os.environ.get("W_PKMAX", 0.0))
+W_EXC = float(os.environ.get("W_EXC", 0.0))
 W_RES = float(os.environ.get("W_RES", 1.0))   # weight of the whole resonance-match part
 
 B = dict(L_mm=(float(os.environ.get("L_LO", 220)), float(os.environ.get("L_HI", 480))), **{f"a{i}": (3.5, 9.0) for i in range(tv.NA - 1)}, **{f"a{tv.NA-1}": (3.5, 16.0)},
          **{k: v for i in range(tv.NB) for k, v in ((f"b{i}x", (.02, .98)), (f"b{i}L", (5, 400)), (f"b{i}d", (3, 14)))},
          box_d_mm=(float(os.environ.get("BOXD_LO", 36)), 64), box_L_mm=(5, 90), **{f"r{i+1}": (.03, 6) for i in range(tv.NS)},
-         vent_d_mm=(4, 16), vent_L_mm=(5, 80), muff_cc=(10, 200), conn_d_mm=(4, 16), conn_L_mm=(5, 80),
-         muff2_cc=(10, 200), out_d_mm=(4, 16), out_L_mm=(5, 120))
+         vent_d_mm=(float(os.environ.get("VENT_LO", 4)), 20), vent_L_mm=(5, 80), muff_cc=(10, 200), conn_d_mm=(float(os.environ.get("VENT_LO", 4)), 20), conn_L_mm=(5, 80),
+         muff2_cc=(10, 200), out_d_mm=(float(os.environ.get("VENT_LO", 4)), 20), out_L_mm=(5, 120))
 MUFF = ["vent_d_mm", "vent_L_mm", "muff_cc", "conn_d_mm", "conn_L_mm", "muff2_cc", "out_d_mm", "out_L_mm"]
 
 
@@ -73,17 +76,22 @@ def fast_loud(p):
 
 def metrics(p, loud=False):
     z = tv.evaluate(M, p)[0]
-    curve = float(np.sqrt(np.mean((WC * (20 * np.log10(np.abs(z)) - LZT)) ** 2)))
+    lz = 20 * np.log10(np.abs(z)); curve = float(np.sqrt(np.mean((WC * (lz - LZT)) ** 2)))
+    exc = float(np.sqrt(np.mean(np.maximum(0, lz - LZT - 3) ** 2)))   # device above trumpet by >3 dB (spurious peaks)
     pk, hh = peaks(z); cents = 1200 * np.log2(pk / PT); dh = hh - HT
-    out = dict(curve=curve, cents=cents, dh=dh, dc=dc_ratio(p), vol=tv.volume_cc(p))
+    ph = np.degrees(np.angle(z / ZT)); sg = []
+    for c in PT:   # |Z|-weighted signed phase difference within +-3 % of each matched partial
+        b = (F > c * .97) & (F < c * 1.03); wb = np.abs(ZT[b]); sg.append(float(np.sum(wb * ph[b]) / np.sum(wb)))
+    out = dict(curve=curve, exc=exc, cents=cents, dh=dh, ph=np.array(sg), dc=dc_ratio(p), vol=tv.volume_cc(p))
     if loud: out["loud"] = fast_loud(p)
     return out
 
 
 def J(p, loud=False):
     m = metrics(p, loud); ce = np.nan_to_num(m["cents"], nan=300.)
-    j = W_RES * (m["curve"] + W_CENT * float(np.sqrt(np.mean(ce ** 2))) + W_PK * float(np.sqrt(np.mean(m["dh"] ** 2))))
-    j += 200 * max(0, m["dc"] - DC_HI) + 50 * max(0, DC_LO - m["dc"]) + 0.02 * max(0, m["vol"] - VOL_T)
+    j = W_RES * (m["curve"] + W_CENT * float(np.sqrt(np.mean(ce ** 2))) + W_PK * float(np.sqrt(np.mean(m["dh"] ** 2))) + W_PKMAX * float(np.max(np.abs(m["dh"])))
+                 + W_PH * float(np.sqrt(np.mean(m["ph"] ** 2))) + W_EXC * m["exc"])
+    j += 200 * max(0, m["dc"] - DC_HI) + 50 * max(0, DC_LO - m["dc"]) + W_V * max(0, m["vol"] - VOL_T)
     if loud: j += 3 * max(0, m["loud"] - LOUD_T)
     return j, m
 
@@ -97,7 +105,7 @@ def de_f(x):
 
 
 def show(tag, p, m):
-    print(f"{tag} curve {m['curve']:.2f} dB cents {np.round(m['cents'], 0)} dh {np.round(m['dh'], 1)} dc {m['dc']:.3f} vol {m['vol']:.0f} cc"
+    print(f"{tag} curve {m['curve']:.2f} dB exc {m['exc']:.2f} cents {np.round(m['cents'], 0)} dh {np.round(m['dh'], 1)} ph {np.round(m['ph'], 1)} dc {m['dc']:.3f} vol {m['vol']:.0f} cc"
           + (f" loud {m['loud']:.1f}" if "loud" in m else ""), flush=True)
 
 

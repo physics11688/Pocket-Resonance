@@ -113,6 +113,21 @@ def perturb(d, rng):
                 p[k] *= 1 + rng.normal(0, 0.1)
         p["tune_L_mm"] = p.get("tune_L_mm", 0.0) + rng.normal(0, 0.5)
         return d
+    if d.get("model") == "tv":   # plan T: same print tolerances; bore radii a* get half the diameter error
+        d = copy.deepcopy(d); off = rng.uniform(-0.1, 0.1); p = d["tv"]
+        for k in list(p):
+            if k.endswith("_d_mm") or (k[0] == "b" and k[1:-1].isdigit() and k[-1] == "d"):
+                p[k] += off + rng.normal(0, 0.05)
+            elif k[0] == "a" and k[1:].isdigit():
+                p[k] += (off + rng.normal(0, 0.05)) / 2
+            elif k.endswith("_L_mm") or (k[0] == "b" and k[1:-1].isdigit() and k[-1] == "L"):
+                p[k] += rng.normal(0, 0.5)
+            elif k.endswith("_cc"):
+                p[k] *= 1 + rng.normal(0, 0.01)
+            elif k[0] == "r" and k[1:].isdigit():
+                p[k] *= 1 + rng.normal(0, 0.1)
+        p["L_mm"] += rng.normal(0, 0.5)
+        return d
     d = copy.deepcopy(d); off = rng.uniform(-0.1, 0.1)
     main = np.array(d["main"], float)
     main[:-1] += (off + rng.normal(0, 0.05, len(main) - 1)) / 2   # radii (mm): half the diameter error
