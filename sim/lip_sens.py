@@ -17,7 +17,7 @@ def step(fc=120.0):
 
 if __name__ == "__main__":
     zt = L.impedance("trumpet", f)
-    os.environ["BB_CORR"] = "bellbox_axi_corr_bb150d.npz"
+    os.environ.setdefault("BB_CORR", "bellbox_axi_corr_bb150d.npz")
     zd = FR.EV.z_of(FR._file(FR.load("bb150d.json"), "ls"), f / 2 ** (2.5 / 1200))
     s = step(); cases = {}
     for db in ((0.0,) if os.environ.get("DESIGNS") else (-1.0, -0.6, 0.0, +0.6)):

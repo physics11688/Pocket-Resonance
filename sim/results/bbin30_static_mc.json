@@ -1,0 +1,9 @@
+{
+ "design": "bbin30.json",
+ "seed": 777,
+ "n": 64,
+ "dc_max": 1.0440589934164772,
+ "loud_worst": -29.06811392005053,
+ "loud_over_m35": 21,
+ "dc_over": 0
+}

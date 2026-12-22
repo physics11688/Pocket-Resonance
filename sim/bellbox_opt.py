@@ -10,6 +10,7 @@ os.environ.setdefault("MODE", "curve")
 import feel_robust as FR, peak_match as PM, bellbox as BB, opt_c07_quiet as Q7
 LOUD_T = float(os.environ.get("LOUD_T", -36.5)); DC_T = float(os.environ.get("DC_T", 1.035))
 W_VOL = float(os.environ.get("W_VOL", 0.05))   # per litre of box
+ROBUST_LOUD = os.environ.get("ROBUST_LOUD", "0") == "1"
 W_PH = float(os.environ.get("W_PH", 0.0))       # per deg |Z|-weighted rms phase difference 200-1100 Hz
 # (lip_phase_noise.py: +2 deg on the trumpet's own Z in 220-600 Hz moves C5 +15 cents in the lip model)
 W_Q = float(os.environ.get("W_Q", 0.0))         # per rms of ln(Q/Q_trumpet), partials 2-6, 8
@@ -64,6 +65,12 @@ def metrics(p):
     zp = BB.evaluate(FPM, p)[0]; pk, hh = PM.peaks(zp, True); metrics.qr = qwidth(zp) / QT
     cents = 1200 * np.log2(pk / PM.PT); metrics.dh = hh - PM.HT
     dc, loud = FR.static(d, "bbopt")
+    if ROBUST_LOUD:   # muffler volumes and vent diameter at their print tolerance (+-3 %, +-0.15 mm)
+        for k, fac in (("muff_cc", 1.03), ("muff_cc", 0.97), ("muff2_cc", 1.03), ("muff2_cc", 0.97), ("vent_d_mm", None)):
+            q = dict(p)
+            if fac: q[k] = p[k] * fac
+            else: q[k] = p[k] + 0.15
+            loud = max(loud, FR.static(dict(model="bellbox", bb=q), "bbopt_r")[1])
     vol = np.pi * (p["box_d_mm"] / 2) ** 2 * p["box_L_mm"] * 1e-6 + (p["muff_cc"] + p["muff2_cc"]) * 1e-3
     return curve, cents, dc, loud, vol
 
