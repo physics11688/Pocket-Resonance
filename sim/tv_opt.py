@@ -24,7 +24,8 @@ M = Q7.E.Model(F / WARP, n=140); ZT = Q7.E.Model(F, n=140).zt
 LZT = 20 * np.log10(np.abs(ZT)); WC = np.sqrt(np.clip(np.abs(ZT) / np.median(np.abs(ZT)), .2, 20)); WC /= np.sqrt(np.mean(WC ** 2))
 PARTS = [2, 3, 4, 5, 6, 8]
 A_MIN = float(os.environ.get("A_MIN", 3.5)); A0_MIN = float(os.environ.get("A0_MIN", 3.5))   # bore radius floors (mm): constrictions cost resistance
-A_MAX = float(os.environ.get("A_MAX", 99))     # bore radius cap (mm): the widest tube sets the coil size
+A_MAX = float(os.environ.get("A_MAX", 99))
+AMINS = [float(x) for x in os.environ["A_MINS"].split(",")] if os.environ.get("A_MINS") else [A0_MIN] + [A_MIN] * (tv.NA - 1)     # bore radius cap (mm): the widest tube sets the coil size
 VOLMODE = os.environ.get("VOLMODE", "pack0")   # "pack": helix envelope of pack_tv.plan (best R/d in 1.5..2.5)
 W_V = float(os.environ.get("W_V", 0.02))   # per cc above VOL_T
 W_PH = float(os.environ.get("W_PH", 0.0)); W_PKMAX = float(os.environ.get("W_PKMAX", 0.0))
@@ -32,7 +33,7 @@ W_LOW = float(os.environ.get("W_LOW", 0.0))   # per dB of peak height below the 
 W_EXC = float(os.environ.get("W_EXC", 0.0))
 W_RES = float(os.environ.get("W_RES", 1.0))   # weight of the whole resonance-match part
 
-B = dict(L_mm=(float(os.environ.get("L_LO", 220)), float(os.environ.get("L_HI", 480))), **{f"a{i}": ((A0_MIN if i == 0 else A_MIN), min(9.0, A_MAX)) for i in range(tv.NA - 1)}, **{f"a{tv.NA-1}": (A_MIN, min(16.0, A_MAX))},
+B = dict(L_mm=(float(os.environ.get("L_LO", 220)), float(os.environ.get("L_HI", 480))), **{f"a{i}": (AMINS[i], min(9.0 if i < tv.NA - 1 else 16.0, A_MAX)) for i in range(tv.NA)},
          **{k: v for i in range(tv.NB) for k, v in ((f"b{i}x", (.02, .98)), (f"b{i}L", (5, 400)), (f"b{i}d", (3, 14)))},
          box_d_mm=(float(os.environ.get("BOXD_LO", 36)), 64), box_L_mm=(5, 90), **{f"r{i+1}": (.03, 6) for i in range(tv.NS)},
          vent_d_mm=(float(os.environ.get("VENT_LO", 4)), 20), vent_L_mm=(5, 80), muff_cc=(10, 200), conn_d_mm=(float(os.environ.get("VENT_LO", 4)), 20), conn_L_mm=(5, 80),
