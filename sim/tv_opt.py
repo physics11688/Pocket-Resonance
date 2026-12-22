@@ -23,13 +23,15 @@ WARP = 2 ** (float(os.environ.get("WARP_C", 2.5)) / 1200)   # score at the +2.5 
 M = Q7.E.Model(F / WARP, n=140); ZT = Q7.E.Model(F, n=140).zt
 LZT = 20 * np.log10(np.abs(ZT)); WC = np.sqrt(np.clip(np.abs(ZT) / np.median(np.abs(ZT)), .2, 20)); WC /= np.sqrt(np.mean(WC ** 2))
 PARTS = [2, 3, 4, 5, 6, 8]
+A_MAX = float(os.environ.get("A_MAX", 99))     # bore radius cap (mm): the widest tube sets the coil size
+VOLMODE = os.environ.get("VOLMODE", "pack0")   # "pack": helix envelope of pack_tv.plan (best R/d in 1.5..2.5)
 W_V = float(os.environ.get("W_V", 0.02))   # per cc above VOL_T
 W_PH = float(os.environ.get("W_PH", 0.0)); W_PKMAX = float(os.environ.get("W_PKMAX", 0.0))
 W_LOW = float(os.environ.get("W_LOW", 0.0))   # per dB of peak height below the trumpet (weak partials lose to stronger ones)
 W_EXC = float(os.environ.get("W_EXC", 0.0))
 W_RES = float(os.environ.get("W_RES", 1.0))   # weight of the whole resonance-match part
 
-B = dict(L_mm=(float(os.environ.get("L_LO", 220)), float(os.environ.get("L_HI", 480))), **{f"a{i}": (3.5, 9.0) for i in range(tv.NA - 1)}, **{f"a{tv.NA-1}": (3.5, 16.0)},
+B = dict(L_mm=(float(os.environ.get("L_LO", 220)), float(os.environ.get("L_HI", 480))), **{f"a{i}": (3.5, min(9.0, A_MAX)) for i in range(tv.NA - 1)}, **{f"a{tv.NA-1}": (3.5, min(16.0, A_MAX))},
          **{k: v for i in range(tv.NB) for k, v in ((f"b{i}x", (.02, .98)), (f"b{i}L", (5, 400)), (f"b{i}d", (3, 14)))},
          box_d_mm=(float(os.environ.get("BOXD_LO", 36)), 64), box_L_mm=(5, 90), **{f"r{i+1}": (.03, 6) for i in range(tv.NS)},
          vent_d_mm=(float(os.environ.get("VENT_LO", 4)), 20), vent_L_mm=(5, 80), muff_cc=(10, 200), conn_d_mm=(float(os.environ.get("VENT_LO", 4)), 20), conn_L_mm=(5, 80),
@@ -49,6 +51,14 @@ def peaks(z):
 
 PT, HT = peaks(ZT)
 QS = np.arange(1, 6) * 1e-4; DCT = np.array([RC.mp(q) + RC.trumpet(q) for q in QS])
+
+
+def vol_of(p):
+    if VOLMODE != "pack":
+        return tv.volume_cc(p)
+    import pack_tv
+    idm = 2 * max(p[f"a{i}"] for i in range(tv.NA))
+    return float(min(pack_tv.plan(p, r)["envelope_cc"] for r in np.linspace(1.5 * idm, 2.5 * idm, 5)))
 
 
 def dc_ratio(p):
@@ -83,7 +93,7 @@ def metrics(p, loud=False):
     ph = np.degrees(np.angle(z / ZT)); sg = []
     for c in PT:   # |Z|-weighted signed phase difference within +-3 % of each matched partial
         b = (F > c * .97) & (F < c * 1.03); wb = np.abs(ZT[b]); sg.append(float(np.sum(wb * ph[b]) / np.sum(wb)))
-    out = dict(curve=curve, exc=exc, cents=cents, dh=dh, ph=np.array(sg), dc=dc_ratio(p), vol=tv.volume_cc(p))
+    out = dict(curve=curve, exc=exc, cents=cents, dh=dh, ph=np.array(sg), dc=dc_ratio(p), vol=vol_of(p))
     if loud: out["loud"] = fast_loud(p)
     return out
 

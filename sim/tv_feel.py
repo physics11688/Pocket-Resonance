@@ -30,7 +30,7 @@ def mutate(d, sig, rng):
 def evaluate(cands):
     res = OFR.evaluate(cands); out = []
     for c, (s, m) in zip(cands, res):
-        vol = tv.volume_cc(c["tv"]); m = dict(m, vol=vol)
+        vol = T.vol_of(c["tv"]); m = dict(m, vol=vol)
         out.append((s + W_VOL * max(0, vol - VOL_T), m))
     return out
 
