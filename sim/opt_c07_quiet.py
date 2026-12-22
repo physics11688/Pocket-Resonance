@@ -116,6 +116,9 @@ def load(fname):
     if r.get("model") == "trumpet_ref":   # the reference trumpet itself (metric ceiling under the same warps)
         _c = os.getcwd(); os.chdir(os.path.join(HERE, "review")); import resistance_check as RC; os.chdir(_c)
         return (lambda m: (m.zt, m.gt)), (lambda q: RC.trumpet(q))
+    if r.get("model") == "tv":   # plan T: short branched bore + small absorbing cavity (tv.py)
+        import tv
+        return tv.load(r)
     if r.get("model") == "bellbox":   # plan A: small bell into an absorbing box (bellbox.py)
         import bellbox
         return bellbox.load(r)
