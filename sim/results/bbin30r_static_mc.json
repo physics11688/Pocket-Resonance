@@ -1,0 +1,11 @@
+{
+ "design": "bbin30r.json",
+ "seed": 777,
+ "n": 64,
+ "bb_corr": "bellbox_axi_corr_bbin30.npz",
+ "dc_max": 1.0461828683381214,
+ "loud_worst": -39.40503634915875,
+ "loud_median": -40.99432805038551,
+ "loud_over_m35": 0,
+ "dc_over": 0
+}

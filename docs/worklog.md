@@ -4,6 +4,25 @@
 
 
 
+## 2026-12-22 — Claude A案ベル内蔵型 bbin30r：小型化と製作誤差に強い音量（計算、実測なし）
+
+- 対象：Issue #1、A案（bellbox）の小型化（b）。ベルの一部を箱に入れた形。
+- ベル差し込みの粗い3D走査（bbin_scan.py → results/bbin_scan.json）：差し込みは浅い方がよい。30 mmで0.81 dB、45 mmで約1.15 dB、60 mmで約1.5 dB。
+- bbin30（差し込み30 mm、箱Ø150×60）：3Dのトランペットとの|Z|差は0.80 dB。唇モデルの不足数（第7倍音を除く）は18で、トランペット自身と同じ。ところが印刷誤差64通り（seed 777）で音量の最悪値が−29.1 dBになり、64通り中21通りが−35 dBを超えた。原因は消音器1室目の容積の感度で、±2%で−29.9／−33.7 dBになる。
+- 対策：bellbox_opt.py に ROBUST_LOUD=1 を追加した。消音器2室の容積±3%と通気穴径+0.15 mmで最悪の音量を評価する。それで消音器側だけを再最適化した → **bbin30r**。
+  - 消音器の容積は562+96 ccから192+168 ccに減った。全体寸法は218×154×154 mm（5.2 L、bbin30は235 mm）。
+  - 印刷誤差64通り（seed 777）：音量の最悪値は−39.4 dB（中央値−41.0）で、−35 dBを超えたのは0通り。抵抗の最大は1.046倍で、1.05倍を超えたのは0通り。
+  - 3D：|Z|差0.79 dB。倍音のずれは第6が+5セント、第8が−4セント。
+  - 唇モデル review_v2：不足数（第7を除く）21。トランペットは18、bbin30は18、bb150iは14。平均の鳴りやすさは bbin30 とほぼ同じ。この指標は粗いので、差は誤差の範囲とみている。
+- 外付け箱の bb150i は同じ評価で、もともと音量の最悪値が−37.1 dBだった。こちらは誤差に強いので変更しない。
+- 再現：
+  - `cd sim && BB_CORR=bellbox_axi_corr_bbin30.npz ROBUST_LOUD=1 LOUD_T=-37 WARP_C=2.5 W_CENT=0.3 W_PK=0.5 W_Q=10 W_PH=1.5 FCMAX=3000 FREE=vent_d_mm,vent_L_mm,muff_cc,conn_d_mm,conn_L_mm,muff2_cc,out_d_mm,out_L_mm ITERS=2 W_VOL=0 python3 bellbox_opt.py <out> bbin30.json`
+  - `BB_CORR=bellbox_axi_corr_bbin30.npz python3 static_mc.py bbin30r.json 64 777`（新規スクリプト）
+  - `DF=2 MESH_MM=2 python3 bellbox_axi.py bbin30r.json`
+  - `BB_CORR=bellbox_axi_corr_bbin30.npz python3 review_v2.py bbin30r.json`
+  - `python3 pack_bellbox.py bbin30r.json`
+- 教訓：音量は公称値だけでなく、容積公差の最悪値で必ず確認すること（消音器の共鳴が騒がしい帯域に寄ると数%で6 dB以上動く）。
+
 ## 2026-12-22 — Claude A案 bb150i：唇モデルでもトランペット並み、評価の過敏さを確認（計算、実測なし）
 
 オーナー指示「C」（唇モデルでトランペットと並べて確認）。再現：`cd sim && BB_CORR=bellbox_axi_corr_bb150d.npz python3 review_v2.py bb150d.json`、`python3 lip_sens.py`、`BB_CORR=... BANDS=1 python3 root_cause_band.py bb150d.json`、`BB_CORR=bellbox_axi_corr_bb150d.npz python3 lip_magphase.py bb150f.json`、`python3 lip_phase_noise.py`。最終案は `BB_CORR=bellbox_axi_corr_bb150d.npz WARP_C=2.5 W_CENT=0.3 W_PK=0.5 W_Q=10 W_PH=1.5 FCMAX=3000 FREE=d1,d2,d3,d4,d5,d6,tune_L_mm ITERS=3 W_VOL=0 python3 bellbox_opt.py <out> bb150f.json`、`BB_CORR=bellbox_axi_corr_bb150d.npz python3 review_v2.py bb150i.json`。
