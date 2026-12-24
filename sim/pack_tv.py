@@ -32,22 +32,26 @@ def plan(p, Rc):
 
 
 def plan_bundle(p, Ls):
-    """Trova-like bundle: the main bore cut into straight runs of length Ls joined by U-bends
-    (bend centre radius = OD/2 + 0.5 mm, i.e. tight 180-degree returns), hex-packed side by side; the
-    cavity, branch and muffler chambers are added as extra cross-section over the same height."""
+    """Trova-like bundle: the main bore cut into N straight runs (length ~Ls) joined by tight U-bends,
+    laid out on a ncol x nrow grid (pitch = largest tube OD + 0.6 mm, hex-staggered rows); the end
+    cavity, closed branch, vent tubes and muffler chambers go into a strip beside the grid over the same
+    height.  The best grid (smallest envelope) is returned.  Geometry estimate only, not CAD."""
     L = p["L_mm"]; xs = np.linspace(0, L, tv.NA); ids = np.array([2 * p[f"a{i}"] for i in range(tv.NA)])
-    n = int(np.ceil(L / Ls)); s = (np.arange(n) + 0.5) * L / n
-    od = np.interp(s, xs, ids) + 2 * WALL
-    A_tubes = np.sum((od + 0.6) ** 2) * 0.866                      # hex packing of the runs
-    H = L / n + od.max()                                             # straight run + U-bend allowance
+    n = int(np.ceil(L / Ls)); g = ids.max() + 2 * WALL + 0.6
+    H = L / n + g + 2 * WALL                                         # straight run + U-bend allowance + lids
     vol = (np.pi * (p["box_d_mm"] / 2) ** 2 * p["box_L_mm"] + p["muff_cc"] * 1e3 + p["muff2_cc"] * 1e3
            + sum(np.pi * (p[d] / 2 + WALL) ** 2 * p[l] for d, l in (("vent_d_mm", "vent_L_mm"), ("conn_d_mm", "conn_L_mm"), ("out_d_mm", "out_L_mm"))))
     br_od = p["b0d"] + 2 * WALL; need = vol * 1.2 + br_od ** 2 * p["b0L"] * 1.15
-    A = A_tubes * 1.1 + need / H                                     # 10% for walls/fill between runs
-    side = np.sqrt(A)
-    return dict(layout="bundle", run_mm=round(L / n), runs=n, bend_R_over_d=round((od.max() / 2 + 0.5) / ids.max(), 2),
-                height_mm=round(H + 2 * WALL), cross_section_mm=f"{side:.0f}x{side:.0f}",
-                envelope_cc=round(A * (H + 2 * WALL) * 1e-3))
+    best = None
+    for ncol in range(1, n + 1):
+        nrow = int(np.ceil(n / ncol)); W = ncol * g + (g / 2 if nrow > 1 else 0); D = g + (nrow - 1) * g * 0.87
+        strip = need / (H * W)                                       # extra depth for the chambers
+        W2, D2 = W + 2 * WALL, D + strip + 3 * WALL
+        env = W2 * D2 * H
+        if best is None or env < best[0]: best = (env, ncol, nrow, W2, D2)
+    env, ncol, nrow, W2, D2 = best
+    return dict(layout="bundle", run_mm=round(L / n), runs=n, grid=f"{ncol}x{nrow}", bend_R_over_d=round((g / 2) / ids.max(), 2),
+                height_mm=round(H), cross_section_mm=f"{W2:.0f}x{D2:.0f}", envelope_cc=round(env * 1e-3))
 
 
 def plan2(p, Rc_in):
