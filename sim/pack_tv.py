@@ -70,7 +70,8 @@ def plan_bottle(p, D=66.0):
     extra = max(0.0, need - core_A * H_coil) / (np.pi * ((D - 2 * WALL) / 2) ** 2)
     H = H_coil + extra + 3 * WALL
     return dict(layout="helix in bottle", outer_d_mm=D, Rc_mm=round(Rc, 1), bend_R_over_d=round(Rc / ids.max(), 2),
-                coil_mm=round(H_coil), end_layer_mm=round(extra, 1), height_mm=round(H), envelope_cc=round(np.pi * (D / 2) ** 2 * H * 1e-3))
+                coil_mm=round(H_coil), end_layer_mm=round(extra, 1), height_mm=round(H), envelope_cc=round(np.pi * (D / 2) ** 2 * H * 1e-3),
+                envelope_raw=float(np.pi * (D / 2) ** 2 * H * 1e-3))
 
 
 def plan_tight(p, n=5):
