@@ -110,12 +110,25 @@ def volume_cc(p):
     return float(1.15 * t * 1e-3 + 1.15 * (box * 1e-3 + p["muff_cc"] + p["muff2_cc"]))
 
 
+BUNDLE_N = int(os.environ.get("BUNDLE_N", 0))      # >0: main bore laid out as N straight runs (pack_tv --bundle)
+BEND_K = float(os.environ.get("BEND_K", 0.3))      # minor-loss coefficient per 180-degree U-bend (estimate, not measured)
+
+
+def dc_bend(p, q):
+    """Static loss of the N-1 U-bends of the bundle layout, K * rho v^2 / 2 at each bend (estimate).
+    The trumpet reference (review/resistance_check.trumpet) has no bend losses either, so this is conservative."""
+    if BUNDLE_N < 2: return 0.0
+    L = p["L_mm"]; xs = np.linspace(0, L, NA); a = np.array([p[f"a{i}"] for i in range(NA)]) * 1e-3
+    r = np.interp(np.arange(1, BUNDLE_N) * L / BUNDLE_N, xs, a); v = q / (np.pi * r ** 2)
+    return float(np.sum(BEND_K * A.RHO * v ** 2 / 2))
+
+
 def dc_bore(p, q):
     _c = os.getcwd(); os.chdir(os.path.join(HERE, "review")); import resistance_check as RC; os.chdir(_c)
     s = 0.0
     for x0, x1, a0, a1 in _bore_pieces(None, p):
         r, dl = RC.taper(a0, a1, x1 - x0, 40); s += RC.friction(q, r, dl)
-    return s
+    return s + dc_bend(p, q)
 
 
 def dc_vent(p, q):

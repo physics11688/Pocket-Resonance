@@ -56,6 +56,9 @@ QS = np.arange(1, 6) * 1e-4; DCT = np.array([RC.mp(q) + RC.trumpet(q) for q in Q
 
 
 def vol_of(p):
+    if VOLMODE == "bundle":                       # straight-run bundle with tv.BUNDLE_N runs (pack_tv --bundle)
+        import pack_tv
+        return float(pack_tv.plan_bundle(p, p["L_mm"] / max(tv.BUNDLE_N, 1) + 0.01)["envelope_cc"])
     if VOLMODE != "pack":
         return tv.volume_cc(p)
     import pack_tv
