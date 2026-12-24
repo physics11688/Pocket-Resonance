@@ -54,6 +54,19 @@ def plan_bundle(p, Ls):
                 height_mm=round(H), cross_section_mm=f"{W2:.0f}x{D2:.0f}", envelope_cc=round(env * 1e-3))
 
 
+def plan_tight(p, n=5):
+    """Size estimate for a custom-printed bundle (each straight run in its own cell sized to that run's
+    OD; cells side by side; chambers added at 1.2x; +10 % for outer walls/lids).  Between the
+    optimistic hex estimate and the uniform-grid plan_bundle.  Geometry estimate only."""
+    L = p["L_mm"]; xs = np.linspace(0, L, tv.NA); ids = np.array([2 * p[f"a{i}"] for i in range(tv.NA)])
+    h = L / n; od = np.interp((np.arange(n) + .5) * h, xs, ids) + 2 * WALL
+    tubes = np.sum((od + 0.6) ** 2) * (h + od.max() + 2 * WALL)
+    vol = (np.pi * (p["box_d_mm"] / 2) ** 2 * p["box_L_mm"] + p["muff_cc"] * 1e3 + p["muff2_cc"] * 1e3
+           + sum(np.pi * (p[d] / 2 + WALL) ** 2 * p[l] for d, l in (("vent_d_mm", "vent_L_mm"), ("conn_d_mm", "conn_L_mm"), ("out_d_mm", "out_L_mm"))))
+    br = (p["b0d"] + 2 * WALL + 0.6) ** 2 * p["b0L"]
+    return dict(layout="tight bundle", runs=n, height_mm=round(h + od.max() + 2 * WALL), envelope_cc=round((tubes + vol * 1.2 + br) * 1.1 * 1e-3))
+
+
 def plan2(p, Rc_in):
     """Two-layer helix: the narrow first part of the bore on an inner coil, the wide rest on an outer coil
     around it (same height); core inside the inner coil as in plan()."""
