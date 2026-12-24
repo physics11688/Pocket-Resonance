@@ -54,6 +54,25 @@ def plan_bundle(p, Ls):
                 height_mm=round(H), cross_section_mm=f"{W2:.0f}x{D2:.0f}", envelope_cc=round(env * 1e-3))
 
 
+def plan_bottle(p, D=66.0):
+    """Helix inside a bottle-sized cylinder of outer diameter D (a 350 ml PET bottle is ~65-66 mm x ~160 mm,
+    a 500 ml one ~65 x 205 mm).  The coil pitch follows the local tube OD (+1 mm gap), so the narrow first
+    part packs tighter than in plan(); the core and an end layer take the chambers as in plan().
+    Returns the height needed.  Geometry estimate only, not CAD."""
+    L = p["L_mm"]; xs = np.linspace(0, L, tv.NA); ids = np.array([2 * p[f"a{i}"] for i in range(tv.NA)])
+    od_max = ids.max() + 2 * WALL; Rc = (D - 2 * WALL - od_max) / 2
+    s = np.linspace(0, L, 400); od = np.interp(s, xs, ids) + 2 * WALL
+    H_coil = np.trapezoid((od + 1.0) / (2 * np.pi * Rc), s) + od_max
+    D_core = 2 * Rc - od_max - 2 * WALL; core_A = np.pi * (D_core / 2) ** 2
+    vol = (np.pi * (p["box_d_mm"] / 2) ** 2 * p["box_L_mm"] + p["muff_cc"] * 1e3 + p["muff2_cc"] * 1e3
+           + sum(np.pi * (p[d] / 2 + WALL) ** 2 * p[l] for d, l in (("vent_d_mm", "vent_L_mm"), ("conn_d_mm", "conn_L_mm"), ("out_d_mm", "out_L_mm"))))
+    br_od = p["b0d"] + 2 * WALL; need = vol * 1.15 + br_od ** 2 * p["b0L"] * 1.15
+    extra = max(0.0, need - core_A * H_coil) / (np.pi * ((D - 2 * WALL) / 2) ** 2)
+    H = H_coil + extra + 3 * WALL
+    return dict(layout="helix in bottle", outer_d_mm=D, Rc_mm=round(Rc, 1), bend_R_over_d=round(Rc / ids.max(), 2),
+                coil_mm=round(H_coil), end_layer_mm=round(extra, 1), height_mm=round(H), envelope_cc=round(np.pi * (D / 2) ** 2 * H * 1e-3))
+
+
 def plan_tight(p, n=5):
     """Size estimate for a custom-printed bundle (each straight run in its own cell sized to that run's
     OD; cells side by side; chambers added at 1.2x; +10 % for outer walls/lids).  Between the
@@ -93,6 +112,10 @@ def plan2(p, Rc_in):
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "--bottle":
+        p = json.load(open(os.path.join(HERE, "results", sys.argv[2])))["tv"]
+        for r in [float(x) for x in sys.argv[3:]] or [66.0]: print(plan_bottle(p, r))
+        sys.exit()
     if sys.argv[1] == "--bundle":
         p = json.load(open(os.path.join(HERE, "results", sys.argv[2])))["tv"]
         for r in [float(x) for x in sys.argv[3:]] or [120.0, 160.0, 220.0]: print(plan_bundle(p, r))

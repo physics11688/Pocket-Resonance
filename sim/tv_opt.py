@@ -56,6 +56,9 @@ QS = np.arange(1, 6) * 1e-4; DCT = np.array([RC.mp(q) + RC.trumpet(q) for q in Q
 
 
 def vol_of(p):
+    if VOLMODE == "bottle":                       # helix inside a 66 mm cylinder: envelope of the needed height
+        import pack_tv
+        return float(pack_tv.plan_bottle(p, 66.0)["envelope_cc"])
     if VOLMODE == "tight":                        # custom-cell bundle, 5 runs (pack_tv.plan_tight)
         import pack_tv
         return float(pack_tv.plan_tight(p, max(tv.BUNDLE_N, 5))["envelope_cc"])
