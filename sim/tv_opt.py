@@ -29,7 +29,7 @@ A_MIN = float(os.environ.get("A_MIN", 3.5)); A0_MIN = float(os.environ.get("A0_M
 A_MAX = float(os.environ.get("A_MAX", 99))
 AMINS = [float(x) for x in os.environ["A_MINS"].split(",")] if os.environ.get("A_MINS") else [A0_MIN] + [A_MIN] * (tv.NA - 1)     # bore radius cap (mm): the widest tube sets the coil size
 VOLMODE = os.environ.get("VOLMODE", "pack0")   # "pack": helix envelope of pack_tv.plan (best R/d in 1.5..2.5)
-W_V = float(os.environ.get("W_V", 0.02))   # per cc above VOL_T
+W_V = float(os.environ.get("W_V", 0.02)); W_DCP = float(os.environ.get("W_DCP", 200))   # per cc above VOL_T
 W_PH = float(os.environ.get("W_PH", 0.0)); W_PKMAX = float(os.environ.get("W_PKMAX", 0.0))
 W_LOW = float(os.environ.get("W_LOW", 0.0))   # per dB of peak height below the trumpet (weak partials lose to stronger ones)
 W_EXC = float(os.environ.get("W_EXC", 0.0))
@@ -116,7 +116,7 @@ def J(p, loud=False):
     j = W_RES * (m["curve"] + W_CENT * float(np.sqrt(np.mean(ce ** 2))) + W_PK * float(np.sqrt(np.mean(m["dh"] ** 2))) + W_PKMAX * float(np.max(np.abs(m["dh"])))
                  + W_PH * float(np.sqrt(np.mean(m["ph"] ** 2))) + W_EXC * m["exc"]
                  + W_LOW * float(np.sum(np.maximum(0, -m["dh"] - 0.5))))
-    j += 200 * max(0, m["dc"] - DC_HI) + 50 * max(0, DC_LO - m["dc"]) + W_V * max(0, m["vol"] - VOL_T)
+    j += W_DCP * max(0, m["dc"] - DC_HI) + 50 * max(0, DC_LO - m["dc"]) + W_V * max(0, m["vol"] - VOL_T)
     if loud: j += 3 * max(0, m["loud"] - LOUD_T)
     return j, m
 
