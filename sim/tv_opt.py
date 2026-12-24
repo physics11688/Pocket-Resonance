@@ -21,6 +21,8 @@ DC_LO, DC_HI = float(os.environ.get("DC_LO", 0.95)), float(os.environ.get("DC_HI
 W_PK = float(os.environ.get("W_PK", 0.5)); W_CENT = float(os.environ.get("W_CENT", 0.3))
 WARP = 2 ** (float(os.environ.get("WARP_C", 2.5)) / 1200)   # score at the +2.5 cent print/bend shift
 M = Q7.E.Model(F / WARP, n=140); ZT = Q7.E.Model(F, n=140).zt
+if os.environ.get("REF"):   # match a known-good DEVICE (e.g. tv_q5_es, which plays well in the lip model) instead of the trumpet
+    ZT = tv.evaluate(M, json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", os.environ["REF"])))["tv"])[0]
 LZT = 20 * np.log10(np.abs(ZT)); WC = np.sqrt(np.clip(np.abs(ZT) / np.median(np.abs(ZT)), .2, 20)); WC /= np.sqrt(np.mean(WC ** 2))
 PARTS = [2, 3, 4, 5, 6, 8]
 A_MIN = float(os.environ.get("A_MIN", 3.5)); A0_MIN = float(os.environ.get("A0_MIN", 3.5))   # bore radius floors (mm): constrictions cost resistance
