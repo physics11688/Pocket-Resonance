@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import acoustics as A, tv, opt_c08_lowres as C8
 _c = os.getcwd(); os.chdir(os.path.join(HERE, "review")); import resistance_check as RC; os.chdir(_c)
 WALL = 1.5; D_OUT, H_OUT, REC = 66.0, float(os.environ.get("H_OUT", 164)), 24.0   # body outside; REC: mouthpiece receiver sunk into run 1
-K_BEND, K_TR, K_IN, K_OUT = 1.6, 1.25, 0.5, 1.3      # CFD fits at 0.3 L/s (see cfd/path_dc.py); per 180-degree bend / inlet diffusion
+K_BEND, K_IN, K_EX, K_OUT = 1.90, 0.02, 0.39, 1.3   # fits to 3D laminar CFD columns (results/cfd_columns.json): per U-bend on the real 3D path / inlet / re-expansion / jet at the bore end
 QS = np.arange(1, 6) * 1e-4
 
 
@@ -133,15 +133,16 @@ def _bore(m, p, w, V, zr):
 
 def dc(p, q):
     a = radii(p) * 1e-3; n = len(a); xs = np.linspace(0, 1, n); vx = min(p.get("vx", 1.0), 1.0); L = p["L_mm"] * 1e-3
-    s = (np.arange(120) + .5) / 120 * vx; r = np.interp(s, xs, a); dy = lambda r: A.RHO * (q / np.pi / r ** 2) ** 2 / 2
-    runs = int(p.get("runs", 7)); sb = np.array([(b[0] + b[1]) / 2 / p["L_mm"] for b in bend_spans(p)]); sb = sb[sb < vx]
-    return float(RC.friction(q, r, np.full(120, L * vx / 120)) + K_IN * dy(a[0]) + K_BEND * np.sum(dy(np.interp(sb, xs, a))) + K_OUT * dy(np.interp(vx, xs, a))) + (dc_tubes(p, q) if "c0_cc" in p else tv.dc_vent(p, q))
+    s = (np.arange(200) + .5) / 200 * vx; r = np.interp(s, xs, a); dy = lambda r: A.RHO * (q / np.pi / r ** 2) ** 2 / 2
+    sb = [np.mean(dy(np.interp(np.linspace(u, v, 7) / p["L_mm"], xs, a))) for u, v, _ in bend_spans(p) if v / p["L_mm"] <= vx + 1e-9]
+    ex = np.sum(np.maximum(0, -np.diff(dy(np.interp(np.linspace(0, vx, 200), xs, a)))))
+    return float(RC.friction(q, r, np.full(200, L * vx / 200)) + K_IN * dy(a[0]) + K_EX * ex + K_BEND * sum(sb) + K_OUT * dy(np.interp(vx, xs, a))) + (dc_tubes(p, q) if "c0_cc" in p else tv.dc_vent(p, q))
 
 
 @functools.lru_cache(None)
 def trumpet(q):
     d = lambda r: A.RHO * (q / np.pi / r ** 2) ** 2 / 2
-    return RC.mp(q), RC.trumpet(q) + K_IN * d(.0046) + 2 * K_TR * d(.00585)
+    return RC.mp(q), RC.trumpet(q) + .54 * d(.0046) + 2 * 1.35 * d(.00585)   # CFD: 6.7 Pa at 0.1 L/s, 33.8 Pa at 0.3 L/s
 
 
 def dc_ratio(p):
@@ -191,7 +192,15 @@ def occupancy(p):
 def run_need(p):
     """mm of room left between the end of the bore and the bottom (or top) skin in the nominal layout (>= 0 fits)."""
     a = radii(p); n = int(p.get("runs", 7)); e, R = bend_spans(p)[-1][1:]; r = np.interp((n - 1) / n, np.linspace(0, 1, len(a)), a)
-    return float(e + H_OUT - 2 * WALL - R - r - a[-1] - p["L_mm"])
+    return float(e + H_OUT - 2 * WALL - R - r - (c0_height(p) if "c0_cc" in p else a[-1]) - p["L_mm"])
+
+
+A_C0 = 1.8      # free cross-section of the layer above the end of the last run, cc per mm (cad/cad_tv2.py)
+
+
+def c0_height(p):
+    """the bore ends flush with the partition and opens into c0, a layer of this height (mm) under the end skin."""
+    return p["c0_cc"] / A_C0
 
 
 def load(r):

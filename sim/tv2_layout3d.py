@@ -34,7 +34,7 @@ class Prob:
         s.p = p; s.n = int(p.get("runs", 7)); s.L = p["L_mm"]; m = int(s.L / DS); s.t = (np.arange(m) + .5) / m; a = tv2.radii(p); s.r = np.interp(s.t, np.linspace(0, 1, len(a)), a)
         nr = int(REC / DS) + 1; s.nr = nr; s.rr = np.r_[s.r, np.full(nr, RREC)]; i, j = np.triu_indices(m + nr, 1); need = s.rr[i] + s.rr[j] + W
         S = np.r_[s.t * s.L, -np.arange(1, nr + 1) * DS]; k = abs(S[i] - S[j]) > np.pi / 2 * need * 1.03; s.i, s.j, s.need = i[k], j[k], need[k]
-        s.adj = [s.n - 1]
+        s.adj = [s.n - 1]; h0 = tv2.c0_height(p) if "c0_cc" in p else None; s.ze = None if h0 is None else (H - W - h0 if s.n % 2 == 0 else W + h0)
         for x, l, d in tv2.branches(p):
             q = x * s.n; c = [int(q)] + ([round(q) - 1, round(q)] if abs(q - round(q)) < .15 else [])
             if s.n - 1 not in c: s.adj.append(min(c[0], s.n - 1))
@@ -57,30 +57,56 @@ class Prob:
         a = np.maximum(0, X[:, 1] + s.rr + W - yc); E += np.sum(a * a); G[:, 1] += 2 * a; gy = -2 * a.sum(); gz = np.zeros(len(z))
         for q in s.adj:
             a = max(0., yc - (z[2 * q + 1] + s.fr[q] + W)); E += 20 * a * a; gy += 40 * a; gz[2 * q + 1] -= 40 * a
+        if s.ze is not None: a = z[3 * s.n - 1] - s.ze; E += 5 * a * a; gz[3 * s.n - 1] += 10 * a
         wl = 2.; E += wl * (Lt - s.L) ** 2; h = 1e-4; g = np.zeros(len(z))
         for c in range(len(z) - 1):
             zz = z.copy(); zz[c] += h; X2, L2 = s.pts(zz); g[c] = np.sum(G * (X2 - X)) / h + 2 * wl * (Lt - s.L) * (L2 - Lt) / h
         g[-1] = gy; return yc + mu * E, mu * (g + gz) + np.r_[np.zeros(len(z) - 1), 1.]
 
 
+def start2d(a):
+    p, seed = a; s = Prob(p); r = np.array(s.fr); r[0] = max(r[0], RREC); yc, v, P = Y2._one((r.tolist(), seed, s.adj)); D = np.linalg.norm(np.diff(P, axis=0), axis=1)
+    return float(yc), float(v), float(D.max()), P
+
+
 def one(a):
-    p, seed = a; s = Prob(p); n = s.n; rng = np.random.default_rng(seed); r = np.array(s.fr); r[0] = max(r[0], RREC); yc0, _, P = Y2._one((r.tolist(), seed, s.adj)); P = np.array(P)
+    p, seed, P, yc0 = a; s = Prob(p); n = s.n; rng = np.random.default_rng(seed); r = np.array(s.fr); P = np.array(P)
     D = np.linalg.norm(np.diff(P, axis=0), axis=1); zb = np.array([W + r[k] + D[k] / 2 if k % 2 == 0 else H - W - r[k] - D[k] / 2 for k in range(n - 1)]) + rng.normal(0, 1, n - 1)
-    z = np.r_[P.ravel(), zb, W + r[-1] + 3., yc0]
-    if yc0 > 12 or D.max() > 26: return None
+    z = np.r_[P.ravel(), zb, W + r[-1] + 3. if n % 2 else H - W - r[-1] - 3., yc0]
     for mu, it in ((.02, 40), (.3, 80), (5, 120), (100, 150)): z = minimize(s.f, z, args=(mu,), jac=True, method="L-BFGS-B", options=dict(maxiter=it)).x
     return float(z[-1]), s.terms(z), z.tolist()
 
 
-def solve(p, seeds=60, pool=4, base=0):
-    with Pool(pool) as q: R = [x for x in q.map(one, [(p, base + s) for s in range(seeds)], chunksize=1) if x]
+def solve(p, seeds=16, pool=4, base=0):
+    """seeds: number of 3D refinements, taken from the best of 40x as many 2D packings."""
+    with Pool(pool) as q:
+        S = q.map(start2d, [(p, base + s) for s in range(40 * seeds)], chunksize=16); S = sorted([x for x in S if x[1] < 2e-2 and x[2] < 26], key=lambda x: x[0]); T = []
+        for x in S:      # keep distinct ones (mirror images have the same yc)
+            if not T or x[0] - T[-1][0] > 2e-3: T.append(x)
+        R = q.map(one, [(p, i, x[3], x[0]) for i, x in enumerate(T[:seeds])], chunksize=1)
     ok = [x for x in R if min(x[1][k] for k in ("clear", "skin", "top", "bottom", "seg")) > -.12 and abs(x[1]["dL"]) < 1.]
     if not ok: return dict(ok=0, tried=len(R), best=sorted([(round(min(x[1][k] for k in ("clear", "skin", "top", "bottom", "seg")), 2), round(x[0], 1), round(x[1]["dL"], 1)) for x in R], reverse=True)[:4])
     yc, t, z = min(ok, key=lambda x: x[0]); P, zb, ze, _ = unpack(np.array(z), int(p.get("runs", 7))); free = RI ** 2 * np.arccos(yc / RI) - yc * np.sqrt(RI ** 2 - yc ** 2)
-    return dict(ok=len(ok), tried=len(R), y_cut=round(yc, 2), seg_cc=round(free * (H - 2 * W) * 1e-3, 1), exhaust_cc=round(tv2.exhaust_cc(p), 1), bend_R=(np.linalg.norm(np.diff(P, axis=0), axis=1) / 2).round(2).tolist(), P=P.round(3).tolist(), z_bend=zb.round(2).tolist(), z_end=round(ze, 2), margins={k: round(v, 2) for k, v in t.items()}, z=z)
+    return dict(ok=len(ok), tried=len(R), yc2d=round(T[0][0], 2), y_cut=round(yc, 2), seg_cc=round(free * (H - 2 * W) * 1e-3, 1), exhaust_cc=round(tv2.exhaust_cc(p), 1), bend_R=(np.linalg.norm(np.diff(P, axis=0), axis=1) / 2).round(2).tolist(), P=P.round(3).tolist(), z_bend=zb.round(2).tolist(), z_end=round(ze, 2), margins={k: round(v, 2) for k, v in t.items()}, z=z, alts=[x[2] for x in sorted(ok, key=lambda x: x[0])])
+
+
+def usable(p, z, h=.6, neck=1.5):
+    """cc of air space outside the bore walls that is one connected region through necks wider than 2 * neck mm
+    (voxels of h mm; exhaust tubes and branches still have to share it), and the voxel mask."""
+    from scipy import ndimage as nd
+    n = int(p.get("runs", 7)); m = int(p["L_mm"]); t = (np.arange(m) + .5) / m; X, _ = path(np.asarray(z), n, t); a = tv2.radii(p); r = np.interp(t, np.linspace(0, 1, len(a)), a) + W
+    rec = np.c_[np.tile(X[:1, :2], (int(REC), 1)), H - REC + np.arange(int(REC))]; X = np.r_[X, rec]; r = np.r_[r, np.full(len(rec), RREC + W)]
+    g = np.arange(-RI + h / 2, RI, h); zz = np.arange(W + h / 2, H - W, h); free = np.repeat((g[:, None] ** 2 + g[None] ** 2 < RI ** 2)[None], len(zz), 0)
+    for (x, y, c), q in zip(X, r):
+        i0, i1 = np.searchsorted(zz, [c - q, c + q]); u = np.abs(g - x) < q; v = np.abs(g - y) < q; dz = zz[i0:i1, None, None] - c
+        sub = free[np.ix_(np.arange(i0, i1), u, v)]; sub &= (g[u][None, :, None] - x) ** 2 + (g[v][None, None, :] - y) ** 2 + dz ** 2 > q * q; free[np.ix_(np.arange(i0, i1), u, v)] = sub
+    d = nd.distance_transform_edt(np.pad(free, 1))[1:-1, 1:-1, 1:-1] * h; core = d > neck; lab, k = nd.label(core); big = lab == (1 + np.argmax(nd.sum(core, lab, np.arange(1, k + 1))))
+    return float(h ** 3 * 1e-3 * (nd.distance_transform_edt(~big) * h < neck).sum()), float(free.sum() * h ** 3 * 1e-3), (nd.distance_transform_edt(~big) * h < neck) & free, zz, g
 
 
 if __name__ == "__main__":
-    f = sys.argv[1]; f = f if os.path.exists(f) else os.path.join(HERE, "results", f); o = solve(json.load(open(f))["tv"], int(sys.argv[2]) if len(sys.argv) > 2 else 60)
+    f = sys.argv[1]; f = f if os.path.exists(f) else os.path.join(HERE, "results", f); o = solve(json.load(open(f))["tv"], int(sys.argv[2]) if len(sys.argv) > 2 else 16)
     if len(sys.argv) > 3: json.dump(o, open(sys.argv[3], "w"))
-    o.pop("z", None); print(json.dumps(o))
+    if "z" in o: o["usable_cc"], o["free_cc"] = (round(v, 1) for v in usable(json.load(open(f))["tv"], o["z"])[:2])
+    if len(sys.argv) > 3: json.dump(o, open(sys.argv[3], "w"))
+    o.pop("z", None); o.pop("alts", None); print(json.dumps(o))
