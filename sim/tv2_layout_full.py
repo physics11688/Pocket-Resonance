@@ -1,5 +1,5 @@
 """3D clearance layout of runs AND exhaust tubes AND branch together (even number of runs, plain exhaust t1/t2, one branch).
-Extends tv2_layout3d.Prob: three vertical tubes are extra obstacles with free xy: t2 (rises almost the full height), t1 (hangs
+Extends tv2_layout3d.Prob: three vertical tubes are extra obstacles with free xy: t2 (straight down through the bottom face, no elbow), t1 (hangs
 below the partition), branch (parallel to the last run, axis within reach of its foot).  Objective: all walls >= WALL.
 Usage: python3 tv2_layout_full.py <design.json> [seeds] [out.json]"""
 import os, sys, json
@@ -11,15 +11,17 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import tv2, tv2_layout3d as Q
 W, RI, H, REC = tv2.WALL, tv2.D_OUT / 2 - tv2.WALL, tv2.H_OUT, tv2.REC
 LAT = 1.0          # the branch axis may sit up to this much (mm) beyond wall contact with its run
-ELBOW = 4.0        # length of t2 taken by its turn to the side outlet
+LV = 4.0          # part of the branch length taken by its short side hole (from the bore wall to the branch axis; checked with 3D FEM)
 WYC = float(os.environ.get("WYC", 1.5))      # pull of the cut line y = yc: keeps the free space in one piece
+WT2 = float(os.environ.get("WT2", 0))      # push t2 / branch into the corner of the free segment, so that c1 stays one column
+WBR = float(os.environ.get("WBR", .3))
 WY = float(os.environ.get("WY", 1.))
 
 
 def extents(p, foot, ze):
     """z ranges and radii of t2, t1, branch for the bore end at ze (= top of the partition) and the branch foot point."""
-    (t1, t2), _ = tv2.tubes(p); zo = H - W - t2[0] / 2 - .5; x, l, d = tv2.branches(p)[0]; zp = ze - W; up = (zp - foot[2]) > (foot[2] - W); lv = l - 11.
-    b = (foot[2], min(foot[2] + lv, zp - W - 1)) if up else (max(foot[2] - lv, 2 * W), foot[2]); return [(zo - (t2[1] - ELBOW), zo, t2[0] / 2), (ze - t1[1], ze, t1[0] / 2), (b[0], b[1], d / 2)]
+    (t1, t2), _ = tv2.tubes(p); x, l, d = tv2.branches(p)[0]; zp = ze - W; up = (zp - foot[2]) > (foot[2] - W); lv = l - LV
+    b = (foot[2], min(foot[2] + lv, zp - W - 1)) if up else (max(foot[2] - lv, 2 * W), foot[2]); return [(0., t2[1], t2[0] / 2), (ze - t1[1], ze, t1[0] / 2), (b[0], b[1], d / 2)]
 
 
 class Prob(Q.Prob):
@@ -49,13 +51,14 @@ class Prob(Q.Prob):
         R = np.hypot(X[:, 0], X[:, 1]) + 1e-9; a = np.maximum(0, R + s.ra - RI); E += a @ a; G[:, :2] += (2 * a / R)[:, None] * X[:, :2]
         a = np.maximum(0, X[:m, 2] + s.r + W - H); a[-4:] = 0; E += a @ a; G[:m, 2] += 2 * a; a = np.maximum(0, W + s.r - X[:m, 2]); E += a @ a; G[:m, 2] -= 2 * a
         N = len(s.rr); a = np.maximum(0, X[:N, 1] + s.rr + W - yc); wy = WY; E += wy * a @ a; G[:N, 1] += 2 * wy * a; gz[s.nz - 1] -= 2 * wy * a.sum()
+        if getattr(s, 'inb', 0): a = max(0., z[s.nz + 1] + s.ext[0][2] + W - yc); E += 20 * WY * a * a; gz[s.nz + 1] += 40 * WY * a; gz[s.nz - 1] -= 40 * WY * a      # t2 inside the bundle
         q = 3 * s.n - 1; a = z[q] - s.ze; E += 5 * a * a; gz[q] += 10 * a; c, d = s.reach(z)
         if c > 0: E += 20 * c * c; v = 40 * c * d / np.linalg.norm(d); gz[s.nz + 4:s.nz + 6] += v; gz[2 * (s.n - 1):2 * s.n] -= v
         wl = 2.; E += wl * (Lt - s.L) ** 2; g = np.zeros(len(z)); h = 1e-4; GN = G[:N]; X0 = X[:N]
         for c in range(s.nz - 1): zz = z[:s.nz].copy(); zz[c] += h; X2, L2 = Q.Prob.pts(s, zz); g[c] = np.sum(GN * (X2 - X0)) / h + 2 * wl * (Lt - s.L) * (L2 - Lt) / h
         o = N
         for k, t in enumerate(s.tz): g[s.nz + 2 * k:s.nz + 2 * k + 2] = G[o:o + len(t), :2].sum(0); o += len(t)
-        g = mu * (g + gz); g[s.nz - 1] += WYC; return WYC * yc + mu * E, g
+        g = mu * (g + gz); g[s.nz - 1] += WYC; g[s.nz + 1] += WT2; g[s.nz + 5] += WBR; return WYC * yc + WT2 * z[s.nz + 1] + WBR * z[s.nz + 5] + mu * E, g
 
     def terms(s, z):
         X, Lt = s.pts(z); d = np.linalg.norm(X[s.i] - X[s.j], axis=1) - s.need; m = s.m
@@ -63,7 +66,7 @@ class Prob(Q.Prob):
 
 
 def one(a):
-    p, seed, P, yc0 = a; s = Prob(p); n = s.n; rng = np.random.default_rng(seed); r = np.array(s.fr); P = np.array(P); D = np.linalg.norm(np.diff(P, axis=0), axis=1)
+    p, seed, P, yc0 = a; s = Prob(p); s.inb = seed % 2; n = s.n; rng = np.random.default_rng(seed); r = np.array(s.fr); P = np.array(P); D = np.linalg.norm(np.diff(P, axis=0), axis=1)
     zb = np.array([W + r[k] + D[k] / 2 if k % 2 == 0 else H - W - r[k] - D[k] / 2 for k in range(n - 1)]); z = np.r_[P.ravel(), zb, s.ze, yc0]
     g = np.arange(-30, 30.1, 1.); G = np.array(np.meshgrid(g, g)).reshape(2, -1).T; (t1, t2), _ = tv2.tubes(p); rad = [t2[0] / 2, t1[0] / 2, tv2.branches(p)[0][2] / 2]; ob = [(q, ri) for q, ri in zip(P, r)]; xy = []
     for k in range(3):       # greedy: roomiest spot, a random one of the best few
@@ -91,7 +94,8 @@ def c1_mode(p, z, ext):
     n = int(p["runs"]); nz = 3 * n + 1; lay = dict(z=list(z[:nz]), tubes_xy=np.array(z[nz:]).reshape(3, 2).tolist(), tubes_ext=ext)
     try:
         q, rep = TP.ports(p, lay, 1.5); q["bends"] = [list(map(float, b)) for b in BF.spans(np.array(lay["z"]), n)]; q["c0_cc"], q["c1_cc"] = map(float, rep["chambers_cc"]); m = AB.metrics(q); m["dc"] = max(m["ratio"])
-        return dict(f=[round(float(np.sqrt(max(v, 0)) * 343.4 / 2 / np.pi)) for v in sorted(q["c1_port"]["lam"])[1:4]], score=round(TU.score(m, -16.), 1), cents=m["cents"], dh=m["dh"], loud=m["loud"], cc=rep["chambers_cc"], lay=lay)
+        vis = sorted((round(float(np.sqrt(l) * 343.4 / 2 / np.pi)), round(abs(g[0]) * (q["c1_cc"] * 1e-6) ** .5, 2)) for l, g in zip(q["c1_port"]["lam"], q["c1_port"]["f"]) if l > 1 and abs(g[0]) * (q["c1_cc"] * 1e-6) ** .5 > .15)
+        return dict(f=[v[0] for v in vis[:3]] or [2000], vis=vis[:4], flow=rep["c1_flow"], score=round(TU.score(m, -16.), 1), cents=m["cents"], dh=m["dh"], loud=m["loud"], cc=rep["chambers_cc"], lay=lay)
     except Exception as e: return dict(f=[0], score=99., err=repr(e)[:80], lay=lay)
 
 

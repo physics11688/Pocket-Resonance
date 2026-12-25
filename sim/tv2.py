@@ -10,7 +10,7 @@ import numpy as np, numba
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import acoustics as A, tv, opt_c08_lowres as C8
 _c = os.getcwd(); os.chdir(os.path.join(HERE, "review")); import resistance_check as RC; os.chdir(_c)
-WALL = 1.5; D_OUT, H_OUT, REC = 66.0, float(os.environ.get("H_OUT", 164)), 24.0   # body outside; REC: mouthpiece receiver sunk into run 1
+WALL = float(os.environ.get("WALL", 1.3)); D_OUT, H_OUT, REC = 66.0, float(os.environ.get("H_OUT", 164)), 24.0   # body outside; REC: mouthpiece receiver sunk into run 1
 K_BEND, K_IN, K_EX, K_OUT = 1.90, 0.02, 0.39, 1.3   # fits to 3D laminar CFD columns (results/cfd_columns.json): per U-bend on the real 3D path / inlet / re-expansion / jet at the bore end
 QS = np.arange(1, 6) * 1e-4
 
@@ -92,7 +92,7 @@ def c0_side(p):
 def c1_line(p):
     """(floor, top, t1 mouth, t2 mouth) heights in mm of the long chamber c1; p["c1_z"] = as built."""
     if "c1_z" in p: return p["c1_z"]
-    zt = H_OUT - 2 * WALL - c0_height(p); z1 = zt + WALL - p["t1_L"]; z2 = max(H_OUT - WALL - WALL - p["t2_L"], 6.); return (WALL, zt, z1, min(z2, z1 - 5.)) if p.get("c1_line", 1) else None
+    zt = H_OUT - 2 * WALL - c0_height(p); z1 = zt + WALL - p["t1_L"]; z2 = max(H_OUT - WALL - WALL - p["t2_L"], 6.); return (WALL, zt, z1, min(z2, z1 - 5.)) if p.get("c1_line", 0) else None
 
 
 TPL = json.load(open(os.environ["TPL"])) if os.environ.get("TPL") else None
@@ -199,6 +199,7 @@ def tubes(p):
 def dc_tubes(p, q):
     o = 0.
     for d, l in tubes(p)[0]: v = q / (np.pi * (d * 5e-4) ** 2); re_ = A.RHO * v * d * 1e-3 / A.ETA; o += (C8.O._darcy(re_, 0.) * l / d + sum(K_PL)) * A.RHO * v * v / 2
+    o += p.get("c1_loss", 0.) * A.RHO * v * v / 2      # narrowest place on the way through c1 (potential flow, tv2_ports.py), its dynamic pressure fully lost
     return o
 
 

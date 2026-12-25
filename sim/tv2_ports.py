@@ -23,7 +23,7 @@ def voxels(M, h):
     return m, x, y, z
 
 
-def port(M, mouths, h=1.0, nm=10, f0=500.):
+def port(M, mouths, h=1.0, nm=10, f0=500., info=None):
     """mouths = [(x, y, z, r, sign)]: disc at height z, chamber on the side sign (+1 above, -1 below)."""
     m, x, y, z = voxels(M, h); idx = -np.ones(m.shape, int); idx[m] = np.arange(m.sum()); n = m.sum(); I, J = [], []
     for ax in range(3):
@@ -35,6 +35,12 @@ def port(M, mouths, h=1.0, nm=10, f0=500.):
         d = np.hypot(c[:, 0] - a, c[:, 1] - b) < r; w = (c[:, 2] - zz) * s; k = d & (w > -.5 * h); lev = np.full(m.shape[:2], np.inf); ix = np.round((c[:, :2] - [x[0], y[0]]) / h).astype(int); np.minimum.at(lev, (ix[k, 0], ix[k, 1]), w[k])
         k &= (w <= lev[ix[:, 0], ix[:, 1]] + 1e-6) & (w < 1.6 * r); assert k.any(), "mouth not on the chamber"; q[k, j] = 1. / k.sum()
     s0 = (2 * np.pi * f0 / tv2.A.C) ** 2; lu = splu((K - s0 * dv * diags(np.ones(nn))).tocsc()); lam, V = eigsh(K / dv, k=nm, sigma=s0, which="LM", OPinv=LinearOperator((nn, nn), lambda b: lu.solve(np.asarray(b, float)) * dv)); V = V / np.sqrt(dv)
+    if info is not None:       # slow flow mouth 0 -> mouth 1: how narrow is the way, compared with the mouth 1?
+        u = lu.solve(q[:, 0] - q[:, 1]) if False else splu((K + 1e-6 * dv * diags(np.ones(nn))).tocsc()).solve(q[:, 0] - q[:, 1]); v2 = np.zeros((nn, 3)); fl = np.abs(u[I] - u[J]) / hm; ax = np.argmax(np.abs(c[I] - c[J]), 1)
+        np.maximum.at(v2, (I, ax), fl); np.maximum.at(v2, (J, ax), fl); sp = np.linalg.norm(v2, axis=1); far = np.min([np.linalg.norm(c - np.array(k[:3]), axis=1) - 1.2 * k[3] for k in mouths], 0) > 0; S1 = np.pi * (mouths[1][3] * 1e-3) ** 2
+        order = np.argsort(-u); nb = 60; ub = u[order]; e = np.linspace(ub[0], ub[-1], nb + 1); b = np.clip(np.digitize(-u, -e) - 1, 0, nb - 1); ds = np.bincount(b, sp * hm ** 3, nb); vm = np.abs(np.diff(e)) / np.maximum(ds, 1e-12) * S1      # flux-mean speed per potential step, unit flow
+        s = np.cumsum(ds) * 1e3; mid = (s > 1.2 * mouths[0][3]) & (s < s[-1] - 1.2 * mouths[1][3])
+        info.update(path_mm=round(float(s[-1]), 1), mid_speed=round(float(vm[mid].max()), 2) if mid.any() else 0., speeds=[round(float(np.interp(x, s, vm)), 2) for x in np.linspace(2, s[-1] - 2, 9)])
     F = V.T @ q; full = q.T @ lu.solve(q); lam = np.where(abs(lam) < 1e-3, 0., lam); res = full - (F.T / (lam - s0)) @ F
     return dict(lam=lam.tolist(), f=F.tolist(), res=res.tolist(), cells=nn)
 
@@ -49,11 +55,12 @@ def ports(p, lay, h=1.0):
     import cad_tv2 as C
     keep = {}; rep = C.build(p, lay, ns=500, seg=32, keep=keep)[2]; t = rep["tubes_xyz"]; e = keep["bore_end"]; r8 = float(tv2.radii(p)[-1]); q = dict(p)
     q["c0_port"] = port(keep["c0"], [(e[0], e[1], e[2], r8, 1), (t[1][0], t[1][1], t[1][3], p["t1_d"] / 2, 1)], h * .75)
-    q["c1_port"] = port(keep["c1"], [(t[1][0], t[1][1], t[1][2], p["t1_d"] / 2, -1), (t[0][0], t[0][1], t[0][2], p["t2_d"] / 2, -1)], h); return q, rep
+    q["c1_port"] = port(keep["c1"], [(t[1][0], t[1][1], t[1][2], p["t1_d"] / 2, -1), (t[0][0], t[0][1], t[0][3], p["t2_d"] / 2, 1)], h, info=rep.setdefault("c1_flow", {})); q["c1_loss"] = rep["c1_flow"]["mid_speed"] ** 2; return q, rep
 
 
 if __name__ == "__main__":
     import time
     d = json.load(open(sys.argv[1] if os.path.exists(sys.argv[1]) else os.path.join(tv2.HERE, "results", sys.argv[1]))); lay = json.load(open(sys.argv[2])); t = time.time(); q, rep = ports(d["tv"], lay, float(sys.argv[4]) if len(sys.argv) > 4 else 1.)
+    print("c1 slow flow (speeds relative to the mean speed in t2)", rep["c1_flow"])
     for k in ("c0_port", "c1_port"): print(k, q[k]["cells"], "modes Hz", (np.sqrt(np.abs(np.sort(q[k]["lam"]))) * 343 / 2 / np.pi).round()[:6])
     print(round(time.time() - t, 1), "s"); json.dump(dict(d, tv=q), open(sys.argv[3], "w"), indent=1)

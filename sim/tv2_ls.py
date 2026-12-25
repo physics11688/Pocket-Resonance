@@ -12,7 +12,7 @@ E = lambda k, d: float(os.environ.get(k, d))
 DC, OCC, LOUD, RUNS, NPT, NBR, VENT = E("DC", 1.09), E("OCC", -5), E("LOUD", -14), int(E("RUNS", 7)), int(E("NPT", 13)), int(E("NBR", 2)), int(E("VENT", 0))
 WD, WO, WS, WPH = E("WD", 60), E("WO", .05), E("WS", .15), E("WPH", 1.)
 F = np.arange(60., 2000., 4.); WARP = 2 ** (E("WARPC", 2.5) / 1200)
-M = Q7.E.Model(F / WARP, n=140); ZT = Q7.E.Model(F, n=140).zt * 10 ** (E("C6UP", 0) / 20 * np.exp(-((F - 908) / 45) ** 2))   # C6UP: ask for a taller 8th-partial peak (dB)
+M = Q7.E.Model(F / WARP, n=140); ZT = Q7.E.Model(F, n=140).zt * 10 ** ((E("C6UP", 0) * np.exp(-((F - 908) / 45) ** 2) + E("C4UP", 0) * np.exp(-((F - 233) / 25) ** 2) + E("E5UP", 0) * np.exp(-((F - 584) / 30) ** 2)) / 20)   # C6UP: ask for a taller 8th-partial peak (dB)
 NOSCR = int(E("NOSCR", 0))     # 1: no screens, box = plain 1 cc junction
 W = np.clip(np.abs(ZT) / np.median(np.abs(ZT)), .15, 12) ** E("WEX", .5); W *= np.where(F < 190, E("WLO", .35), 1) * np.where(F > 1100, E("WHF", .6), 1); W /= np.sqrt(np.mean(W ** 2))
 PEAK = np.array([233, 350, 466, 587, 699, 932.]); W = np.where(abs(F - 233) < 60, W * E("WC4", 1), W)
@@ -25,8 +25,8 @@ A0 = (3.6, 6.5); AR = (E("AMIN", 4.2), E("AMAX", 9.5))
 
 
 NT = int(E("NT", 0))            # >0: plain-tube exhaust with NT tubes (no screens, no diffusers)
-TB = dict(c0_cc=(E("C0MIN", 2), 90))
-for _i in range(1, NT + 1): TB.update({f"t{_i}_d": (8, E("TDMAX", 22)), f"t{_i}_L": (4, 140)}); TB.update({f"c{_i}_cc": (8, E("C1MAX", 160))} if _i < NT else {})
+TB = dict(c0_cc=(E("C0MIN", 2), E("C0MAX", 90)))
+for _i in range(1, NT + 1): TB.update({f"t{_i}_d": (8, E("TDMAX", 22)), f"t{_i}_L": (4, 140) if _i > 1 else (E("T1MIN", 4), E("T1MAX", 140))}); TB.update({f"c{_i}_cc": (8, E("C1MAX", 160))} if _i < NT else {})
 
 
 def keys_bounds():
