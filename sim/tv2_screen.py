@@ -2,6 +2,7 @@
 {shift 0, shift +5 c, NMC printed copies}.  short = mean over copies of the summed shortfall re trumpet (no 7th partial);
 pit = mean |cents| of the six notes.  Usage: python3 tv2_screen.py <in.jsonl> <out.jsonl> <max_cost> <limit>"""
 import os, sys, json
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")   # the pool hangs with threaded BLAS
 import numpy as np
 from multiprocessing import Pool
 import feel_robust as FR, lip_sim as L, tv2

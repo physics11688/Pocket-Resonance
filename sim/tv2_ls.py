@@ -2,14 +2,14 @@
 Residuals: complex log(Z_device / Z_trumpet), weighted towards the peaks, 60-2000 Hz, plus hinge residuals for
 static loss (DC), occupancy (OCC), bore length that fits the 7-run layout, loudness (LOUD) and smooth radii.
 Gauss-Newton needs smooth residuals: no peak picking here (that is what stopped Powell/L-BFGS before).
-Usage: DC=1.09 OCC=430 LOUD=-14 RUNS=7 NPT=13 NBR=2 VENT=0|1 python3 tv2_ls.py <seed0> <nseeds> <out.jsonl> [start.json]"""
+Usage: DC=1.09 OCC=0 LOUD=-14 RUNS=7 NPT=13 NBR=2 VENT=0|1 python3 tv2_ls.py <seed0> <nseeds> <out.jsonl> [start.json]"""
 import os, sys, json, time
 import numpy as np
 from scipy.optimize import least_squares
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import tv, tv2, opt_c07_quiet as Q7, feel_robust as FR
 E = lambda k, d: float(os.environ.get(k, d))
-DC, OCC, LOUD, RUNS, NPT, NBR, VENT = E("DC", 1.09), E("OCC", 430), E("LOUD", -14), int(E("RUNS", 7)), int(E("NPT", 13)), int(E("NBR", 2)), int(E("VENT", 0))
+DC, OCC, LOUD, RUNS, NPT, NBR, VENT = E("DC", 1.09), E("OCC", 0), E("LOUD", -14), int(E("RUNS", 7)), int(E("NPT", 13)), int(E("NBR", 2)), int(E("VENT", 0))
 WD, WO, WS, WPH = E("WD", 60), E("WO", .05), E("WS", .15), E("WPH", 1.)
 F = np.arange(60., 2000., 4.); WARP = 2 ** (E("WARPC", 2.5) / 1200)
 M = Q7.E.Model(F / WARP, n=140); ZT = Q7.E.Model(F, n=140).zt

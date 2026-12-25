@@ -10,8 +10,8 @@ import numpy as np, numba
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import acoustics as A, tv, opt_c08_lowres as C8
 _c = os.getcwd(); os.chdir(os.path.join(HERE, "review")); import resistance_check as RC; os.chdir(_c)
-WALL = 1.5; D_OUT, H_OUT = 66.0, 160.0
-K_BEND, K_TR, K_IN = 1.6, 1.25, 0.5      # CFD fits at 0.3 L/s (see cfd/path_dc.py); per 180-degree bend / inlet diffusion
+WALL = 1.5; D_OUT, H_OUT, REC = 66.0, 164.0, 24.0   # body outside; REC: mouthpiece receiver sunk into run 1
+K_BEND, K_TR, K_IN, K_OUT = 1.6, 1.25, 0.5, 1.3      # CFD fits at 0.3 L/s (see cfd/path_dc.py); per 180-degree bend / inlet diffusion
 QS = np.arange(1, 6) * 1e-4
 
 
@@ -95,7 +95,7 @@ def dc(p, q):
     a = radii(p) * 1e-3; n = len(a); xs = np.linspace(0, 1, n); vx = min(p.get("vx", 1.0), 1.0); L = p["L_mm"] * 1e-3
     s = (np.arange(120) + .5) / 120 * vx; r = np.interp(s, xs, a); dy = lambda r: A.RHO * (q / np.pi / r ** 2) ** 2 / 2
     runs = int(p.get("runs", 7)); sb = np.arange(1, runs) / runs; sb = sb[sb < vx]
-    return float(RC.friction(q, r, np.full(120, L * vx / 120)) + K_IN * dy(a[0]) + K_BEND * np.sum(dy(np.interp(sb, xs, a)))) + tv.dc_vent(p, q)
+    return float(RC.friction(q, r, np.full(120, L * vx / 120)) + K_IN * dy(a[0]) + K_BEND * np.sum(dy(np.interp(sb, xs, a))) + K_OUT * dy(np.interp(vx, xs, a))) + tv.dc_vent(p, q)
 
 
 @functools.lru_cache(None)
@@ -108,18 +108,29 @@ def dc_ratio(p):
     return max((trumpet(q)[0] + dc(p, q)) / sum(trumpet(q)) for q in QS)
 
 
+def run_radii(p):
+    a = radii(p); n = int(p.get("runs", 7)); x = np.linspace(0, 1, len(a)); return np.array([np.interp(np.linspace(k / n, (k + 1) / n, 30), x, a).max() for k in range(n)])
+
+
+def exhaust_cc(p):
+    """volume the free segment must hold: chambers (net) + tubes with walls + 4 partitions of 1.5 mm + branches (cc)."""
+    t = lambda d, l: np.pi * (d / 2 + WALL) ** 2 * l * 1e-3; bell = lambda d: np.pi * (1.6 * d / 2) ** 2 * 3.43 * d * .35e-3
+    v = p["muff_cc"] + p["muff2_cc"] + np.pi * p["box_d_mm"] ** 2 / 4 * p["box_L_mm"] * 1e-3
+    v += sum(t(p[k + "_d_mm"], p[k + "_L_mm"]) + bell(p[k + "_d_mm"]) for k in ("vent", "conn", "out"))
+    return float(v + sum(t(d, l) for _, l, d in branches(p)) + 4 * WALL * 1.3)
+
+
 def occupancy(p):
-    """solid + air (cc) the parts need, walls included; the body interior is ~489 cc."""
-    a = radii(p); r = np.interp((np.arange(100) + .5) / 100, np.linspace(0, 1, len(a)), a); W = WALL
-    t = np.pi * np.mean((r + W) ** 2) * p["L_mm"] + sum(np.pi * (d / 2 + W) ** 2 * l for _, l, d in branches(p))
-    t += sum(np.pi * (p[d] / 2 + W) ** 2 * p[l] for d, l in (("vent_d_mm", "vent_L_mm"), ("conn_d_mm", "conn_L_mm"), ("out_d_mm", "out_L_mm")))
-    return float(t * 1e-3 + 1.3 * (p["muff_cc"] + p["muff2_cc"] + np.pi * p["box_d_mm"] ** 2 / 4 * p["box_L_mm"] * 1e-3))
+    """cc by which the exhaust overfills the free segment (<= 0 fits).  Segment = free cross-section minus ~72 cc of
+    voids between the runs (from tv2_layout.solve on four designs: 61-71 cc)."""
+    r = run_radii(p); h = H_OUT - 2 * WALL
+    return exhaust_cc(p) - (np.pi * (D_OUT / 2 - WALL) ** 2 - np.pi * np.sum((r + WALL / 2) ** 2)) * h * 1e-3 + 72
 
 
 def run_need(p):
-    """bore length the 7-run hexagon layout offers minus L_mm (>= 0 fits)."""
-    a = radii(p); am = float(np.max(a)); ro = (D_OUT / 2 - WALL) - am; Rb = ro / 2; n = int(p.get("runs", 7))
-    h = H_OUT - 2 * WALL - 2 * (Rb + am); return n * h + (n - 1) * np.pi * Rb + (Rb + am) * 2 - p["L_mm"]
+    """bore length that n straight runs offer (neighbours share a wall: bend radius = bore radius + W/2) minus L_mm."""
+    am = float(np.max(radii(p))); Rb = am + WALL / 2; n = int(p.get("runs", 7)); h = H_OUT - 2 * WALL - 2 * (Rb + am)
+    return n * h + (n - 1) * np.pi * Rb + (Rb + am) * 2 - REC - p["L_mm"]
 
 
 def load(r):
