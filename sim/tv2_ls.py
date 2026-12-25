@@ -9,12 +9,13 @@ from scipy.optimize import least_squares
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import tv, tv2, opt_c07_quiet as Q7, feel_robust as FR
 E = lambda k, d: float(os.environ.get(k, d))
-DC, OCC, LOUD, RUNS, NPT, NBR, VENT = E("DC", 1.09), E("OCC", 0), E("LOUD", -14), int(E("RUNS", 7)), int(E("NPT", 13)), int(E("NBR", 2)), int(E("VENT", 0))
+DC, OCC, LOUD, RUNS, NPT, NBR, VENT = E("DC", 1.09), E("OCC", -5), E("LOUD", -14), int(E("RUNS", 7)), int(E("NPT", 13)), int(E("NBR", 2)), int(E("VENT", 0))
 WD, WO, WS, WPH = E("WD", 60), E("WO", .05), E("WS", .15), E("WPH", 1.)
 F = np.arange(60., 2000., 4.); WARP = 2 ** (E("WARPC", 2.5) / 1200)
-M = Q7.E.Model(F / WARP, n=140); ZT = Q7.E.Model(F, n=140).zt
-W = np.clip(np.abs(ZT) / np.median(np.abs(ZT)), .15, 12) ** E("WEX", .5); W *= np.where(F < 190, .35, 1) * np.where(F > 1100, E("WHF", .6), 1); W /= np.sqrt(np.mean(W ** 2))
-PEAK = np.array([233, 350, 466, 587, 699, 932.])
+M = Q7.E.Model(F / WARP, n=140); ZT = Q7.E.Model(F, n=140).zt * 10 ** (E("C6UP", 0) / 20 * np.exp(-((F - 908) / 45) ** 2))   # C6UP: ask for a taller 8th-partial peak (dB)
+NOSCR = int(E("NOSCR", 0))     # 1: no screens, box = plain 1 cc junction
+W = np.clip(np.abs(ZT) / np.median(np.abs(ZT)), .15, 12) ** E("WEX", .5); W *= np.where(F < 190, E("WLO", .35), 1) * np.where(F > 1100, E("WHF", .6), 1); W /= np.sqrt(np.mean(W ** 2))
+PEAK = np.array([233, 350, 466, 587, 699, 932.]); W = np.where(abs(F - 233) < 60, W * E("WC4", 1), W)
 for c in PEAK: W = np.where(abs(F - c) < .035 * c, W * E("WPK", 1.5), W)
 import tv_opt as T
 
@@ -23,8 +24,13 @@ B = dict(L_mm=(850, 1250), box_d_mm=(12, 40), box_L_mm=(8, 60), r1=(.02, 6), r2=
 A0 = (3.6, 6.5); AR = (E("AMIN", 4.2), E("AMAX", 9.5))
 
 
+NT = int(E("NT", 0))            # >0: plain-tube exhaust with NT tubes (no screens, no diffusers)
+TB = dict(c0_cc=(2, 90))
+for _i in range(1, NT + 1): TB.update({f"t{_i}_d": (8, 22), f"t{_i}_L": (4, 140)}); TB.update({f"c{_i}_cc": (8, 160)} if _i < NT else {})
+
+
 def keys_bounds():
-    b = dict(B); b.update({f"a{i}": (A0 if i == 0 else AR) for i in range(NPT)})
+    b = dict(L_mm=B["L_mm"], **TB) if NT else dict(B); b.update({f"a{i}": (A0 if i == 0 else AR) for i in range(NPT)})
     for j in range(NBR): b.update({f"b{j}x": (.05, .97), f"b{j}L": (15, 330), f"b{j}d": (3., 9.)})
     if VENT: b["vx"] = (.45, .99)
     return b
@@ -32,9 +38,11 @@ def keys_bounds():
 
 BB = keys_bounds(); K = list(BB); LO = np.array([BB[k][0] for k in K]); HI = np.array([BB[k][1] for k in K]); LOGK = np.array([k in ("r1", "r2", "r3") for k in K])
 def dec(x):
-    v = LO + (HI - LO) * x; v = np.where(LOGK, LO * (HI / LO) ** x, v); return dict(zip(K, map(float, v)), runs=RUNS)
+    v = LO + (HI - LO) * x; v = np.where(LOGK, LO * (HI / LO) ** x, v); p = dict(zip(K, map(float, v)), runs=RUNS)
+    if NOSCR and not NT: p.update(box_d_mm=14., box_L_mm=6.5, r1=0., r2=0., r3=0.)
+    return p
 def enc(p):
-    v = np.array([p[k] for k in K], float); x = (v - LO) / (HI - LO); x[LOGK] = (np.log(np.maximum(v, 1e-9) / LO) / np.log(HI / LO))[LOGK]; return np.clip(x, .003, .997)
+    v = np.clip(np.array([p[k] for k in K], float), LO, HI); x = (v - LO) / (HI - LO); x[LOGK] = (np.log(np.maximum(v, 1e-9) / LO) / np.log(HI / LO))[LOGK]; return np.clip(x, .003, .997)
 
 
 def res(x, full=False):
@@ -61,5 +69,5 @@ if __name__ == "__main__":
     for s in range(s0, s0 + n):
         t = time.time(); r = least_squares(res, start(s, src), bounds=(0, 1), diff_step=1e-4, max_nfev=int(E("NFEV", 40)), x_scale="jac", method="trf")
         p = dec(r.x); m = res(r.x, True); z = tv2.evaluate(T.M, p)[0]; pk, hh = T.peaks(z); m.update(cost=float(r.cost), cents=np.round(1200 * np.log2(pk / T.PT), 1).tolist(), dh=np.round(hh - T.HT, 2).tolist())
-        with open(out, "a") as f: f.write(json.dumps(dict(seed=s, cfg=dict(DC=DC, OCC=OCC, LOUD=LOUD, RUNS=RUNS, NPT=NPT, NBR=NBR, VENT=VENT, **{k: E(k, 0) for k in ("WPK", "WPH", "WEX", "WHF")}), m=m, tv=p)) + "\n")
+        with open(out, "a") as f: f.write(json.dumps(dict(seed=s, cfg=dict(DC=DC, OCC=OCC, LOUD=LOUD, RUNS=RUNS, NPT=NPT, NBR=NBR, VENT=VENT, H_OUT=tv2.H_OUT, NOSCR=NOSCR, NT=NT, C6UP=E("C6UP", 0), **{k: E(k, 0) for k in ("WPK", "WPH", "WEX", "WHF", "WLO")}), m=m, tv=p)) + "\n")
         print(f"s{s} cost {r.cost:.2f} fit {m['fit']:.2f} dc {m['dc']:.3f} occ {m['occ']:.0f} need {m['need']:.0f} loud {m['loud']:.1f} c {m['cents']} dh {m['dh']} {time.time()-t:.0f}s", flush=True)

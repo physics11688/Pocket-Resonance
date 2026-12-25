@@ -126,6 +126,10 @@ def perturb(d, rng):
                 p[k] += rng.normal(0, 0.5)
             elif k.endswith("_cc"):
                 p[k] *= 1 + rng.normal(0, 0.01)
+            elif k[0] == "t" and k[2:] == "_d":
+                p[k] += off + rng.normal(0, 0.05)
+            elif k[0] == "t" and k[2:] == "_L":
+                p[k] += rng.normal(0, 0.5)
             elif k[0] == "r" and k[1:].isdigit():
                 p[k] *= 1 + rng.normal(0, 0.1)
         p["L_mm"] += rng.normal(0, 0.5)
