@@ -25,8 +25,8 @@ A0 = (3.6, 6.5); AR = (E("AMIN", 4.2), E("AMAX", 9.5))
 
 
 NT = int(E("NT", 0))            # >0: plain-tube exhaust with NT tubes (no screens, no diffusers)
-TB = dict(c0_cc=(2, 90))
-for _i in range(1, NT + 1): TB.update({f"t{_i}_d": (8, E("TDMAX", 22)), f"t{_i}_L": (4, 140)}); TB.update({f"c{_i}_cc": (8, 160)} if _i < NT else {})
+TB = dict(c0_cc=(E("C0MIN", 2), 90))
+for _i in range(1, NT + 1): TB.update({f"t{_i}_d": (8, E("TDMAX", 22)), f"t{_i}_L": (4, 140)}); TB.update({f"c{_i}_cc": (8, E("C1MAX", 160))} if _i < NT else {})
 
 
 def keys_bounds():

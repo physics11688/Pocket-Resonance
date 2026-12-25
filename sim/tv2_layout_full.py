@@ -85,6 +85,16 @@ def compact(p, z, ext, neck=3., h=.8):
     big = lab == 1 + np.argmax(np.bincount(lab.ravel())[1:]); return float((nd.distance_transform_edt(~big) * h < neck).sum() * h ** 3 * 1e-3)
 
 
+def c1_mode(p, z, ext):
+    """first mode (Hz) of c1 as it would be printed, and the score of the design with 3D chambers: high mode = no necks."""
+    import tv2_ports as TP, tv2_asbuilt as AB, tv2_bend_fem as BF, tv2_tune as TU
+    n = int(p["runs"]); nz = 3 * n + 1; lay = dict(z=list(z[:nz]), tubes_xy=np.array(z[nz:]).reshape(3, 2).tolist(), tubes_ext=ext)
+    try:
+        q, rep = TP.ports(p, lay, 1.5); q["bends"] = [list(map(float, b)) for b in BF.spans(np.array(lay["z"]), n)]; q["c0_cc"], q["c1_cc"] = map(float, rep["chambers_cc"]); m = AB.metrics(q); m["dc"] = max(m["ratio"])
+        return dict(f=[round(float(np.sqrt(max(v, 0)) * 343.4 / 2 / np.pi)) for v in sorted(q["c1_port"]["lam"])[1:4]], score=round(TU.score(m, -16.), 1), cents=m["cents"], dh=m["dh"], loud=m["loud"], cc=rep["chambers_cc"], lay=lay)
+    except Exception as e: return dict(f=[0], score=99., err=repr(e)[:80], lay=lay)
+
+
 def solve(p, seeds=16, pool=4):
     with Pool(pool) as q:
         S = q.map(Q.start2d, [(p, s) for s in range(640)], chunksize=16); S = sorted([x for x in S if x[1] < 2e-2 and x[2] < 26], key=lambda x: x[0]); T = []
@@ -95,6 +105,11 @@ def solve(p, seeds=16, pool=4):
     if ok:                     # rank by the compact chamber volume (voxels, necks >= 6 mm)
         with Pool(pool) as q: V = q.starmap(compact, [(p, x[2], x[3]) for x in ok])
         o["compact_c1_cc"] = sorted([round(v, 1) for v in V], reverse=True)[:5]; b = ok[int(np.argmax(V))]
+        if os.environ.get("MODES"):
+            with Pool(pool) as q: V = q.starmap(c1_mode, [(p, x[2], x[3]) for x in ok], chunksize=1)
+            with open(os.environ["MODES"], "a") as fo:
+                for v in V: fo.write(json.dumps(v) + "\n")
+            k = int(np.argmax([v["f"][0] for v in V])); b = ok[k]; o["modes"] = sorted([(v["f"][0], v["score"]) for v in V], reverse=True)
     else: b = R[0]
     z = b[2]; nz = 3 * n + 1; sp = np.linalg.norm(np.diff(np.array(z[:2 * n]).reshape(n, 2), axis=0), axis=1) / 2
     o.update(margins={k: round(v, 2) for k, v in b[1].items()}, bend_R=sp.round(2).tolist(), z=z[:nz], tubes_xy=np.array(z[nz:]).reshape(3, 2).tolist(), tubes_ext=b[3]); return o

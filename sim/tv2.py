@@ -5,7 +5,7 @@
    the device (runs-1 U-bends) and the trumpet (2 U-bends, valves ignored),
  - occupancy of a bottle-sized body (66 x 160 mm, walls 1.5 mm shared between neighbours).
 Computed (1D acoustics + CFD-calibrated loss), not measured.  Design dict: {"model": "tv2", "tv": {...}}."""
-import os, sys, re, functools
+import json, os, sys, re, functools
 import numpy as np, numba
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import acoustics as A, tv, opt_c08_lowres as C8
@@ -83,13 +83,47 @@ def bend_m(p, L):
     return f
 
 
+def c0_side(p):
+    """extra t1 length (mm) for the sideways flow from the bore end to t1 through the layer c0 of height h: source and sink
+    at distance d in a half-open layer, S 2 ln(d/a) / (pi h).  Nominal d: t1 touching the last run."""
+    d1 = p["t1_d"]; h = p.get("c0_h", c0_height(p)); a8 = float(radii(p)[-1]); d = p.get("c0_d", a8 + d1 / 2 + WALL + .3); return np.pi * d1 ** 2 / 4 * 2 * np.log(d / np.sqrt(a8 * d1 / 2)) / (np.pi * h)
+
+
+def c1_line(p):
+    """(floor, top, t1 mouth, t2 mouth) heights in mm of the long chamber c1; p["c1_z"] = as built."""
+    if "c1_z" in p: return p["c1_z"]
+    zt = H_OUT - 2 * WALL - c0_height(p); z1 = zt + WALL - p["t1_L"]; z2 = max(H_OUT - WALL - WALL - p["t2_L"], 6.); return (WALL, zt, z1, min(z2, z1 - 5.)) if p.get("c1_line", 1) else None
+
+
+TPL = json.load(open(os.environ["TPL"])) if os.environ.get("TPL") else None
+
+
+def template(p):
+    """search mode: chambers of a real layout (TPL = file with c0_port, c1_port, c0_cc, c1_cc), modes scaled to the wanted volume."""
+    o = {}
+    for k in ("c0", "c1"): q = TPL[k + "_port"]; o[k + "_port"] = dict(q, f=(np.array(q["f"]) * np.sqrt(TPL[k + "_cc"] / p[k + "_cc"])).tolist())
+    return o
+
+
 def evaluate(m, p):
     w = np.asarray(m.w, float); a = radii(p) * 1e-3; n = len(a); L = p["L_mm"] * 1e-3; xs = np.linspace(0, L, n)
     if "c0_cc" in p:
-        tb, cc = tubes(p); v = Ops(); lump = lambda c: v.cyl(.02, c * 1e-6 / (np.pi * .02 ** 2)); lump(cc[0])
+        tb, cc = tubes(p); v = Ops(); lump = lambda c: v.cyl(.02, c * 1e-6 / (np.pi * .02 ** 2)); g1 = c1_line(p); res = lambda t: sum(K_PL) * A.RHO * C8.FLOW / (np.pi * t * t) ** 2
+        if "c0_port" not in p and TPL: p = dict(p, **template(p))
+        if "c0_port" in p:             # chambers solved in 3D on the printable solid (tv2_ports.py)
+            from tv2_ports import abcd
+            mul = lambda a, b: np.array([a[0] * b[0] + a[1] * b[2], a[0] * b[1] + a[1] * b[3], a[2] * b[0] + a[3] * b[2], a[2] * b[1] + a[3] * b[3]])
+            (d1, l1), (d2, l2) = tb; t = d2 * 5e-4; V = mul(mul(mul(abcd(p["c0_port"], w, A.RHO, A.C), Ops().cyl(d1 * 5e-4, l1 * 1e-3).series(res(d1 * 5e-4)).run(w)), abcd(p["c1_port"], w, A.RHO, A.C)), Ops().cyl(t, l2 * 1e-3 + .55 * t).series(res(t)).run(w))
+            return _bore(m, p, w, V, A.z_rad(w, t))
+        lump(cc[0])
         for i, (d, l) in enumerate(tb):
-            t = d * 5e-4; v.cyl(t, (l + (C0X if i == 0 else 0)) * 1e-3 + (1.1 if i < len(tb) - 1 else .55) * t).series(sum(K_PL) * A.RHO * C8.FLOW / (np.pi * t * t) ** 2)   # end corrections 0.55 a into a chamber
-            if i < len(tb) - 1: lump(cc[i + 1])
+            t = d * 5e-4; v.cyl(t, (l + (c0_side(p) if i == 0 else 0)) * 1e-3 + (1.1 if i < len(tb) - 1 else .55) * t).series(sum(K_PL) * A.RHO * C8.FLOW / (np.pi * t * t) ** 2)   # end corrections 0.55 a into a chamber
+            if i == 0 and g1:          # c1 as a vertical duct: t1 enters at z1, t2 leaves at z2, closed stubs beyond
+                zf, zt, z1, z2 = g1; rc = np.sqrt(cc[1] * 1e-6 / (np.pi * (zt - zf) * 1e-3)); stub = lambda L: (lambda b: b[2] / b[0])(Ops().cyl(rc, L * 1e-3).run(w))
+                if zt - z1 > .5: v.shunt(stub(zt - z1))
+                v.cyl(rc, (z1 - z2) * 1e-3)
+                if z2 - zf > .5: v.shunt(stub(z2 - zf))
+            elif i < len(tb) - 1: lump(cc[i + 1])
         ax = t; V = v.run(w); return _bore(m, p, w, V, A.z_rad(w, ax))
     ax = 1.6 * p["out_d_mm"] * 5e-4; v = Ops().tube(p["vent_d_mm"], p["vent_L_mm"]); ch = lambda cc: v.cyl(.025, cc * 1e-6 / (np.pi * .025 ** 2))
     ch(p["muff_cc"]); v.tube(p["conn_d_mm"], p["conn_L_mm"]); ch(p["muff2_cc"]); v.tube(p["out_d_mm"], p["out_L_mm"]).cyl(ax, .6 * ax)
@@ -100,7 +134,7 @@ def _bore(m, p, w, V, zr):
     """bore + branches loaded by the exhaust chain V (2x2, bore side first) radiating into zr."""
     a = radii(p) * 1e-3; n = len(a); L = p["L_mm"] * 1e-3; xs = np.linspace(0, L, n); plain = "c0_cc" in p
     den = V[2] * zr + V[3]; Yv = den / (V[0] * zr + V[1])
-    Rb = .0175 if plain else max(p["box_d_mm"] * 5e-4, a[-1] * 1.05); mass = 1j * w * A.RHO * .6 * a[-1] * (1 - a[-1] / Rb) / (np.pi * a[-1] ** 2)
+    Rb = .0175 if plain else max(p["box_d_mm"] * 5e-4, a[-1] * 1.05); mass = 0. if "c0_port" in p else 1j * w * A.RHO * .6 * a[-1] * (1 - a[-1] / Rb) / (np.pi * a[-1] ** 2)
     if plain: Yab = 0.
     else:
         Rx = p["box_d_mm"] * 5e-4; Lb = p["box_L_mm"] * 1e-3; ab = Ops()

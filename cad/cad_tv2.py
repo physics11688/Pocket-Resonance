@@ -60,10 +60,32 @@ def place(mask, zz, g, items, seeds=400):
     return (best[1] if best else None), [round(float(v.max()), 2) for _, v in cand]
 
 
+def mitre(M, x, y, z0, on=True):
+    """cut the lower end by a 45-degree plane through the axis at z0, lowest at the skin side (self-supporting print)."""
+    if not on: return M
+    e = np.array([x, y]) / np.hypot(x, y); n = np.array([e[0], e[1], 1.]) / np.sqrt(2); return M.trim_by_plane(tuple(n), float(n @ [x, y, z0]))
+
+
+def split(body, p, lay):
+    """two printable parts: lower body (as is) and cap (print upside down); the plane lies below every top bend."""
+    n = int(p["runs"]); _, zb, _, _ = Q.unpack(np.array(lay["z"]), n); zs = float(min(zb[1::2])) - 1.; lo = body.trim_by_plane((0, 0, -1), -zs); cap = body.trim_by_plane((0, 0, 1), zs)
+    sec = body.slice(zs); hole = []; g = np.arange(-31, 31.1, 1.)      # two 1.9 mm holes for filament dowels where the section is solid
+    pts = [np.array(q) for q in sec.to_polygons()]; from_edge = lambda c: min(np.min(np.hypot(*(np.r_[q, q[:1]][:-1] + (np.roll(q, -1, 0) - q) * np.clip((((c - q) * (np.roll(q, -1, 0) - q)).sum(1) / np.maximum(((np.roll(q, -1, 0) - q) ** 2).sum(1), 1e-9)), 0, 1)[:, None] - c).T)) for q in pts)
+    inside = lambda c: not (CS.circle(.3, 8).translate(tuple(c)) - sec).area() > .02
+    cand = sorted([(from_edge(np.array([x, y])), x, y) for x in g for y in g if x * x + y * y < 31 ** 2 and inside((x, y))], reverse=True); keep = []
+    for d, x, y in cand:
+        if d > 1.5 and all(np.hypot(x - a, y - b) > 25 for a, b in keep): keep.append((x, y))
+        if len(keep) == 3: break
+    for x, y in keep: lo -= cyl(x, y, zs - 5, zs + 1, .95); cap -= cyl(x, y, zs - 1, zs + 5, .95)
+    return lo, cap.translate((0, 0, -tv2.H_OUT)).rotate((180, 0, 0)), zs, [[float(a), float(b)] for a, b in keep]
+
+
 big = lambda M: sorted(M.decompose(), key=lambda q: -q.volume())[0]
 
 
-def build(p, lay, ns=1000, seg=48):
+# c1 ends C1_TOP = p["c1_top"] (20 mm) above the mouth of t1: the dead gaps beside t1 made a 550-650 Hz resonance (3D);
+# with 20 mm the first mode sits near 800 Hz, on the 7th partial, which is not used.
+def build(p, lay, ns=1000, seg=48, keep=None):
     """8-run (even) layout: the bore ends at the top in c0; t1 goes down through the partition into c1 (bottom); t2 starts low
     in c1, rises through c0 and leaves through the side of the body just below the top."""
     n = int(p["runs"]); assert n % 2 == 0; z = np.array(lay["z"]); L = p["L_mm"]; a = tv2.radii(p); (t1, t2), cc = tv2.tubes(p); rep = {}
@@ -82,7 +104,7 @@ def build(p, lay, ns=1000, seg=48):
     else: XY, room = place(mask, zz, g, items)
     rep["tube_room_radius"] = room; rep["tube_radius"] = [round(i[0] - W, 2) for i in items]
     if XY is None: rep["fail"] = "tubes do not fit"; return None, None, rep
-    tub = [(XY[k][0], XY[k][1], items[k][1], items[k][2], items[k][0] - W) for k in range(len(items))]; outer = MF.batch_boolean([cyl(x, y, z0 - (W if k > 1 else 0), z1 + (W if k != 1 else 0), q + W) for k, (x, y, z0, z1, q) in enumerate(tub)], m3.OpType.Add)
+    tub = [(XY[k][0], XY[k][1], items[k][1], items[k][2], items[k][0] - W) for k in range(len(items))]; outer = MF.batch_boolean([mitre(cyl(x, y, z0 - (W if k > 1 else q + W), z1 + (W if k != 1 else 0), q + W), x, y, z0, k < 2) for k, (x, y, z0, z1, q) in enumerate(tub)], m3.OpType.Add)
     x, y = tub[0][:2]; e = np.array([x, y]) / np.hypot(x, y); zs = out_z - t2[0] / 2; sp = np.linspace([x, y, zs], [*(e * (RO + 3)), zs], 8); side = sweep(sp, np.full(8, t2[0] / 2)); rep["outlet_dir_deg"] = round(float(np.degrees(np.arctan2(y, x))), 1)
     hole = []; skin = [sweep(np.linspace([x, y, zs], [*(e * RO), zs], 6), np.full(6, t2[0] / 2 + W))]
     for (b, l, d), (bx, by) in zip(br, XY[2:]):
@@ -95,9 +117,10 @@ def build(p, lay, ns=1000, seg=48):
             m = (lo + hi) / 2; v = big(J(M.trim_by_plane((0, 1, 0), m))).volume(); lo, hi = (m, hi) if v > vol * 1e3 else (lo, m)
         return big(J(M.trim_by_plane((0, 1, 0), lo))), lo
     c0, rep["c0_cut_y"] = cut(core.trim_by_plane((0, 0, 1), zp + W), cc[0], cyl(e3[0], e3[1], zp + W - .01, H - W, a[-1]) ^ cyl(0, 0, 0, H, RI))
-    c1, rep["c1_cut_y"] = cut(core.trim_by_plane((0, 0, -1), -zp), cc[1]); rep["yc"] = round(yc, 2)
+    c1, rep["c1_cut_y"] = cut(core.trim_by_plane((0, 0, -1), -min(zp, items[1][1] + p.get("c1_top", 20.))), cc[1]); rep["yc"] = round(yc, 2)
     rep["chambers_cc"] = [round(q.volume() * 1e-3, 1) for q in (c0, c1)]; rep["model_cc"] = [round(q, 1) for q in cc]; rep["tubes_xyz"] = [[round(float(v), 1) for v in q] for q in tub]
-    tin = [cyl(x, y, z0 - (.01 if k < 2 else 0), z1 + (.01 if k == 1 else 0), q) for k, (x, y, z0, z1, q) in enumerate(tub)]
+    if keep is not None: keep.update(c0=c0, c1=c1, bore_end=e3, core=core, zp=zp, yc=yc); return None, None, rep
+    tin = [mitre(cyl(x, y, z0 - (q + W + .01 if k < 2 else 0), z1 + (.01 if k == 1 else 0), q), x, y, z0 - .01, k < 2) for k, (x, y, z0, z1, q) in enumerate(tub)]
     air = MF.batch_boolean([bore, side, c0, c1] + tin + hole, m3.OpType.Add); body = cyl(0, 0, 0, H, RO) - air
     rep.update(air_components=len([1 for c in air.decompose() if c.volume() > 1]), body_components=len([1 for c in body.decompose() if c.volume() > 1]), body_cc=round(body.volume() * 1e-3, 1), air_cc=round(air.volume() * 1e-3, 1), size_mm=[RO * 2, RO * 2, H], pla_g=round(body.volume() * 1.24e-3))
     G = lambda A, C: round(A.min_gap(C, 6.), 2); rep["gap_bore_c0_c1"] = [G(bore, c0), G(bore, c1)]; rep["gap_bore_tubes"] = [G(bore, q) for q in tin]; rep["gap_tubes"] = [G(x, y) for i, x in enumerate(tin) for y in tin[i + 1:]]; rep["gap_c0_c1"] = G(c0, c1); rep["gap_side_c0_c1"] = [G(side, c0), G(side, c1)]; rep["gap_hole_c1"] = [G(q, c1) for q in hole]; rep["gap_t2_c0"] = G(tin[0], c0)
@@ -111,4 +134,4 @@ def save(M, fn):
 if __name__ == "__main__":
     f = sys.argv[1]; d = json.load(open(f if os.path.exists(f) else os.path.join(ROOT, "sim/results", f)))["tv"]; lay = json.load(open(sys.argv[2])); body, air, rep = build(d, lay); os.makedirs(sys.argv[3], exist_ok=True)
     if body is None: print(json.dumps(rep, indent=0)); sys.exit(1)
-    json.dump(lay, open(os.path.join(sys.argv[3], "layout.json"), "w")); save(body, os.path.join(sys.argv[3], "body.stl")); save(air, os.path.join(sys.argv[3], "air.stl")); json.dump(rep, open(os.path.join(sys.argv[3], "report.json"), "w"), indent=1); print(json.dumps(rep, indent=0))
+    json.dump(lay, open(os.path.join(sys.argv[3], "layout.json"), "w")); lo, cap, zs, pins = split(body, d, lay); rep.update(split_z=round(zs, 1), dowels_xy=pins, parts=[[len([1 for c in q.decompose() if c.volume() > 1]), round(q.volume() * 1e-3, 1)] for q in (lo, cap)]); save(lo, os.path.join(sys.argv[3], "part_lower.stl")); save(cap, os.path.join(sys.argv[3], "part_cap_upside_down.stl")); save(body, os.path.join(sys.argv[3], "body.stl")); save(air, os.path.join(sys.argv[3], "air.stl")); json.dump(rep, open(os.path.join(sys.argv[3], "report.json"), "w"), indent=1); print(json.dumps(rep, indent=0))
