@@ -60,13 +60,16 @@ def place(mask, zz, g, items, seeds=400):
     return (best[1] if best else None), [round(float(v.max()), 2) for _, v in cand]
 
 
-def build(p, lay):
+big = lambda M: sorted(M.decompose(), key=lambda q: -q.volume())[0]
+
+
+def build(p, lay, ns=1000, seg=48):
     """8-run (even) layout: the bore ends at the top in c0; t1 goes down through the partition into c1 (bottom); t2 starts low
     in c1, rises through c0 and leaves through the side of the body just below the top."""
     n = int(p["runs"]); assert n % 2 == 0; z = np.array(lay["z"]); L = p["L_mm"]; a = tv2.radii(p); (t1, t2), cc = tv2.tubes(p); rep = {}
-    t = np.linspace(0, 1, 1000); P, Lt = Q.path(z, n, np.clip(t, 0, 1 - 1e-12)); r = np.interp(t, np.linspace(0, 1, len(a)), a); rep["path_minus_model_mm"] = round(float(Lt - L), 2)
-    x0, y0 = P[0, :2]; bore = sweep(P, r) + cyl(x0, y0, H - REC - .01, H + 1, (REC_D0 - REC_TAPER * REC) / 2, (REC_D0 + REC_TAPER) / 2)
-    k = np.linspace(0, 999, 420).astype(int); e3 = P[-1]; wall = grow(P[k], r[k] + W) + cyl(x0, y0, H - REC, H, Q.RREC + W); uc, fc, mask, zz, g = Q.usable(p, z); rep["usable_cc"], rep["need_cc"] = round(uc, 1), round(tv2.exhaust_cc(p), 1)
+    t = np.linspace(0, 1, ns); P, Lt = Q.path(z, n, np.clip(t, 0, 1 - 1e-12)); r = np.interp(t, np.linspace(0, 1, len(a)), a); rep["path_minus_model_mm"] = round(float(Lt - L), 2)
+    x0, y0 = P[0, :2]; bore = sweep(P, r, seg) + cyl(x0, y0, H - REC - .01, H + 1, (REC_D0 - REC_TAPER * REC) / 2, (REC_D0 + REC_TAPER) / 2)
+    k = np.linspace(0, ns - 1, min(ns, 420)).astype(int); e3 = P[-1]; wall = grow(P[k], r[k] + W) + cyl(x0, y0, H - REC, H, Q.RREC + W); uc, fc, mask, zz, g = Q.usable(p, z); rep["usable_cc"], rep["need_cc"] = round(uc, 1), round(tv2.exhaust_cc(p), 1)
     free = cyl(0, 0, W, H - W, RI) - wall; comp = sorted(free.decompose(), key=lambda c: -c.volume()); free = comp[0]; rep["free_cc"] = round(free.volume() * 1e-3, 1)
     br = []; items = []
     for x, l, d in tv2.branches(p): b = Q.path(z, n, np.array([x]))[0][0]; up = H - b[2] > b[2]; br.append((b, l, d))
@@ -75,19 +78,29 @@ def build(p, lay):
     t1v = (zp + W - t1[1], zp + W)
     items = [(t2[0] / 2 + W, t2v[0], t2v[1], None), (t1[0] / 2 + W, *t1v, None)]
     for b, l, d in br: lat = 11.; up = (zp - b[2]) > (b[2] - W); items.append((d / 2 + W, b[2] if up else b[2] - (l - lat), min(b[2] + (l - lat), zp - W) if up else b[2], b[:2]))
-    XY, room = place(mask, zz, g, items); rep["tube_room_radius"] = room; rep["tube_radius"] = [round(i[0] - W, 2) for i in items]
+    if "tubes_xy" in lay: XY, room = [np.array(q) for q in lay["tubes_xy"]], "tv2_layout_full.py"; items = [(e[2] + W, e[0], e[1], None) for e in lay["tubes_ext"]]
+    else: XY, room = place(mask, zz, g, items)
+    rep["tube_room_radius"] = room; rep["tube_radius"] = [round(i[0] - W, 2) for i in items]
     if XY is None: rep["fail"] = "tubes do not fit"; return None, None, rep
-    tub = [(XY[k][0], XY[k][1], items[k][1], items[k][2], items[k][0] - W) for k in range(len(items))]; outer = MF.batch_boolean([cyl(x, y, z0 - (W if k > 1 else 0), z1 + (W if k > 1 else 0), q + W) for k, (x, y, z0, z1, q) in enumerate(tub)], m3.OpType.Add)
-    core = free - outer
-    c0 = core.trim_by_plane((0, 0, 1), zp + W) + (cyl(e3[0], e3[1], zp + W - .01, H - W, a[-1]) ^ cyl(0, 0, 0, H, RI)); c1 = core.trim_by_plane((0, 0, -1), -zp); c1 = sorted(c1.decompose(), key=lambda q: -q.volume())[0]
+    tub = [(XY[k][0], XY[k][1], items[k][1], items[k][2], items[k][0] - W) for k in range(len(items))]; outer = MF.batch_boolean([cyl(x, y, z0 - (W if k > 1 else 0), z1 + (W if k != 1 else 0), q + W) for k, (x, y, z0, z1, q) in enumerate(tub)], m3.OpType.Add)
+    x, y = tub[0][:2]; e = np.array([x, y]) / np.hypot(x, y); zs = out_z - t2[0] / 2; sp = np.linspace([x, y, zs], [*(e * (RO + 3)), zs], 8); side = sweep(sp, np.full(8, t2[0] / 2)); rep["outlet_dir_deg"] = round(float(np.degrees(np.arctan2(y, x))), 1)
+    hole = []; skin = [sweep(np.linspace([x, y, zs], [*(e * RO), zs], 6), np.full(6, t2[0] / 2 + W))]
+    for (b, l, d), (bx, by) in zip(br, XY[2:]):
+        zc = b[2] + (d / 2 if tub[2][3] > b[2] + 1 else -d / 2); hp = np.linspace([b[0], b[1], zc], [bx, by, zc], 6); hole.append(sweep(hp, np.full(6, d / 2))); skin.append(sweep(hp, np.full(6, d / 2 + W))); rep.setdefault("branch", []).append(dict(foot=[round(float(v), 1) for v in b], lateral=round(float(np.hypot(bx - b[0], by - b[1])), 1), model_L=round(l, 1)))
+    core = free - outer - MF.batch_boolean(skin, m3.OpType.Add); yc = float(z[-1])
+    def cut(M, vol, extra=None):
+        """keep only y > y0 (one open pocket, no slits between the runs), y0 chosen for the wanted volume."""
+        lo, hi = yc - 16., RI - 6.; J = (lambda q: q + extra) if extra is not None else (lambda q: q)
+        for _ in range(24):
+            m = (lo + hi) / 2; v = big(J(M.trim_by_plane((0, 1, 0), m))).volume(); lo, hi = (m, hi) if v > vol * 1e3 else (lo, m)
+        return big(J(M.trim_by_plane((0, 1, 0), lo))), lo
+    c0, rep["c0_cut_y"] = cut(core.trim_by_plane((0, 0, 1), zp + W), cc[0], cyl(e3[0], e3[1], zp + W - .01, H - W, a[-1]) ^ cyl(0, 0, 0, H, RI))
+    c1, rep["c1_cut_y"] = cut(core.trim_by_plane((0, 0, -1), -zp), cc[1]); rep["yc"] = round(yc, 2)
     rep["chambers_cc"] = [round(q.volume() * 1e-3, 1) for q in (c0, c1)]; rep["model_cc"] = [round(q, 1) for q in cc]; rep["tubes_xyz"] = [[round(float(v), 1) for v in q] for q in tub]
     tin = [cyl(x, y, z0 - (.01 if k < 2 else 0), z1 + (.01 if k == 1 else 0), q) for k, (x, y, z0, z1, q) in enumerate(tub)]
-    x, y = tub[0][:2]; e = np.array([x, y]) / np.hypot(x, y) * (RO + 3); side = sweep(np.linspace([x, y, out_z - t2[0] / 2], [e[0], e[1], out_z - t2[0] / 2], 8), np.full(8, t2[0] / 2)); rep["outlet_dir_deg"] = round(float(np.degrees(np.arctan2(y, x))), 1)
-    hole = []
-    for (b, l, d), (bx, by) in zip(br, XY[2:]): zc = b[2] + (d / 2 if tub[2][3] > b[2] + 1 else -d / 2); hole.append(sweep(np.linspace([b[0], b[1], zc], [bx, by, zc], 6), np.full(6, d / 2))); rep.setdefault("branch", []).append(dict(foot=[round(float(v), 1) for v in b], lateral=round(float(np.hypot(bx - b[0], by - b[1])), 1), model_L=round(l, 1)))
     air = MF.batch_boolean([bore, side, c0, c1] + tin + hole, m3.OpType.Add); body = cyl(0, 0, 0, H, RO) - air
     rep.update(air_components=len([1 for c in air.decompose() if c.volume() > 1]), body_components=len([1 for c in body.decompose() if c.volume() > 1]), body_cc=round(body.volume() * 1e-3, 1), air_cc=round(air.volume() * 1e-3, 1), size_mm=[RO * 2, RO * 2, H], pla_g=round(body.volume() * 1.24e-3))
-    G = lambda A, C: round(A.min_gap(C, 6.), 2); rep["gap_bore_c0_c1"] = [G(bore, c0), G(bore, c1)]; rep["gap_bore_tubes"] = [G(bore, q) for q in tin]; rep["gap_tubes"] = [G(x, y) for i, x in enumerate(tin) for y in tin[i + 1:]]; rep["gap_c0_c1"] = G(c0, c1)
+    G = lambda A, C: round(A.min_gap(C, 6.), 2); rep["gap_bore_c0_c1"] = [G(bore, c0), G(bore, c1)]; rep["gap_bore_tubes"] = [G(bore, q) for q in tin]; rep["gap_tubes"] = [G(x, y) for i, x in enumerate(tin) for y in tin[i + 1:]]; rep["gap_c0_c1"] = G(c0, c1); rep["gap_side_c0_c1"] = [G(side, c0), G(side, c1)]; rep["gap_hole_c1"] = [G(q, c1) for q in hole]; rep["gap_t2_c0"] = G(tin[0], c0)
     return body, air, rep
 
 
@@ -98,4 +111,4 @@ def save(M, fn):
 if __name__ == "__main__":
     f = sys.argv[1]; d = json.load(open(f if os.path.exists(f) else os.path.join(ROOT, "sim/results", f)))["tv"]; lay = json.load(open(sys.argv[2])); body, air, rep = build(d, lay); os.makedirs(sys.argv[3], exist_ok=True)
     if body is None: print(json.dumps(rep, indent=0)); sys.exit(1)
-    save(body, os.path.join(sys.argv[3], "body.stl")); save(air, os.path.join(sys.argv[3], "air.stl")); json.dump(rep, open(os.path.join(sys.argv[3], "report.json"), "w"), indent=1); print(json.dumps(rep, indent=0))
+    json.dump(lay, open(os.path.join(sys.argv[3], "layout.json"), "w")); save(body, os.path.join(sys.argv[3], "body.stl")); save(air, os.path.join(sys.argv[3], "air.stl")); json.dump(rep, open(os.path.join(sys.argv[3], "report.json"), "w"), indent=1); print(json.dumps(rep, indent=0))

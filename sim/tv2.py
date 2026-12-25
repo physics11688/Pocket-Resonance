@@ -88,7 +88,7 @@ def evaluate(m, p):
     if "c0_cc" in p:
         tb, cc = tubes(p); v = Ops(); lump = lambda c: v.cyl(.02, c * 1e-6 / (np.pi * .02 ** 2)); lump(cc[0])
         for i, (d, l) in enumerate(tb):
-            t = d * 5e-4; v.cyl(t, l * 1e-3 + (1.1 if i < len(tb) - 1 else .55) * t).series(sum(K_PL) * A.RHO * C8.FLOW / (np.pi * t * t) ** 2)   # end corrections 0.55 a into a chamber
+            t = d * 5e-4; v.cyl(t, (l + (C0X if i == 0 else 0)) * 1e-3 + (1.1 if i < len(tb) - 1 else .55) * t).series(sum(K_PL) * A.RHO * C8.FLOW / (np.pi * t * t) ** 2)   # end corrections 0.55 a into a chamber
             if i < len(tb) - 1: lump(cc[i + 1])
         ax = t; V = v.run(w); return _bore(m, p, w, V, A.z_rad(w, ax))
     ax = 1.6 * p["out_d_mm"] * 5e-4; v = Ops().tube(p["vent_d_mm"], p["vent_L_mm"]); ch = lambda cc: v.cyl(.025, cc * 1e-6 / (np.pi * .025 ** 2))
@@ -153,6 +153,7 @@ def run_radii(p):
     a = radii(p); n = int(p.get("runs", 7)); x = np.linspace(0, 1, len(a)); return np.array([np.interp(np.linspace(k / n, (k + 1) / n, 30), x, a).max() for k in range(n)])
 
 
+C0X = 8.0                  # mm of extra t1 length: sideways flow through the thin layer c0 (fit to full 3D FEM, tv2_full_fem.py)
 K_PL = (.15, 1.0)          # plain exhaust tube: rounded inlet, full loss of the jet at the exit
 
 
@@ -195,7 +196,7 @@ def run_need(p):
     return float(e + H_OUT - 2 * WALL - R - r - (c0_height(p) if "c0_cc" in p else a[-1]) - p["L_mm"])
 
 
-A_C0 = 1.8      # free cross-section of the layer above the end of the last run, cc per mm (cad/cad_tv2.py)
+A_C0 = 0.95      # free cross-section of the layer above the end of the last run, cc per mm (cad/cad_tv2.py)
 
 
 def c0_height(p):

@@ -1,0 +1,93 @@
+{
+ "path_minus_model_mm": -0.02,
+ "usable_cc": 188.1,
+ "need_cc": 137.8,
+ "free_cc": 203.9,
+ "partition_z": 150.5,
+ "c0_height": 10.5,
+ "tube_room_radius": "tv2_layout_full.py",
+ "tube_radius": [
+  6.3,
+  7.51,
+  1.81
+ ],
+ "outlet_dir_deg": 56.4,
+ "branch": [
+  {
+   "foot": [
+    -6.5,
+    8.6,
+    17.8
+   ],
+   "lateral": 11.2,
+   "model_L": 112.9
+  }
+ ],
+ "c0_cut_y": 4.200088479226217,
+ "c1_cut_y": 3.3342805302758327,
+ "yc": 18.26,
+ "chambers_cc": [
+  9.9,
+  82.6
+ ],
+ "model_cc": [
+  9.9,
+  82.6
+ ],
+ "tubes_xyz": [
+  [
+   14.0,
+   21.0,
+   25.3,
+   155.7,
+   6.3
+  ],
+  [
+   -1.0,
+   24.0,
+   106.6,
+   152.0,
+   7.5
+  ],
+  [
+   -14.6,
+   16.4,
+   17.9,
+   119.8,
+   1.8
+  ]
+ ],
+ "air_components": 1,
+ "body_components": 1,
+ "body_cc": 227.8,
+ "air_cc": 332.9,
+ "size_mm": [
+  66.0,
+  66.0,
+  164.0
+ ],
+ "pla_g": 282,
+ "gap_bore_c0_c1": [
+  0.0,
+  1.19
+ ],
+ "gap_bore_tubes": [
+  1.59,
+  1.45,
+  2.13
+ ],
+ "gap_tubes": [
+  1.45,
+  6.0,
+  6.0
+ ],
+ "gap_c0_c1": 1.5,
+ "gap_side_c0_c1": [
+  1.49,
+  1.5
+ ],
+ "gap_hole_c1": [
+  1.5
+ ],
+ "gap_t2_c0": 1.5
+}
