@@ -64,6 +64,8 @@ def static(d, tag):
     ev, dc = Q7.load(_file(d, tag))
     qs = np.arange(1, 6) * 1e-4
     dcr = max((RC.mp(q) + dc(q)) / (RC.mp(q) + RC.trumpet(q)) for q in qs)
+    if d.get("model") == "tv2":      # bends counted on both sides (CFD-calibrated, tv2.py)
+        import tv2; dcr = tv2.dc_ratio(d["tv"])
     fl = LP.freqs(); m = Q7.E.Model(fl); g = ev(m)[1]
     loud = max(max(LP.rel_dBA(fl, g, m.gt, pm=3000.)), max(LP.rel_dBA(fl, g, m.gt, pm=5000.)))
     return float(dcr), float(loud)
@@ -113,7 +115,7 @@ def perturb(d, rng):
                 p[k] *= 1 + rng.normal(0, 0.1)
         p["tune_L_mm"] = p.get("tune_L_mm", 0.0) + rng.normal(0, 0.5)
         return d
-    if d.get("model") == "tv":   # plan T: same print tolerances; bore radii a* get half the diameter error
+    if d.get("model") in ("tv", "tv2"):   # plan T: same print tolerances; bore radii a* get half the diameter error
         d = copy.deepcopy(d); off = rng.uniform(-0.1, 0.1); p = d["tv"]
         for k in list(p):
             if k.endswith("_d_mm") or (k[0] == "b" and k[1:-1].isdigit() and k[-1] == "d"):

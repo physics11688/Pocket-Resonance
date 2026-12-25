@@ -87,7 +87,38 @@ def impulse(name):
     return _Z[name]
 
 
+try:
+    import numba
+    _jit = numba.njit(cache=True)
+except ImportError:
+    _jit = None
+
+
+def _loop(z0, zr, U, p, hs, flt, muk, fixed, pm, nr, Ql, h0, b, dt, sq):
+    """time loop shared by simulate and slur_glide.simulate_glide (flt = lip frequency per sample)."""
+    K = len(zr) + 1; h = h0; v = 0.0
+    for i in range(len(p)):
+        fl = flt[i]; wl = 2 * np.pi * fl; mu = muk / fl; pmi = pm * min(1.0, i / nr)
+        hist = np.dot(zr, U[i + 1:i + K]); k = b * max(h, 0.0) * sq; D = pmi - hist
+        if k == 0.0: Ui = 0.0
+        elif D >= 0: Ui = k * (-z0 * k + np.sqrt((z0 * k) ** 2 + 4 * D)) / 2
+        else: Ui = -k * (-z0 * k + np.sqrt((z0 * k) ** 2 - 4 * D)) / 2
+        U[i + K] = Ui; pi = z0 * Ui + hist; p[i] = pi
+        v += ((pmi - pi) / mu - wl / Ql * v - wl * wl * (h - h0)) * dt; h += v * dt; hs[i] = h
+
+
+_LOOP = _jit(_loop) if _jit else None
+
+
+def fast_loop(name, flt, pm, nr):
+    z = np.ascontiguousarray(impulse(name)); K = len(z); n = len(flt); U = np.zeros(n + K); p = np.zeros(n); hs = np.zeros(n)
+    _LOOP(float(z[0]), z[1:][::-1].copy(), U, p, hs, np.asarray(flt, float), LIP["mu300"] * 300.0, True, float(pm), nr, float(LIP["Ql"]), float(LIP["h0"]), float(LIP["b"]), 1.0 / FS, float(np.sqrt(2 / RHO)))
+    return p, hs
+
+
 def simulate(name, fl, pm, T=0.45, ramp=0.02, record=False):
+    if _LOOP and not os.environ.get("LIP_SLOW"):
+        p, hs = fast_loop(name, np.full(int(T * FS), float(fl)), pm, int(ramp * FS)); return p, (hs if record else None)
     z = impulse(name)
     K = len(z)
     z0 = z[0]

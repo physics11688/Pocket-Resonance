@@ -28,6 +28,9 @@ F0, F1 = 165.0, 1000.0
 
 
 def simulate_glide(name, pm, up=True):
+    if L._LOOP and not os.environ.get("LIP_SLOW"):
+        n = int((T_GLIDE + 0.3) * FS); s = np.maximum(0.0, (np.arange(n) - int(0.3 * FS)) / (T_GLIDE * FS))
+        flt = F0 * (F1 / F0) ** s if up else F1 * (F0 / F1) ** s; return L.fast_loop(name, flt, pm, int(0.02 * FS))[0], flt
     z = L.impulse(name); K = len(z); z0 = z[0]; zr = z[1:][::-1].copy()
     n = int((T_GLIDE + 0.3) * FS)
     U = np.zeros(n + K); p = np.zeros(n); flt = np.zeros(n)
