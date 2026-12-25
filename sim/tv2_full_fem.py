@@ -52,7 +52,7 @@ def one_d(p, z, extra_out=0.):
 if __name__ == "__main__":
     dn, cad = sys.argv[1:3]; p = json.load(open(dn if os.path.exists(dn) else os.path.join(tv2.HERE, "results", dn)))["tv"]; z = np.array(json.load(open(os.path.join(cad, "layout.json")))["z"]); rep = json.load(open(os.path.join(cad, "report.json")))
     t = time.time(); v, c = mesh(p, cad, float(sys.argv[3]) if len(sys.argv) > 3 else 40.); print("mesh", v.shape, c.shape, round(time.time() - t), "s", flush=True)
-    f3, n, nd, vol, amp, E, X = fem(v, c, 2.9)      # t2 leaves through the bottom face; the solid of the air reaches 3 mm below it; print("dofs", n, "outlet dofs", nd, "cc", round(vol, 1), round(time.time() - t), "s", flush=True)
+    f3, n, nd, vol, amp, E, X = fem(v, c, 2.9)      print("dofs", n, "outlet dofs", nd, "cc", round(vol, 1), round(time.time() - t), "s", flush=True)
     from scipy.spatial import cKDTree
     a = tv2.radii(p); u = np.linspace(0, 1 - 1e-12, 2500); P = Q.path(z, int(p["runs"]), u)[0]; d, i = cKDTree(P).query(X.T); inb = (d < np.interp(u, np.linspace(0, 1, len(a)), a)[i] + .8) | (X[2] > tv2.H_OUT - 26); bx, by, z0, z1, rb = rep["tubes_xyz"][2]; br = (np.hypot(X[0] - bx, X[1] - by) < rb + .3) & (X[2] > z0 - 1) & (X[2] < z1 + 1) & ~inb
     q = dict(p); f1 = one_d(q, z); print("1D model", f1.round(1)); cents = []
