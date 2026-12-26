@@ -24,7 +24,7 @@
 | 8 mm | 10.7/8.0/10.0/10.0/10.7/6.7 | −6/−8/−2/−4/−11/−9 |
 
 - TrumpetForgeの受け口（`research/freeform-20261226/testhorn.py`、入口11.0 mm、深さ24 mm、1:20）は、うちより0.2 mm太い。向こうも未印刷。TrumpetForgeの音の計算は、今回やり直していない。
-- [mouthpiece_gauge.stl](../cad/tv2_s3/mouthpiece_gauge.stl): 10.6/10.8/11.0 mmの差込口3個。合わなければ `layout_tv2_s3.json` の `rec_d0` を変えて作り直す。
+- [mouthpiece_gauge.stl](../cad/tv2_s3/mouthpiece_gauge.stl): 10.6/10.8/11.0 mmの差込口3個。合わない人のために、差込口だけを変えた本体 `pocket_resonance_receiver_10_6.stl` と `_11_0.stl` も用意（`layout_tv2_s3.json` の `rec_d0` を変えて `cad_tv2.py` の `build` で作成）。READMEに使い方の節を追加し、「STEPはない」という古い記述を直した。
 
 **STEP:** [pocket_resonance_one_piece.step](../cad/tv2_s3/pocket_resonance_one_piece.step)。外形、管、差込口、水抜き穴は本物の曲面。**消音室2つの壁は細かい平面の集まり**（管の壁に沿った複雑な形のため）。パラメトリックな履歴はない。
 
