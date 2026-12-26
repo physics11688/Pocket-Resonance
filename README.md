@@ -1,64 +1,141 @@
 # Pocket Resonance
 
-トランペットのマウスピースに装着する、3Dプリント可能な小型共鳴練習器の開発プロジェクト。単に呼気抵抗を加えるのではなく、唇へ戻る周波数依存の圧力フィードバックと、外部への放射音の低減を両立させる。
+**トランペットのマウスピースに差して使う、小さな共鳴練習器**を3Dプリンターで作るプロジェクトです。
 
-## 2つの試作設計
+練習用の道具には、息の抵抗を加えるだけのものもあります。この練習器は、中に折りたたんだ管を入れて空気を本当に共鳴させ、音が「ツボ」に当たる感触を、小さな音で再現することを目指しています。
 
-現在はいずれも計算・CAD段階で、実物を印刷しての吹奏・音量・衛生・耐久性の検証は未実施。以下の数値は各モデルにおける**計算値**であり、モデル条件が異なるため性能の直接比較には使わない。
+![外観・断面・空気の通り道](cad/tv2_s1/overview.png)
 
-| 項目 | A01（ChatGPT） | v0.1 閉管型（Claude） |
+> [!IMPORTANT]
+> **まだ誰も印刷していない、計算上の設計です。** 下の数値はすべてコンピューターでの計算値で、実物での吹き心地、音量、安全性は確かめていません。
+
+## 今の設計：s1
+
+| 項目 | 値 | 補足 |
 |---|---|---|
-| 基本構造 | 共通圧力室＋並列3空洞 | らせん状主管＋息抜き管＋消音室 |
-| 外形 | φ66 × 約94 mm（MP・金具なし） | φ94 × 163 mm |
-| 解析 | 3D有限体積固有モード | 1D伝達行列（粘性・熱損失の近似を含む） |
-| 共鳴 | 230.76 / 349.93 / 466.53 Hz | 第2〜8倍音、目標から±21 cent以内 |
-| 静音性 | 未計算 | 固定入力音圧の近似モデルで放射音−28〜−62 dB（基準トランペットモデル比。実測ではない） |
-| CAD | OpenSCAD、STL 9種 | Python、STL 3種 |
+| 大きさ | 直径66 × 高さ164 mm | 350 mlのペットボトルくらい。差込口込み、マウスピースは含まず |
+| 作り方 | 本体は一体印刷 | 別の部品は水抜きの栓2個だけ。スポンジは使わない |
+| 材料の量 | 約270 g | PLA、中身100%の場合 |
+| 狙う音 | 楽譜の C4・G4・C5・E5・G5・C6 | B♭管で指を使わずに出る音。B♭5は評価から外している |
+| 鳴りやすさ | トランペットと同じくらい | 唇の動きを簡単にした計算モデルでの比較 |
+| 音量 | トランペットより約17 dB小さい | 計算した中で一番大きい条件 |
+| 息の抵抗 | トランペットの約1.09倍 | 印刷誤差を見込むと約1.10倍 |
+| 音程のずれ | C6が約22セント低め、C5が約17セント高め | 平均。100セントで半音 |
 
-### A01（ChatGPT）
+## CAD図と印刷用データ
 
-![A01 CAD preview](prototypes/A01/ResonanceTrainer-A01-preview.png)
+**今の設計のファイルは、すべて [`cad/tv2_s1/`](cad/tv2_s1/) にあります。** STLはGitHub上で開くと、そのまま3Dで回して見られます。
 
-- [設計・印刷・組立手順](prototypes/A01/README.md)
-- [OpenSCAD](prototypes/A01/model.scad)・[STL](prototypes/A01/stl/)
-- [3D音響解析コード・結果](prototypes/A01/simulation/)
+| 見たいもの | ファイル |
+|---|---|
+| 寸法図 | [dimensions.png](cad/tv2_s1/dimensions.png) |
+| 3Dの説明図 | [overview.png](cad/tv2_s1/overview.png) |
+| 高さごとの断面図（英語表記） | [section.png](cad/tv2_s1/section.png) |
+| **本体**（印刷用） | [pocket_resonance_one_piece.stl](cad/tv2_s1/pocket_resonance_one_piece.stl) |
+| **試し刷り用**（上の22 mmだけ） | [test_top_22mm.stl](cad/tv2_s1/test_top_22mm.stl) |
+| 水抜きの栓（管用・長い方） | [plug_bore.stl](cad/tv2_s1/plug_bore.stl) |
+| 水抜きの栓（消音室用・短い方） | [plug_c1.stl](cad/tv2_s1/plug_c1.stl) |
+| 形を作るプログラム（CADの元データ） | [cad_tv2.py](cad/cad_tv2.py) |
+| 管の寸法／配置の数値 | [tv2_s1.json](sim/results/tv2_s1.json)／[layout_tv2_s1.json](sim/results/layout_tv2_s1.json) |
 
-### v0.1 閉管型（Claude）
+形はPythonのプログラムで作っているため、STEPなどのCADファイルはありません。
 
-![Closed-pipe impedance and SPL simulation](figures/impedance_spl.png)
+![寸法図](cad/tv2_s1/dimensions.png)
 
-- [設計メモ・計算結果](docs/design-notes.md)
-- [調査記録](docs/research.md)・[印刷・組立ガイド](docs/build-guide-v0.1.md)
-- [CAD生成](cad/cad.py)・[STL](cad/stl/)・[1D音響計算](sim/)
-- 既存のパスを維持し、A01とは独立した試作として保存。
+## しくみ
 
-## 共同開発
+番号は一番上の図と同じです。
 
-- [AGENTS.md](AGENTS.md)：人間・ChatGPT・Claude共通の作業ルール
-- [docs/worklog.md](docs/worklog.md)：唯一の共通作業ログ・引き継ぎ（着手前に必ず読む）
-- `main`：レビュー済みの設計基準（製品としての実証済みを意味しない）
-- `develop`：両AIの設計・比較・改良を共有する開発ブランチ
-- Claudeの元の分岐は履歴保存のため保持。通常の新規作業は最新の `develop` から開始する。
+1. **折りたたんだ管（青）**：約1.2 mの管を8本に折って束ねています。ここで空気が共鳴し、唇に圧力の波が返ります。
+2. **枝管（紫）**：行き止まりの細い管で、共鳴の高さを整えます。
+3. **小部屋と連絡管（だいだい）**：管の終わりです。共鳴を保ったまま、息を次へ通します。
+4. **消音室（緑）**：外へ出る音を小さくします。
+5. **排気管（赤）**：息は底の穴から外へ出ます。
 
-[次の開発課題：分岐管型共鳴器・独立レビュー（Issue #1）](https://github.com/physics11688/Pocket-Resonance/issues/1)
+唇を振動させて音を出すのは、トランペットと同じです。管の途中と消音室には、たまった水を出す穴が1つずつあり、吹くときは栓でふさぎます。
 
-Yamaha TROVAの公開資料を参考に、独自の分岐管・空洞型を検討する。
+## 作り方
 
-- [Yamaha TROVA 公式発表](https://www.yamaha.com/ja/news_release/2026/26012301/)
-- [分岐管の研究資料](https://conforg.fr/cfa2018/cdrom/data/articles/000232.pdf)
+自宅にあるような、樹脂を溶かして積み重ねる方式（FDM）の3Dプリンターを想定しています。高さ164 mmのものを刷れる機種が必要です。
 
-## 再現
+1. **先に [試し刷り用](cad/tv2_s1/test_top_22mm.stl) を刷ります。** 下からのぞいて、中の天井が垂れていないか確かめます。
+2. **[本体](cad/tv2_s1/pocket_resonance_one_piece.stl) を、差込口を上にして立てたまま刷ります。**
+3. **栓2個を、TPUなどの柔らかい材料で刷ります。**
+
+| 設定 | 値 |
+|---|---|
+| ノズル／層の高さ | 0.4 mm／0.2 mm以下 |
+| サポート | **なし**（中に付くと取り出せません） |
+| 中身（充填率） | 100% |
+| 底のふち（ブリム） | 付ける |
+| 材料 | 試し刷りはPLA、長く使うものはPETG |
+
+これらは設計から考えた値で、まだ試していません。粉を固める方式や光造形は、中に材料が残って取り出せないので向きません。
+
+**吹く前に、空気漏れを確かめてください。** 栓を差し、底の排気口を指でふさいで、軽く息を入れます。計算では、管の栓のまわりに0.2 mmのすき間があるだけで、C4が鳴らなくなります。
+
+## 安全のために
+
+- 口に息や水が戻る道具です。印刷くずが残っていないか確かめ、使った後は水を抜いて乾かしてください。
+- 印刷した樹脂の衛生面と耐久性は確かめていません。
+- 息苦しさやめまいを感じたら、すぐにやめてください。
+
+## まだ分かっていないこと
+
+- 実際の吹き心地、音量、音程
+- 中の天井がきれいに刷れるか、壁から空気が漏れないか
+- 水がきちんと抜けるか
+- 天井の柱による息の抵抗の増加（計算に入っていません）
+- 中の空気全体を解く3D計算は、s1ではまだできていません。柱を入れる前の、ほぼ同じ形（r1）では済んでいます
+
+次の作業は、試し刷りと実測です。
+
+## フォルダーの中身
+
+| 場所 | 内容 |
+|---|---|
+| [`cad/`](cad/) | 形を作るプログラムと、設計ごとのSTL・図。**今の設計は `tv2_s1/`** |
+| [`sim/`](sim/) | 音響、息の抵抗、唇の計算プログラムと結果 |
+| [`docs/`](docs/) | 調査、測定手順、開発の記録 |
+| [`prototypes/A01/`](prototypes/A01/) | ChatGPTによる最初の試作設計 |
+| [`figures/`](figures/) | 過去の計算結果の図 |
+
+### 過去の設計
+
+比較のために残しています。**これから印刷する場合はs1を使ってください。**
+
+| 設計 | 特徴 | 資料 |
+|---|---|---|
+| A01（ChatGPT） | 1つの圧力室に3つの空洞を並べた形。直径66 × 約94 mm | [説明](prototypes/A01/README.md)・[OpenSCAD](prototypes/A01/model.scad)・[STL](prototypes/A01/stl/) |
+| v0.1（Claude） | らせん状の閉じた管。直径94 × 163 mm | [設計メモ](docs/design-notes.md)・[組立](docs/build-guide-v0.1.md)・[STL](cad/stl/) |
+| tv2_q1〜r1e（Claude） | s1の前の段階。多くは2分割で、つなぎ目が漏れに弱いため一体型へ変更 | [開発の記録](docs/worklog.md) |
+
+## 自分で計算し直す
 
 ```sh
 python -m pip install -r requirements.txt
-# A01
-(cd prototypes/A01 && python validate_mesh.py)
-(cd prototypes/A01/simulation && python recompute_final.py 1.5 1.0)
-# Claude v0.1（リポジトリルートから）
-python cad/cad.py
-python sim/report_plot.py
+cd sim
+# 本体・栓のSTLを作る
+python ../cad/cad_tv2.py tv2_s1.json results/layout_tv2_s1.json out_s1
+# 印刷しにくい所を調べる
+python overhang_check.py out_s1/body.stl results/layout_tv2_s1.json
+# 11通りの条件で、鳴りやすさ・音程・音量・抵抗を調べる
+python review_v2.py tv2_s1.json
 ```
 
-計算結果を再生成する場合は既存データの差分を確認し、意図しない上書きをコミットしないこと。
+`out_s1/body.stl` が本体です。同時にできる `part_` で始まるファイルは2分割用で、使いません。過去の設計の再現方法は、各資料と [開発の記録](docs/worklog.md) にあります。
 
-公開リポジトリだがライセンスは未決定。
+## 開発に参加する人へ
+
+このプロジェクトは、オーナーとChatGPT、Claudeが共同で進めています。
+
+- [AGENTS.md](AGENTS.md)：共通のルールと、設計で優先すること
+- [docs/worklog.md](docs/worklog.md)：開発の記録。作業の前に必ず読む
+- [Issue #1](https://github.com/physics11688/Pocket-Resonance/issues/1)：進み具合の報告
+- `main` は公開用のまとまった版、`develop` は開発中の版です。新しい作業は `develop` から始めます。`main` にあっても、実物で確かめたという意味ではありません。
+
+参考にした公開資料：[Yamaha TROVA 公式発表](https://www.yamaha.com/ja/news_release/2026/26012301/)、[分岐管の研究資料](https://conforg.fr/cfa2018/cdrom/data/articles/000232.pdf)、[調査記録](docs/research.md)。ヤマハとは関係のない、独自のプロジェクトです。
+
+## ライセンス
+
+まだ決まっていません。公開していますが、自由な利用や再配布を許可しているわけではありません。

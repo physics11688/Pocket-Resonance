@@ -2,6 +2,19 @@
 
 最新の記録を上に追加する。両AIの作業を区別し、計算・実測・仮説を明記する。[AGENTS.md](../AGENTS.md) を参照。
 
+## 2026-12-26 (UTC) Claude: README刷新と `main` への統合
+
+- **オーナーの指示で `develop` を `main` へ統合**（早送り。`main` に独自の変更はなく、履歴の書き換えなし）。AGENTS.mdは統合前の独立レビューを求めているが、**s1のChatGPTによるレビューは未実施**。`main` にあっても実証済みという意味ではないことをREADMEに明記。
+- **README:** 初めて見る人向けに全面的に書き直し。今の設計s1、CAD図とSTLの場所、しくみ、印刷手順、未確認のこと、過去の設計、再現方法。
+- **図を追加:** `cad/tv2_s1/overview.png`（3D）と `dimensions.png`（寸法図）。
+- **確認:** READMEの再現手順で作った本体と管用の栓のSTLが、保存済みのものと一致。
+
+再現（図。画面のない環境では先頭に `xvfb-run -a`、pyvistaと日本語フォントが必要）:
+```
+cd cad
+python3 fig_overview.py tv2_s1.json ../sim/results/layout_tv2_s1.json tv2_s1
+```
+
 ## 2026-12-26 (UTC) Claude: 一体印刷版 `tv2_s1`（計算のみ）
 
 **オーナーの決定: 一体型に限る。** 2分割版（`cad/tv2_r1e/` のpart_、test_）は今後使わない。
