@@ -107,6 +107,21 @@ def seam_split(body, air, zs):
     info.update(z=zs, tongue_area=round(ton.area(), 1), glue_cc=round((gro.area() * (TH + .25) - ton.area() * TH) * 1e-3, 2)); return lo, cap, body, col, ton, gro, info
 
 
+def vault(M, h, dz=.25):
+    """chamber with its flat ceiling edge sloped at 45 degrees over the last h mm (one-piece print without support)."""
+    if not h: return M
+    zt = M.bounding_box()[5]; out = [M.trim_by_plane((0, 0, -1), -(zt - h))]
+    for z in np.arange(zt - h, zt - 1e-6, dz):
+        c = M.slice(z + dz / 2).offset(-(z + dz - (zt - h)), m3.JoinType.Round)
+        if c.area() > .5: out.append(c.simplify(.01).extrude(dz + .002).translate((0, 0, z - .001)))
+    return big(MF.batch_boolean(out, m3.OpType.Add))
+
+
+def posts(M, xy, r=1.25, flare=3.5):
+    """round posts (2.5 mm, opening at 45 degrees to the ceiling) through chamber M at the points xy: they halve the ceiling bridge."""
+    b = M.bounding_box(); return MF.batch_boolean([cyl(x, y, b[2] - .5, b[5] + .5, r) + cyl(x, y, b[5] - flare, b[5] + .01, r, r + flare) for x, y in xy], m3.OpType.Add)
+
+
 def split(body, p, lay):
     """two printable parts: lower body (as is) and cap (print upside down); the plane lies below every top bend."""
     n = int(p["runs"]); _, zb, _, _ = Q.unpack(np.array(lay["z"]), n); zs = float(min(zb[1::2])) - 1.; lo = body.trim_by_plane((0, 0, -1), -zs); cap = body.trim_by_plane((0, 0, 1), zs)
@@ -177,13 +192,15 @@ def build(p, lay, ns=1000, seg=48, keep=None):
         zc = b[2] + (d / 2 if tub[2][3] > b[2] + 1 else -d / 2); hp = np.linspace([b[0], b[1], zc], [bx, by, zc], 6); hole.append(sweep(hp, np.full(6, d / 2))); skin.append(sweep(hp, np.full(6, d / 2 + W))); rep.setdefault("branch", []).append(dict(foot=[round(float(v), 1) for v in b], lateral=round(float(np.hypot(bx - b[0], by - b[1])), 1), model_L=round(l, 1)))
     dr = drains(p, lay, bore); boss = [rod(d["x"], d["y"], d["z"], d["az"], d["tip"], d["skin"], DR + 1.5, DR2 + 1.5, d["up"]) for d in dr if d["name"] == "c1"]; outer = MF.batch_boolean([outer] + boss, m3.OpType.Add)
     core = free - outer - MF.batch_boolean(skin, m3.OpType.Add); yc = float(z[-1])
+    hv = float(lay.get("vault_c0", 0)); pxy = lay.get("posts_c0", []); pil = lambda M: M - posts(M, pxy) if pxy else M
     def cut(M, vol, extra=None):
         """keep only y > y0 (one open pocket, no slits between the runs), y0 chosen for the wanted volume."""
         lo, hi = yc - 16., RI - 6.; J = (lambda q: q + extra) if extra is not None else (lambda q: q)
         for _ in range(24):
-            m = (lo + hi) / 2; v = big(J(M.trim_by_plane((0, 1, 0), m))).volume(); lo, hi = (m, hi) if v > vol * 1e3 else (lo, m)
-        return big(J(M.trim_by_plane((0, 1, 0), lo))), lo
+            m = (lo + hi) / 2; v = pil(vault(big(J(M.trim_by_plane((0, 1, 0), m))), hv)).volume(); lo, hi = (m, hi) if v > vol * 1e3 else (lo, m)
+        return pil(vault(big(J(M.trim_by_plane((0, 1, 0), lo))), hv)), lo
     c0, rep["c0_cut_y"] = cut(core.trim_by_plane((0, 0, 1), zp + W), cc[0], cyl(e3[0], e3[1], zp + W - .01, H - W, a[-1]) ^ cyl(0, 0, 0, H, RI))
+    hv, pxy = float(lay.get("vault_c1", 0)), []
     c1, rep["c1_cut_y"] = cut(core.trim_by_plane((0, 0, -1), -min(zp, items[1][1] + p.get("c1_top", 200.))), cc[1]); rep["yc"] = round(yc, 2)
     rep["chambers_cc"] = [round(q.volume() * 1e-3, 1) for q in (c0, c1)]; rep["model_cc"] = [round(q, 1) for q in cc]; rep["tubes_xyz"] = [[round(float(v), 1) for v in q] for q in tub]
     if keep is not None: keep.update(c0=c0, c1=c1, bore_end=e3, core=core, zp=zp, yc=yc); return None, None, rep
