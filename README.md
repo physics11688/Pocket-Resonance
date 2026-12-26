@@ -4,12 +4,12 @@
 
 練習用の道具には、息の抵抗を加えるだけのものもあります。この練習器は、中に折りたたんだ管を入れて空気を本当に共鳴させ、音が「ツボ」に当たる感触を、小さな音で再現することを目指しています。
 
-![外観・断面・空気の通り道](cad/tv2_s1/overview.png)
+![外観・断面・空気の通り道](cad/tv2_s3/overview.png)
 
 > [!IMPORTANT]
 > **まだ誰も印刷していない、計算上の設計です。** 下の数値はすべてコンピューターでの計算値で、実物での吹き心地、音量、安全性は確かめていません。
 
-## 今の設計：s1
+## 今の設計：s3
 
 | 項目 | 値 | 補足 |
 |---|---|---|
@@ -20,29 +20,29 @@
 | 鳴りやすさ | トランペットと同じくらい | 唇の動きを簡単にした計算モデルでの比較 |
 | 音量 | トランペットより約17 dB小さい | 普通に吹いて1 mで約68 dB（掃除機くらい）。トランペットを85 dBと仮定した目安 |
 | 息の抵抗 | トランペットの約1.09倍 | 印刷誤差を見込むと約1.10倍 |
-| 音程のずれ | 多くの音で20セント以内、最大で約30セント | 100セントで半音。下の説明を参照 |
+| 音程のずれ | 平均で10セント以内、別の計算モデルでは最大23セント | 100セントで半音。下の説明を参照 |
 
-音程は、使う唇の計算モデルによって結果が変わります。1つのモデルではC6が22セント低め、C5が17セント高めですが、別のモデル（TrumpetForge）ではC5は約10セント、G5は18〜28セント低めです。**どちらが実物に近いかは、吹いて測るまで分かりません。** 音程を調整した候補 [`cad/tv2_m0/`](cad/tv2_m0/) もありますが、最初の試作はs1です。
+音程は、唇の計算モデルによって結果が変わります。1つのモデルでは一番ずれるC5で約10セント高め、別のモデル（TrumpetForge）ではG5が13〜23セント低めです。**どちらが実物に近いかは、吹いて測るまで分かりません。**
 
 ## CAD図と印刷用データ
 
-**今の設計のファイルは、すべて [`cad/tv2_s1/`](cad/tv2_s1/) にあります。** STLはGitHub上で開くと、そのまま3Dで回して見られます。
+**今の設計のファイルは、すべて [`cad/tv2_s3/`](cad/tv2_s3/) にあります。** STLはGitHub上で開くと、そのまま3Dで回して見られます。
 
 | 見たいもの | ファイル |
 |---|---|
-| 寸法図 | [dimensions.png](cad/tv2_s1/dimensions.png) |
-| 3Dの説明図 | [overview.png](cad/tv2_s1/overview.png) |
-| 高さごとの断面図（英語表記） | [section.png](cad/tv2_s1/section.png) |
-| **本体**（印刷用） | [pocket_resonance_one_piece.stl](cad/tv2_s1/pocket_resonance_one_piece.stl) |
-| **試し刷り用**（上の22 mmだけ） | [test_top_22mm.stl](cad/tv2_s1/test_top_22mm.stl) |
-| 水抜きの栓（管用・長い方） | [plug_bore.stl](cad/tv2_s1/plug_bore.stl) |
-| 水抜きの栓（消音室用・短い方） | [plug_c1.stl](cad/tv2_s1/plug_c1.stl) |
+| 寸法図 | [dimensions.png](cad/tv2_s3/dimensions.png) |
+| 3Dの説明図 | [overview.png](cad/tv2_s3/overview.png) |
+| 高さごとの断面図（英語表記） | [section.png](cad/tv2_s3/section.png) |
+| **本体**（印刷用） | [pocket_resonance_one_piece.stl](cad/tv2_s3/pocket_resonance_one_piece.stl) |
+| **試し刷り用**（上の22 mmだけ） | [test_top_22mm.stl](cad/tv2_s3/test_top_22mm.stl) |
+| 水抜きの栓（管用・長い方） | [plug_bore.stl](cad/tv2_s3/plug_bore.stl) |
+| 水抜きの栓（消音室用・短い方） | [plug_c1.stl](cad/tv2_s3/plug_c1.stl) |
 | 形を作るプログラム（CADの元データ） | [cad_tv2.py](cad/cad_tv2.py) |
-| 管の寸法／配置の数値 | [tv2_s1.json](sim/results/tv2_s1.json)／[layout_tv2_s1.json](sim/results/layout_tv2_s1.json) |
+| 管の寸法／配置の数値 | [tv2_s3.json](sim/results/tv2_s3.json)／[layout_tv2_s3.json](sim/results/layout_tv2_s3.json) |
 
 形はPythonのプログラムで作っているため、STEPなどのCADファイルはありません。
 
-![寸法図](cad/tv2_s1/dimensions.png)
+![寸法図](cad/tv2_s3/dimensions.png)
 
 ## しくみ
 
@@ -60,19 +60,21 @@
 
 自宅にあるような、樹脂を溶かして積み重ねる方式（FDM）の3Dプリンターを想定しています。高さ164 mmのものを刷れる機種が必要です。
 
-1. **先に [試し刷り用](cad/tv2_s1/test_top_22mm.stl) を刷ります。** 下からのぞいて、中の天井が垂れていないか確かめます。
-2. **[本体](cad/tv2_s1/pocket_resonance_one_piece.stl) を、差込口を上にして立てたまま刷ります。**
+1. **先に [試し刷り用](cad/tv2_s3/test_top_22mm.stl) を刷ります。** 下からのぞいて、中の天井が垂れていないか確かめます。
+2. **[本体](cad/tv2_s3/pocket_resonance_one_piece.stl) を、差込口を上にして立てたまま刷ります。**
 3. **栓2個を、TPUなどの柔らかい材料で刷ります。**
 
 | 設定 | 値 |
 |---|---|
-| ノズル／層の高さ | 0.4 mm／0.2 mm以下 |
+| ノズル／層の高さ | 0.4 mm／**0.12 mm**（管の内側をなめらかにするため） |
 | サポート | **なし**（中に付くと取り出せません） |
 | 中身（充填率） | 100% |
 | 底のふち（ブリム） | 付ける |
 | 材料 | 試し刷りはPLA、長く使うものはPETG |
 
 これらは設計から考えた値で、まだ試していません。粉を固める方式や光造形は、中に材料が残って取り出せないので向きません。
+
+**管の内側のなめらかさが大事です。** 計算では、内側のざらつきで音の損失が1〜2割増えると、G4とC5が鳴りにくくなります。穴が0.3 mm細くなることや、マウスピースが4 mm浅く入ることには強い設計です。
 
 **吹く前に、空気漏れを確かめてください。** 栓を差し、底の排気口を指でふさいで、軽く息を入れます。計算では、管の栓のまわりに0.2 mmのすき間があるだけで、C4が鳴らなくなります。
 
@@ -87,8 +89,8 @@
 - 実際の吹き心地、音量、音程
 - 中の天井がきれいに刷れるか、壁から空気が漏れないか
 - 水がきちんと抜けるか
-- 天井の柱による息の抵抗の増加（計算に入っていません）
-- 中の空気全体を解く3D計算は、s1ではまだできていません。柱を入れる前の、ほぼ同じ形（r1）では済んでいます
+- 管の内側がどれくらいざらつき、どれくらい音が弱まるか
+- 中の空気全体を解く3D計算は、天井の斜めと柱を省いた形で行いました。C4〜G5の共鳴は設計と5セント以内で合いましたが、C6の付近は不確かです
 
 次の作業は、試し刷りと実測です。
 
@@ -96,7 +98,7 @@
 
 | 場所 | 内容 |
 |---|---|
-| [`cad/`](cad/) | 形を作るプログラムと、設計ごとのSTL・図。**今の設計は `tv2_s1/`** |
+| [`cad/`](cad/) | 形を作るプログラムと、設計ごとのSTL・図。**今の設計は `tv2_s3/`** |
 | [`sim/`](sim/) | 音響、息の抵抗、唇の計算プログラムと結果 |
 | [`docs/`](docs/) | 調査、測定手順、開発の記録 |
 | [`prototypes/A01/`](prototypes/A01/) | ChatGPTによる最初の試作設計 |
@@ -104,13 +106,14 @@
 
 ### 過去の設計
 
-比較のために残しています。**これから印刷する場合はs1を使ってください。**
+比較のために残しています。**これから印刷する場合はs3を使ってください。**
 
 | 設計 | 特徴 | 資料 |
 |---|---|---|
 | A01（ChatGPT） | 1つの圧力室に3つの空洞を並べた形。直径66 × 約94 mm | [説明](prototypes/A01/README.md)・[OpenSCAD](prototypes/A01/model.scad)・[STL](prototypes/A01/stl/) |
 | v0.1（Claude） | らせん状の閉じた管。直径94 × 163 mm | [設計メモ](docs/design-notes.md)・[組立](docs/build-guide-v0.1.md)・[STL](cad/stl/) |
-| tv2_q1〜r1e（Claude） | s1の前の段階。多くは2分割で、つなぎ目が漏れに弱いため一体型へ変更 | [開発の記録](docs/worklog.md) |
+| tv2_q1〜r1e（Claude） | 多くは2分割。つなぎ目が漏れに弱いため一体型へ変更 | [開発の記録](docs/worklog.md) |
+| tv2_s1、m0（Claude） | s3の前の一体型。s3は音程を改善したもの | [s1](cad/tv2_s1/)・[m0](cad/tv2_m0/) |
 
 ## 自分で計算し直す
 
@@ -118,14 +121,14 @@
 python -m pip install -r requirements.txt
 cd sim
 # 本体・栓のSTLを作る
-python ../cad/cad_tv2.py tv2_s1.json results/layout_tv2_s1.json out_s1
+python ../cad/cad_tv2.py tv2_s3.json results/layout_tv2_s3.json out_s3
 # 印刷しにくい所を調べる
-python overhang_check.py out_s1/body.stl results/layout_tv2_s1.json
+python overhang_check.py out_s3/body.stl results/layout_tv2_s3.json
 # 11通りの条件で、鳴りやすさ・音程・音量・抵抗を調べる
-python review_v2.py tv2_s1.json
+python review_v2.py tv2_s3.json
 ```
 
-`out_s1/body.stl` が本体です。同時にできる `part_` で始まるファイルは2分割用で、使いません。過去の設計の再現方法は、各資料と [開発の記録](docs/worklog.md) にあります。
+`out_s3/body.stl` が本体です。同時にできる `part_` で始まるファイルは2分割用で、使いません。過去の設計の再現方法は、各資料と [開発の記録](docs/worklog.md) にあります。
 
 ## 開発に参加する人へ
 

@@ -1,5 +1,5 @@
 """READMEの図を作る: 3Dの外観・断面・空気の通り道(overview.png)と寸法図(dimensions.png)。計算形状。
-Usage: cd cad; python3 fig_overview.py tv2_s1.json ../sim/results/layout_tv2_s1.json tv2_s1     (pyvistaが必要)"""
+Usage: cd cad; python3 fig_overview.py tv2_s3.json ../sim/results/layout_tv2_s3.json tv2_s3     (pyvistaが必要)"""
 import sys, os, json
 import numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 import pyvista as pv, cad_tv2 as C
@@ -27,7 +27,7 @@ ims = [shot([(body, COL["body"], 1.)] + pl_, (.55, -1., .42)), shot([(cut, COL["
 fig, ax = plt.subplots(1, 3, figsize=(13.5, 8.6))
 for q, im, s in zip(ax, ims, ("外観（一体印刷。だいだい色は水抜きの栓）", "縦に切った所", "中の空気の通り道だけを表示")): q.imshow(im); q.set_axis_off(); q.set_title(s, fontsize=13)
 h = [Rectangle((0, 0), 1, 1, color=COL[n]) for n in ("bore", "branch", "c0", "c1", "ex")]; fig.legend(h, ["① 折りたたんだ管（長さ約1.2 m）", "② 枝管（行き止まり）", "③ 小部屋と連絡管", "④ 消音室", "⑤ 排気管（底へ抜ける）"], loc="lower center", ncol=5, fontsize=11, frameon=False)
-fig.suptitle("Pocket Resonance s1   直径66 mm × 高さ164 mm（計算形状・未印刷）", fontsize=15); fig.tight_layout(rect=(0, .04, 1, .98)); fig.savefig(os.path.join(out, "overview.png"), dpi=110); plt.close(fig)
+fig.suptitle(f"Pocket Resonance {os.path.basename(out)[4:]}   直径66 mm × 高さ164 mm（計算形状・未印刷）", fontsize=15); fig.tight_layout(rect=(0, .04, 1, .98)); fig.savefig(os.path.join(out, "overview.png"), dpi=110); plt.close(fig)
 
 # ---- dimensions
 def draw(ax, sec, col="#c9d3df"):
@@ -53,4 +53,4 @@ for d, q, n in zip(rep["drains"], plugs, ("水抜き1（管）", "水抜き2（�
     draw(F, q.slice(4. if q.slice(4.).area() > 5 else 3.5), COL["plug"]); u = np.radians(d["az"]); w = np.array([d["x"] + np.cos(u) * (d["skin"] + 4), d["y"] + np.sin(u) * (d["skin"] + 4)]); F.annotate(n, w, w + ((-4, -22) if w[1] < 0 else (0, 6)), ha="center", va="center", fontsize=10)
 for q in (B, D, E, F): q.add_patch(Circle((0, 0), RO, fill=False, ec="#333", lw=1)); q.set_xlim(-46, 46); q.set_ylim(-46, 46)
 for q in fig.axes: q.set_aspect("equal"); q.set_axis_off()
-fig.suptitle("Pocket Resonance s1 寸法図   単位 mm   灰色＝樹脂、白＝空気（計算形状・未印刷）", fontsize=14); fig.tight_layout(rect=(0, 0, 1, .97)); fig.savefig(os.path.join(out, "dimensions.png"), dpi=110)
+fig.suptitle(f"Pocket Resonance {os.path.basename(out)[4:]} 寸法図   単位 mm   灰色＝樹脂、白＝空気（計算形状・未印刷）", fontsize=14); fig.tight_layout(rect=(0, 0, 1, .97)); fig.savefig(os.path.join(out, "dimensions.png"), dpi=110)
