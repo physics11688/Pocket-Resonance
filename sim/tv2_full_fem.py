@@ -14,7 +14,7 @@ def mesh(p, cad, vmax):
     sys.path.insert(0, os.path.join(tv2.HERE, "..", "cad")); import cad_tv2 as K
     from multiprocessing import Pool
     with Pool(4) as P:        # first success wins (tetgen sometimes fails or crashes on a facet pattern)
-        for o in P.imap_unordered(_try, [(p, cad, vmax, ns, seg, sm) for ns, seg, sm in ((300, 20, 0), (360, 24, .01), (400, 28, 0), (450, 32, .01), (500, 36, 0), (330, 24, 0), (600, 40, 0))], chunksize=1):
+        for o in P.imap_unordered(_try, [(p, cad, vmax, ns, seg, sm) for ns, seg, sm in ((300, 20, 0), (360, 24, .01), (400, 28, 0), (450, 32, .01), (500, 36, 0), (330, 24, 0), (600, 40, 0), (320, 22, .02), (340, 26, .02), (380, 26, .015), (420, 30, .02), (280, 20, .02), (260, 18, .03), (370, 24, .03), (460, 28, .03))], chunksize=1):
             if o is not None: np.savez(fn, v=o[0], c=o[1]); P.terminate(); return o
     raise RuntimeError("no mesh")
 
@@ -29,10 +29,12 @@ def _try(a):
 def fem(v, c, out_r):
     from skfem import MeshTet, Basis, ElementTetP2, BilinearForm, asm
     from skfem.helpers import dot, grad
-    from scipy.sparse.linalg import eigsh
+    from scipy.sparse.linalg import eigsh, splu, LinearOperator
     m = MeshTet(v.T.copy(), c.T.copy()).with_boundaries({}); B = Basis(m, ElementTetP2()); K = asm(BilinearForm(lambda u, w, _: dot(grad(u), grad(w))), B); M = asm(BilinearForm(lambda u, w, _: u * w), B)
     D = B.get_dofs(m.facets_satisfying(lambda x: x[2] < -out_r, boundaries_only=True)).all(); I = B.complement_dofs(D)
-    lam, V = eigsh(K[I][:, I].tocsc(), k=18, M=M[I][:, I].tocsc(), sigma=(2 * np.pi * 480 / C * 1e-3) ** 2, which="LM"); o = np.argsort(lam); lam, V = lam[o], V[:, o]
+    KI, MI, s0 = K[I][:, I].tocsc(), M[I][:, I].tocsc(), (2 * np.pi * 480 / C * 1e-3) ** 2
+    lu = splu((KI - s0 * MI).tocsc(), permc_spec="MMD_AT_PLUS_A", diag_pivot_thresh=.01, options=dict(SymmetricMode=True))   # symmetric ordering: far less memory than the eigsh default
+    lam, V = eigsh(KI, k=18, M=MI, sigma=s0, which="LM", OPinv=LinearOperator(KI.shape, lu.solve)); o = np.argsort(lam); lam, V = lam[o], V[:, o]
     X = B.doflocs[:, I]; top = X[2] > tv2.H_OUT + .99; amp = (V[top].mean(0)) ** 2        # M-normalised modes: weight of each in Z_in
     E = np.asarray(M[I][:, I].sum(1)).ravel()[:, None] * V ** 2; return np.sqrt(np.abs(lam)) * C * 1e3 / 2 / np.pi, len(I), len(D), float(M.sum() * 1e-3), amp, E, X
 
@@ -52,7 +54,7 @@ def one_d(p, z, extra_out=0.):
 if __name__ == "__main__":
     dn, cad = sys.argv[1:3]; p = json.load(open(dn if os.path.exists(dn) else os.path.join(tv2.HERE, "results", dn)))["tv"]; z = np.array(json.load(open(os.path.join(cad, "layout.json")))["z"]); rep = json.load(open(os.path.join(cad, "report.json")))
     t = time.time(); v, c = mesh(p, cad, float(sys.argv[3]) if len(sys.argv) > 3 else 40.); print("mesh", v.shape, c.shape, round(time.time() - t), "s", flush=True)
-    f3, n, nd, vol, amp, E, X = fem(v, c, 2.9)      print("dofs", n, "outlet dofs", nd, "cc", round(vol, 1), round(time.time() - t), "s", flush=True)
+    f3, n, nd, vol, amp, E, X = fem(v, c, 2.9); print("dofs", n, "outlet dofs", nd, "cc", round(vol, 1), round(time.time() - t), "s", flush=True)
     from scipy.spatial import cKDTree
     a = tv2.radii(p); u = np.linspace(0, 1 - 1e-12, 2500); P = Q.path(z, int(p["runs"]), u)[0]; d, i = cKDTree(P).query(X.T); inb = (d < np.interp(u, np.linspace(0, 1, len(a)), a)[i] + .8) | (X[2] > tv2.H_OUT - 26); bx, by, z0, z1, rb = rep["tubes_xyz"][2]; br = (np.hypot(X[0] - bx, X[1] - by) < rb + .3) & (X[2] > z0 - 1) & (X[2] < z1 + 1) & ~inb
     q = dict(p); f1 = one_d(q, z); print("1D model", f1.round(1)); cents = []
