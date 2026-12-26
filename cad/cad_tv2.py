@@ -66,6 +66,47 @@ def mitre(M, x, y, z0, on=True):
     e = np.array([x, y]) / np.hypot(x, y); n = np.array([e[0], e[1], 1.]) / np.sqrt(2); return M.trim_by_plane(tuple(n), float(n @ [x, y, z0]))
 
 
+TW, TH, TE, TG = 2.0, 1.2, .55, .12      # tongue-and-groove seam: land wanted between holes, tongue height, tongue edge from the hole, glue gap per side
+
+
+def seam_collar(air, zs):
+    """material added inside the air passages near the seam so that every land (hole to hole, hole to skin) is TW wide:
+    full from 3.5 mm below the seam to the seam, faded out over 3 mm on both sides.  Chambers give way first, then both bores."""
+    add = []; dz = .3; info = {}
+    for z in np.arange(zs - 6.5, zs + 3. - 1e-6, dz):
+        zm = z + dz / 2; T = TW - 1.0 * max(0., (zs - 3.5 - zm) / 3., (zm - zs) / 3.); D = sorted(air.slice(zm).decompose(), key=lambda q: -q.area()); rd = []
+        for q in D: e = np.array(q.bounds()); rd.append(q.area() > .9 * np.pi / 4 * (e[2] - e[0]) * (e[3] - e[1]))        # round = a bore or tube
+        new = [q ^ CS.circle(RO - T, 256) for q in D]
+        far = lambda i, j: bool((D[i].offset(T, m3.JoinType.Round) ^ D[j]).area() < 1e-4)
+        for i in range(len(D)):
+            for j in range(len(D)):
+                if i == j or far(i, j): continue
+                if not rd[i] and rd[j]: new[i] -= D[j].offset(T, m3.JoinType.Round)
+        R = m3.JoinType.Round
+        for i in range(len(D)):
+            for j in range(i):
+                if rd[i] != rd[j] or far(i, j): continue
+                g = next(u for u in np.arange(.5, T + .05, .02) if (D[i].offset(u, R) ^ D[j]).area() > 1e-5)
+                for e in np.arange(0., .6, .06):       # shave both until the land is really T wide
+                    a, b = new[i] - D[j].offset((T + g) / 2 + e, R), new[j] - D[i].offset((T + g) / 2 + e, R)
+                    if (a.offset(T - .04, R) ^ b).area() < 1e-4: break
+                new[i], new[j] = a, b
+        new = [n.offset(-.3, R).offset(.3, R) ^ q for q, n in zip(D, new)]        # round the tips: no hairline gaps left beside the added wall
+        lay2 = CS.batch_boolean([(q - n if n.area() > .5 else q).offset(.03, m3.JoinType.Miter) for q, n in zip(D, new) if q.area() - n.area() > .02], m3.OpType.Add).simplify(.004)
+        if lay2.area() > .01: add.append(lay2.extrude(dz + .01).translate((0, 0, z)))
+        if abs(zm - (zs - .15)) < dz / 2: info = dict(holes=len(D), centres=[[round(float(v), 1) for v in np.concatenate([np.array(t) for t in q.to_polygons()]).mean(0)] for q in D], area_before=[round(q.area(), 1) for q in D], area_after=[round(n.area(), 1) for n in new])
+    return MF.batch_boolean(add, m3.OpType.Add), info
+
+
+def seam_split(body, air, zs):
+    """body -> (lower part with grooves, cap with tongues printed upside down, seam report).  Glue goes into the grooves."""
+    col, info = seam_collar(air, zs); body = body + col; lo = body.trim_by_plane((0, 0, -1), -zs); cap = body.trim_by_plane((0, 0, 1), zs); S = body.slice(zs - .02)
+    ton = S.offset(-TE, m3.JoinType.Round) - S.offset(-TE - 1.5, m3.JoinType.Round).offset(.5, m3.JoinType.Round)      # a closed loop round every hole and along the skin
+    ton = CS.batch_boolean([q for q in ton.decompose() if q.area() > .8], m3.OpType.Add); ton = ton.offset(-.2, m3.JoinType.Round).offset(.2, m3.JoinType.Round); gro = ton.offset(TG, m3.JoinType.Round)
+    cap += ton.extrude(TH + .01).translate((0, 0, zs - TH)); lo -= gro.extrude(TH + .25 + .01).translate((0, 0, zs - TH - .25))
+    info.update(z=zs, tongue_area=round(ton.area(), 1), glue_cc=round((gro.area() * (TH + .25) - ton.area() * TH) * 1e-3, 2)); return lo, cap, body, col, ton, gro, info
+
+
 def split(body, p, lay):
     """two printable parts: lower body (as is) and cap (print upside down); the plane lies below every top bend."""
     n = int(p["runs"]); _, zb, _, _ = Q.unpack(np.array(lay["z"]), n); zs = float(min(zb[1::2])) - 1.; lo = body.trim_by_plane((0, 0, -1), -zs); cap = body.trim_by_plane((0, 0, 1), zs)
@@ -168,4 +209,7 @@ if __name__ == "__main__":
     f = sys.argv[1]; d = json.load(open(f if os.path.exists(f) else os.path.join(ROOT, "sim/results", f)))["tv"]; lay = json.load(open(sys.argv[2])); body, air, rep = build(d, lay); os.makedirs(sys.argv[3], exist_ok=True)
     if body is None: print(json.dumps(rep, indent=0)); sys.exit(1)
     for q in rep.get("drains", []): save(plug(q, .1), os.path.join(sys.argv[3], f"plug_{q['name']}.stl"))
-    json.dump(lay, open(os.path.join(sys.argv[3], "layout.json"), "w")); lo, cap, zs, pins = split(body, d, lay); rep.update(split_z=round(zs, 1), dowels_xy=pins, parts=[[len([1 for c in q.decompose() if c.volume() > 1]), round(q.volume() * 1e-3, 1)] for q in (lo, cap)]); save(lo, os.path.join(sys.argv[3], "part_lower.stl")); save(cap, os.path.join(sys.argv[3], "part_cap_upside_down.stl")); save(body, os.path.join(sys.argv[3], "body.stl")); save(air, os.path.join(sys.argv[3], "air.stl")); json.dump(rep, open(os.path.join(sys.argv[3], "report.json"), "w"), indent=1); print(json.dumps(rep, indent=0))
+    json.dump(lay, open(os.path.join(sys.argv[3], "layout.json"), "w")); 
+    if lay.get("seam"): lo, cap, body, col, _, _, rep["seam"] = seam_split(body, air, float(lay["seam"])); air = air - col; zs, pins = float(lay["seam"]), []; cap = cap.translate((0, 0, -tv2.H_OUT)).rotate((180, 0, 0))
+    else: lo, cap, zs, pins = split(body, d, lay)
+    rep.update(split_z=round(zs, 1), dowels_xy=pins, parts=[[len([1 for c in q.decompose() if c.volume() > 1]), round(q.volume() * 1e-3, 1)] for q in (lo, cap)]); save(lo, os.path.join(sys.argv[3], "part_lower.stl")); save(cap, os.path.join(sys.argv[3], "part_cap_upside_down.stl")); save(body, os.path.join(sys.argv[3], "body.stl")); save(air, os.path.join(sys.argv[3], "air.stl")); json.dump(rep, open(os.path.join(sys.argv[3], "report.json"), "w"), indent=1); print(json.dumps(rep, indent=0))
