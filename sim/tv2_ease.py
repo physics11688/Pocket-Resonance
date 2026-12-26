@@ -11,6 +11,7 @@ from multiprocessing import Pool
 import tv2, tv2_ls as S, tv2_screen as SC, feel_robust as FR
 LO, DCM = float(os.environ.get("LOUD", -16.9)), float(os.environ.get("DC", 1.09)); IX = SC.IX
 W = {**{f"a{i}": .2 for i in range(19)}, "L_mm": 3., "t1_d": .4, "t2_d": .3, "t1_L": 4., "t2_L": .1, "b0L": 1.5, "b0d": .8, "b0x": .003}; K = list(W); WV = np.array([W[k] for k in K])
+BIAS = np.array([float(v) for v in os.environ.get("BIAS", "0,0,0,0,0,0").split(",")]); CW = float(os.environ.get("CW", .06)); CM = float(os.environ.get("CM", 0.))      # target shift of the six resonances (c); weights of the mean and the largest pitch error of the lip model
 UP = float(os.environ.get("UP", .1)); LOB = np.array([-2.5 if k[0] == "a" else -2. for k in K]); HIB = np.array([UP / .2 if k[0] == "a" else 2. for k in K])
 
 
@@ -28,12 +29,15 @@ def jac(a):
 
 def make(a):
     b, m0, sd, seed, J = a; rng = np.random.default_rng(seed); n = len(K); r = rng.normal(0, 1, n); k = np.ones(3) / 3
-    r[:19] = np.convolve(np.pad(r[:19], 1, "edge"), k, "valid") * 1.7; u = np.clip(m0 + sd * r, LOB, HIB); tg = np.r_[rng.normal(0, 5, 6) + rng.normal(2, 3), 100 * (DCM - 1) - rng.uniform(0, .5), 3 * (LO - rng.uniform(0, .6))]
+    r[:19] = np.convolve(np.pad(r[:19], 1, "edge"), k, "valid") * 1.7; u = np.clip(m0 + sd * r, LOB, HIB); tg = np.r_[rng.normal(0, 5, 6) + rng.normal(2, 3) + BIAS * rng.uniform(0, 1.5), 100 * (DCM - 1) - rng.uniform(0, .5), 3 * (LO - rng.uniform(0, .6))]
     for it in range(4):
         y = met(dec(b, u))
         if not np.all(np.isfinite(y)): return None
         e = tg - y[:8]; e[6:] = np.minimum(e[6:], 0); u = np.clip(u + np.linalg.solve(J.T @ J + .5 * np.eye(n), J.T @ e), LOB, HIB)
     y = met(dec(b, u)); return (u, y) if np.all(np.isfinite(y)) and abs(y[:6] - tg[:6]).max() < 12 and y[6] < 100 * (DCM - 1) + .25 and y[7] < 3 * LO + .4 else None
+
+
+def pit(c): return CW * np.abs(c).mean() + CM * np.abs(c).max()
 
 
 def play(a):
@@ -50,7 +54,7 @@ def lips(ds, keep=.35):
     with Pool(4) as Q:
         def run(jobs):
             for t, n, cs in Q.imap_unordered(FR._onset2, jobs, chunksize=2): (i, j), a = tags[t], IX.index(n); cnt[i, j, a] = len(cs); c[i][a] += [x - T2["med"][n] for x in cs]
-        run([(f"{i}_{j}", n) for i in range(N) for j in (0, 2) for n in (1, 3, 4, 6)]); ok = np.argsort(lost())[:max(1, int(np.ceil(keep * N)))]
+        run([(f"{i}_{j}", n) for i in range(N) for j in (0, 2) for n in (1, 3, 4, 6)]); first = np.array([pit(np.array([np.median(q[a]) if q[a] else 100. for a in (1, 3, 4, 5)])) for q in c]); ok = np.argsort(lost() / 2 + first)[:max(1, int(np.ceil(keep * N)))]
         run([(f"{i}_{j}", IX[a]) for i in ok for j in range(4) for a in range(6) if np.isnan(cnt[i, j, a])])
     sh = np.full(N, np.nan); sh[ok] = lost()[ok] / 4
     return np.nanmean(cnt, 1), sh, np.array([[np.median(v) if v else 100. for v in q] for q in c])
@@ -58,7 +62,7 @@ def lips(ds, keep=.35):
 
 if __name__ == "__main__":
     b = json.load(open(sys.argv[1]))["tv"]; out = sys.argv[2]; G, N = int(sys.argv[3]), int(sys.argv[4]); rng = np.random.default_rng(int(sys.argv[5]) if len(sys.argv) > 5 else 0); pool = []; t0 = time.time()
-    y = met(b); s, sh, c = lips([b]); print("start", y.round(1).tolist(), "sound", s[0].round(1).tolist(), "short", sh[0], f"{time.time()-t0:.0f}s", flush=True); pool.append((sh[0] + .06 * np.abs(c[0]).mean(), np.zeros(len(K)))); pool += [(r['f'], np.array(r['u'])) for r in map(json.loads, open(os.environ['INIT']))] if os.environ.get('INIT') else []
+    y = met(b); s, sh, c = lips([b]); print("start", y.round(1).tolist(), "sound", s[0].round(1).tolist(), "short", sh[0], f"{time.time()-t0:.0f}s", flush=True); pool.append((sh[0] + pit(c[0]), np.zeros(len(K)))); pool += [(r['f'], np.array(r['u'])) for r in map(json.loads, open(os.environ['INIT']))] if os.environ.get('INIT') else []
     with Pool(4) as P: J = np.array(P.map(jac, [(b, y, i) for i in range(len(K))])).T
     for g in range(G):
         el = sorted(pool, key=lambda t: t[0])[:8]
@@ -66,5 +70,5 @@ if __name__ == "__main__":
         t1 = time.time(); s, sh, c = lips([dec(b, u) for u, _ in C])
         for i, (u, y) in enumerate(C):
             if np.isnan(sh[i]): continue
-            f = float(sh[i] + .06 * np.abs(c[i]).mean()); pool.append((f, u)); open(out, "a").write(json.dumps(dict(f=f, short=float(sh[i]), sound=s[i].tolist(), cents=c[i].round(1).tolist(), y=y.round(2).tolist(), u=u.tolist())) + "\n")
-        k = np.argsort([p[0] for p in pool])[:1]; i = int(np.nanargmin(sh + .06 * np.abs(c).mean(1))); print(f"g{g} kept {len(C)}/{N} pool best {pool[k[0]][0]:.2f} | gen best short {sh[i]:.2f} sound {s[i].round(1).tolist()} c {c[i].round(0).tolist()} y {C[i][1].round(1).tolist()} median short {np.nanmedian(sh):.1f} {time.time()-t0:.0f}s (lips {time.time()-t1:.0f})", flush=True)
+            f = float(sh[i] + pit(c[i])); pool.append((f, u)); open(out, "a").write(json.dumps(dict(f=f, short=float(sh[i]), sound=s[i].tolist(), cents=c[i].round(1).tolist(), y=y.round(2).tolist(), u=u.tolist())) + "\n")
+        k = np.argsort([p[0] for p in pool])[:1]; i = int(np.nanargmin(sh + np.array([pit(q) for q in c]))); print(f"g{g} kept {len(C)}/{N} pool best {pool[k[0]][0]:.2f} | gen best short {sh[i]:.2f} sound {s[i].round(1).tolist()} c {c[i].round(0).tolist()} y {C[i][1].round(1).tolist()} median short {np.nanmedian(sh):.1f} {time.time()-t0:.0f}s (lips {time.time()-t1:.0f})", flush=True)
