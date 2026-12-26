@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.ins
 import tv2, tv2_layout3d as Q
 W, RO, RI, H, REC = tv2.WALL, tv2.D_OUT / 2, tv2.D_OUT / 2 - tv2.WALL, tv2.H_OUT, tv2.REC
 MF, CS = m3.Manifold, m3.CrossSection
-REC_D0, REC_TAPER = 10.7, .05          # mouthpiece receiver: top bore, taper per mm of depth (as cad.py)
+REC_D0, REC_TAPER = 10.7, .05          # mouthpiece receiver: top bore (default; lay["rec_d0"] overrides), taper per mm of depth (as cad.py)
 
 
 def sweep(P, r, seg=48):
@@ -122,6 +122,15 @@ def posts(M, xy, r=1.25, flare=3.5):
     b = M.bounding_box(); return MF.batch_boolean([cyl(x, y, b[2] - .5, b[5] + .5, r) + cyl(x, y, b[5] - flare, b[5] + .01, r, r + flare) for x, y in xy], m3.OpType.Add)
 
 
+def gauge(d=(10.6, 10.8, 11.0), gap=17.):
+    """mouthpiece gauge: receivers of three sizes with the real depth and taper; 1, 2, 3 notches at the rim mark them."""
+    n = len(d); b = CS.batch_hull([CS.circle(8., 64).translate((k * gap, 0)) for k in (0, n - 1)]).extrude(REC)
+    for k, q in enumerate(d):
+        b -= cyl(k * gap, 0, -.01, REC + .01, (q - REC_TAPER * REC) / 2, q / 2)
+        for i in range(k + 1): b -= MF.cube((1.2, 2., 2.4), True).translate((k * gap + (i - k / 2) * 2.4, -8., REC))
+    return b
+
+
 def split(body, p, lay):
     """two printable parts: lower body (as is) and cap (print upside down); the plane lies below every top bend."""
     n = int(p["runs"]); _, zb, _, _ = Q.unpack(np.array(lay["z"]), n); zs = float(min(zb[1::2])) - 1.; lo = body.trim_by_plane((0, 0, -1), -zs); cap = body.trim_by_plane((0, 0, 1), zs)
@@ -170,7 +179,7 @@ def build(p, lay, ns=1000, seg=48, keep=None):
     in c1 and runs straight down and out through the bottom face (no elbow)."""
     n = int(p["runs"]); assert n % 2 == 0; z = np.array(lay["z"]); L = p["L_mm"]; a = tv2.radii(p); (t1, t2), cc = tv2.tubes(p); rep = {}
     t = np.linspace(0, 1, ns); P, Lt = Q.path(z, n, np.clip(t, 0, 1 - 1e-12)); r = np.interp(t, np.linspace(0, 1, len(a)), a); rep["path_minus_model_mm"] = round(float(Lt - L), 2)
-    x0, y0 = P[0, :2]; bore = sweep(P, r, seg) + cyl(x0, y0, H - REC - .01, H + 1, (REC_D0 - REC_TAPER * REC) / 2, (REC_D0 + REC_TAPER) / 2)
+    x0, y0 = P[0, :2]; d0 = float(lay.get("rec_d0", REC_D0)); bore = sweep(P, r, seg) + cyl(x0, y0, H - REC - .01, H + 1, (d0 - REC_TAPER * REC) / 2, (d0 + REC_TAPER) / 2)
     k = np.linspace(0, ns - 1, min(ns, 420)).astype(int); e3 = P[-1]; wall = grow(P[k], r[k] + W) + cyl(x0, y0, H - REC, H, Q.RREC + W); uc, fc, mask, zz, g = Q.usable(p, z); rep["usable_cc"], rep["need_cc"] = round(uc, 1), round(tv2.exhaust_cc(p), 1)
     free = cyl(0, 0, W, H - W, RI) - wall; comp = sorted(free.decompose(), key=lambda c: -c.volume()); free = comp[0]; rep["free_cc"] = round(free.volume() * 1e-3, 1)
     br = []; items = []

@@ -5,7 +5,7 @@ import numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot 
 import pyvista as pv, cad_tv2 as C
 from matplotlib.path import Path; from matplotlib.patches import PathPatch, Circle, Rectangle
 plt.rcParams["font.family"] = ["WenQuanYi Zen Hei", "DejaVu Sans"]; pv.OFF_SCREEN = True
-p = json.load(open(os.path.join(C.ROOT, "sim/results", sys.argv[1])))["tv"]; lay = json.load(open(sys.argv[2])); out = sys.argv[3]; H, RO = C.H, C.RO
+p = json.load(open(os.path.join(C.ROOT, "sim/results", sys.argv[1])))["tv"]; lay = json.load(open(sys.argv[2])); out = sys.argv[3]; H, RO = C.H, C.RO; d0 = float(lay.get("rec_d0", C.REC_D0))
 body, air, rep = C.build(p, lay); k = {}; C.build(p, lay, keep=k); c0, c1 = k["c0"], k["c1"]
 t = np.linspace(0, 1, 1000); P, _ = C.Q.path(np.array(lay["z"]), int(p["runs"]), np.clip(t, 0, 1 - 1e-12)); a = C.tv2.radii(p); bore = C.sweep(P, np.interp(t, np.linspace(0, 1, len(a)), a), 48) + C.cyl(P[0, 0], P[0, 1], H - C.REC, H, 5.05, 5.35)
 T = [C.cyl(x, y, z0, z1, r) for x, y, z0, z1, r in rep["tubes_xyz"]]; plugs = [C.rod(d["x"], d["y"], d["z"], d["az"], d["tip"], d["skin"] + 4, C.DR, C.DR2, d["up"]) + C.rod(d["x"], d["y"], d["z"], d["az"], d["skin"], d["skin"] + 4, 3.2, 3.2, d["up"]) for d in rep["drains"]]
@@ -45,7 +45,7 @@ def dim(ax, a, b, s, off=(0, 0), rot=0, gap=0.):
 fig = plt.figure(figsize=(13.5, 9.2)); g = fig.add_gridspec(2, 3, width_ratios=(1.15, 1, 1)); x0, y0 = lay["z"][:2]; e = rep["tubes_xyz"][0]
 A = fig.add_subplot(g[:, 0]); an = np.degrees(np.arctan2(y0, x0)); sec = body.rotate((0, 0, -an)).rotate((-90, 0, 0)).slice(0.); s = -1 if sec.bounds()[1] < -1 else 1; sec = sec.scale((1, s)); draw(A, sec); rr = float(np.hypot(x0, y0))
 dim(A, (-RO, H), (RO, H), "直径 66", (0, 9)); dim(A, (-RO, 0), (-RO, H), "164", (-9, 0), 90); dim(A, (RO, H - C.REC), (RO, H), "差込口の深さ 24", (9, 0), 90); A.set_xlim(-50, 50); A.set_ylim(-8, 182); A.set_title("マウスピース差込口を通る縦断面", fontsize=12)
-B = fig.add_subplot(g[0, 1]); draw(B, body.slice(H - .05)); dim(B, (x0 - 5.35, y0), (x0 + 5.35, y0), "直径 10.7（入口）", (0, -13), gap=-4.); B.set_title("上の面（ここにマウスピースを差す）", fontsize=12)
+B = fig.add_subplot(g[0, 1]); draw(B, body.slice(H - .05)); dim(B, (x0 - d0 / 2, y0), (x0 + d0 / 2, y0), f"直径 {d0:.1f}（入口）", (0, -13), gap=-4.); B.set_title("上の面（ここにマウスピースを差す）", fontsize=12)
 D = fig.add_subplot(g[0, 2]); draw(D, body.slice(.05)); D.set_title("底の面（上から透かして見た向き）", fontsize=12); dim(D, (e[0] - e[4], e[1]), (e[0] + e[4], e[1]), f"排気口 直径 {2*e[4]:.1f}", (0, -13), gap=-4.)
 E = fig.add_subplot(g[1, 1]); draw(E, body.slice(60.)); E.set_title("高さ60 mmの横断面", fontsize=12)
 F = fig.add_subplot(g[1, 2]); draw(F, body.slice(4.)); F.set_title("高さ4 mmの横断面と水抜きの栓", fontsize=12)

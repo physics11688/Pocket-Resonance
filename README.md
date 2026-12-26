@@ -34,6 +34,8 @@
 | 3Dの説明図 | [overview.png](cad/tv2_s3/overview.png) |
 | 高さごとの断面図（英語表記） | [section.png](cad/tv2_s3/section.png) |
 | **本体**（印刷用） | [pocket_resonance_one_piece.stl](cad/tv2_s3/pocket_resonance_one_piece.stl) |
+| **本体**（CADで編集する人向け） | [pocket_resonance_one_piece.step](cad/tv2_s3/pocket_resonance_one_piece.step)（約7.5 MB。印刷には不要） |
+| **差込口のゲージ**（最初に刷る） | [mouthpiece_gauge.stl](cad/tv2_s3/mouthpiece_gauge.stl) |
 | **試し刷り用**（上の22 mmだけ） | [test_top_22mm.stl](cad/tv2_s3/test_top_22mm.stl) |
 | 水抜きの栓（管用・長い方） | [plug_bore.stl](cad/tv2_s3/plug_bore.stl) |
 | 水抜きの栓（消音室用・短い方） | [plug_c1.stl](cad/tv2_s3/plug_c1.stl) |
@@ -60,9 +62,14 @@
 
 自宅にあるような、樹脂を溶かして積み重ねる方式（FDM）の3Dプリンターを想定しています。高さ164 mmのものを刷れる機種が必要です。
 
-1. **先に [試し刷り用](cad/tv2_s3/test_top_22mm.stl) を刷ります。** 下からのぞいて、中の天井が垂れていないか確かめます。
-2. **[本体](cad/tv2_s3/pocket_resonance_one_piece.stl) を、差込口を上にして立てたまま刷ります。**
-3. **栓2個を、TPUなどの柔らかい材料で刷ります。**
+1. **最初に [差込口のゲージ](cad/tv2_s3/mouthpiece_gauge.stl) を刷り、手持ちのマウスピースを差します。** 約15 g。切り欠き1本が入口10.6 mm、2本が10.8 mm（本体と同じ）、3本が11.0 mmです。
+   - 2本の穴に16〜22 mm入り、ぐらつかなければ、そのまま本体へ進めます。
+   - 奥の端まで入ってもぐらつくときは、マウスピースが細めです。1本の穴が合います。
+   - 14 mmほどしか入らないときは、3本の穴が合います。
+   - 1本か3本が合うときは、`sim/results/layout_tv2_s3.json` の `rec_d0` を合う値に変えて、本体を作り直してください。
+2. **次に [試し刷り用](cad/tv2_s3/test_top_22mm.stl) を刷ります。** 下からのぞいて、中の天井が垂れていないか確かめます。
+3. **[本体](cad/tv2_s3/pocket_resonance_one_piece.stl) を、差込口を上にして立てたまま刷ります。**
+4. **栓2個を、TPUなどの柔らかい材料で刷ります。**
 
 | 設定 | 値 |
 |---|---|
