@@ -105,15 +105,24 @@ def template(p):
     return o
 
 
+def leak(w, d):
+    """admittance of a plugged drain: recess volume d["cc"], plus a leak: slit of gap d["gap_mm"] around the plug (radius 2 mm,
+    length d["len_mm"]) or an open round hole d["open_mm"] of that length."""
+    Y = 1j * w * d.get("cc", 0.) * 1e-6 / (A.RHO * A.C ** 2); l = d.get("len_mm", 10.) * 1e-3
+    if d.get("gap_mm"): g = d["gap_mm"] * 1e-3; b = 2 * np.pi * 2e-3; Y = Y + 1 / (12 * A.ETA * l / (b * g ** 3) + 1j * w * 1.2 * A.RHO * l / (b * g))
+    if d.get("open_mm"): a = d["open_mm"] * 5e-4; Y = Y + 1 / (8 * A.ETA * l / (np.pi * a ** 4) + 1j * w * A.RHO * (l + 1.5 * a) / (np.pi * a * a) * 1.1)
+    return Y
+
+
 def evaluate(m, p):
     w = np.asarray(m.w, float); a = radii(p) * 1e-3; n = len(a); L = p["L_mm"] * 1e-3; xs = np.linspace(0, L, n)
     if "c0_cc" in p:
-        tb, cc = tubes(p); v = Ops(); lump = lambda c: v.cyl(.02, c * 1e-6 / (np.pi * .02 ** 2)); g1 = c1_line(p); res = lambda t: sum(K_PL) * A.RHO * C8.FLOW / (np.pi * t * t) ** 2
+        d1c = p.get("drain_c1"); tb, cc = tubes(p); v = Ops(); lump = lambda c: v.cyl(.02, c * 1e-6 / (np.pi * .02 ** 2)); g1 = c1_line(p); res = lambda t: sum(K_PL) * A.RHO * C8.FLOW / (np.pi * t * t) ** 2
         if "c0_port" not in p and TPL: p = dict(p, **template(p))
         if "c0_port" in p:             # chambers solved in 3D on the printable solid (tv2_ports.py)
             from tv2_ports import abcd
             mul = lambda a, b: np.array([a[0] * b[0] + a[1] * b[2], a[0] * b[1] + a[1] * b[3], a[2] * b[0] + a[3] * b[2], a[2] * b[1] + a[3] * b[3]])
-            (d1, l1), (d2, l2) = tb; t = d2 * 5e-4; V = mul(mul(mul(abcd(p["c0_port"], w, A.RHO, A.C), Ops().cyl(d1 * 5e-4, l1 * 1e-3).series(res(d1 * 5e-4)).run(w)), abcd(p["c1_port"], w, A.RHO, A.C)), Ops().cyl(t, l2 * 1e-3 + .55 * t).series(res(t)).run(w))
+            (d1, l1), (d2, l2) = tb; t = d2 * 5e-4; V = mul(mul(mul(abcd(p["c0_port"], w, A.RHO, A.C), Ops().cyl(d1 * 5e-4, l1 * 1e-3).series(res(d1 * 5e-4)).run(w)), (lambda Q: Q if d1c is None else mul(Q, np.array([np.ones_like(w) + 0j, np.zeros_like(w) + 0j, leak(w, d1c), np.ones_like(w) + 0j])))(abcd(p["c1_port"], w, A.RHO, A.C))), Ops().cyl(t, l2 * 1e-3 + .55 * t).series(res(t)).run(w))
             return _bore(m, p, w, V, A.z_rad(w, t))
         lump(cc[0])
         for i, (d, l) in enumerate(tb):
@@ -142,6 +151,7 @@ def _bore(m, p, w, V, zr):
         ab = ab.cyl(Rx, Lb / (tv.NS + 1)).run(w); Yab = ab[2] / ab[0]
     vx = min(p.get("vx", 1.0), 1.0); end_vent = vx > .995; ev = []
     for x, l, d in branches(p): b = Ops().cyl(d * 5e-4, l * 1e-3).run(w); ev.append((x * L, b[2] / b[0], False))
+    if "drain_bore" in p: ev.append((p["drain_bore"]["s_mm"] * 1e-3, leak(w, p["drain_bore"]), False))
     if not end_vent: ev.append((vx * L, Yv, True))
     ev.sort(key=lambda t: t[0]); g = A.MP_SPEC
     up = Ops().cyl(g["cup_r"], g["cup_L"]).cone(g["cup_r"], g["throat_r"], g["cone_L"], 6).cyl(g["throat_r"], g["throat_L"]).cone(g["throat_r"], g["bb_exit_r"], g["bb_L"], 60)

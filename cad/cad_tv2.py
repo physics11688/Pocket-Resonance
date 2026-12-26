@@ -80,6 +80,30 @@ def split(body, p, lay):
     return lo, cap.translate((0, 0, -tv2.H_OUT)).rotate((180, 0, 0)), zs, [[float(a), float(b)] for a, b in keep]
 
 
+DR, DR2, DBOSS = 1.8, 2.3, 7.          # drain bore: radius at the inner end / at the skin, boss length in c1
+
+
+def rod(x, y, z0, az, d0, d1, r0, r1, up=0.):
+    """tapered rod from distance d0 to d1 along azimuth az (degrees) from (x, y), rising by up degrees from its inner end."""
+    return MF.cylinder(d1 - d0, r0, r1, 48).rotate((0, 90 - up, 0)).translate((d0, 0, 0)).rotate((0, 0, az)).translate((x, y, z0))
+
+
+def drains(p, lay, bore):
+    """lay["drains"] = {"bore_az": , "c1_az": }: side holes at the lowest point of the first bottom bend and at the c1 floor.
+    Each: axis start (x, y, z), azimuth, distance to the skin, distance where the plug tip sits."""
+    if not lay.get("drains"): return []
+    rise = lambda l: float(np.degrees(np.arctan((DR2 - DR + .1) / l)))        # the taper opens upwards, so the floor below the plug keeps its thickness
+    z = np.array(lay["z"]); n = int(p["runs"]); D = lay["drains"]; P, zb, _, _ = Q.unpack(z, n); m = (P[0] + P[1]) / 2; R = np.linalg.norm(P[1] - P[0]) / 2; L = p["L_mm"]
+    s = (H - REC - zb[0]) + np.pi * R / 2; a = tv2.radii(p); r = np.interp(s / L, np.linspace(0, 1, len(a)), a); zc = float(zb[0] - R - r + DR - .15); az = D["bore_az"]; e = np.array([np.cos(np.radians(az)), np.sin(np.radians(az))])
+    skin = float(-(e @ m) + np.sqrt((e @ m) ** 2 - m @ m + RO ** 2)); tip = next(d for d in np.arange(2., skin, .1) if (rod(*m, zc, az, d, d + 6., DR + .1, DR + .1) ^ bore).volume() < .02)
+    return [dict(name="bore", x=float(m[0]), y=float(m[1]), z=zc, az=az, skin=skin, tip=float(tip), s=float(s), up=rise(skin - tip)), dict(name="c1", x=0., y=0., z=W + DR - .1, az=D["c1_az"], skin=RO, tip=RO - DBOSS, up=rise(DBOSS))]
+
+
+def plug(d, fit=0.):
+    """soft plug (TPU or silicone), standing on its grip: grip 6.4 mm dia x 4 mm (clears the bottom plane), then the tapered stem; fit = extra radius for a press fit."""
+    l = d["skin"] - d["tip"]; return MF.cylinder(4., 3.2, 3.2, 64) + MF.cylinder(l + .3, DR2 + fit, DR + fit, 64).translate((0, 0, 3.7))
+
+
 big = lambda M: sorted(M.decompose(), key=lambda q: -q.volume())[0]
 
 
@@ -110,6 +134,7 @@ def build(p, lay, ns=1000, seg=48, keep=None):
     hole = []; skin = []
     for (b, l, d), (bx, by) in zip(br, XY[2:]):
         zc = b[2] + (d / 2 if tub[2][3] > b[2] + 1 else -d / 2); hp = np.linspace([b[0], b[1], zc], [bx, by, zc], 6); hole.append(sweep(hp, np.full(6, d / 2))); skin.append(sweep(hp, np.full(6, d / 2 + W))); rep.setdefault("branch", []).append(dict(foot=[round(float(v), 1) for v in b], lateral=round(float(np.hypot(bx - b[0], by - b[1])), 1), model_L=round(l, 1)))
+    dr = drains(p, lay, bore); boss = [rod(d["x"], d["y"], d["z"], d["az"], d["tip"], d["skin"], DR + 1.5, DR2 + 1.5, d["up"]) for d in dr if d["name"] == "c1"]; outer = MF.batch_boolean([outer] + boss, m3.OpType.Add)
     core = free - outer - MF.batch_boolean(skin, m3.OpType.Add); yc = float(z[-1])
     def cut(M, vol, extra=None):
         """keep only y > y0 (one open pocket, no slits between the runs), y0 chosen for the wanted volume."""
@@ -125,6 +150,11 @@ def build(p, lay, ns=1000, seg=48, keep=None):
     near = grow(P[k], r[k] + 1.1) + cyl(x0, y0, H - REC, H, Q.RREC + 1.1)      # a flare never comes closer than 1.1 mm to the bore
     for j in (0, 1): (x, y, _, z1, q), o = tub[j], tub[1 - j]; tin.append(cyl(x, y, z1 - 1.2, z1 + .01, q, q + 1.) - near - cyl(o[0], o[1], o[2] - 1, o[3] + .5, o[4] + 1.1))      # inlets flared 1 mm (the loss model assumes rounded inlets)
     air = MF.batch_boolean([bore, c0, c1] + tin + hole, m3.OpType.Add); body = cyl(0, 0, 0, H, RO) - air
+    if dr:
+        taper = lambda d, u: DR + (DR2 - DR) * (u - d["tip"]) / (d["skin"] - d["tip"]); hol = [rod(d["x"], d["y"], d["z"], d["az"], d["tip"], d["skin"] + 1., DR, taper(d, d["skin"] + 1.), d["up"]) + rod(d["x"], d["y"], d["z"], d["az"], 0. if d["name"] == "bore" else d["tip"] - 1., d["tip"] + .01, DR, DR) for d in dr]
+        body0 = body; rec = [(big(h.trim_by_plane((float(-np.cos(np.radians(d["az"]))), float(-np.sin(np.radians(d["az"]))), 0.), -float(np.cos(np.radians(d["az"])) * d["x"] + np.sin(np.radians(d["az"])) * d["y"] + d["tip"]))) - air) for h, d in zip(hol, dr)]
+        rep["drains"] = [dict(d, recess_cc=round(max(q.volume(), 0) * 1e-3, 4), plug_mm=round(d["skin"] - d["tip"], 1)) for d, q in zip(dr, rec)]
+        others = [q for q in (c0, c1, *tin, *hole)]; rep["gap_drain"] = [round(hol[0].min_gap(MF.batch_boolean(others, m3.OpType.Add), 6.), 2), round(hol[1].min_gap(MF.batch_boolean([bore, c0, *tin, *hole], m3.OpType.Add), 6.), 2)]; body = body0 - MF.batch_boolean(hol, m3.OpType.Add); air = MF.batch_boolean([air, *rec], m3.OpType.Add)
     rep.update(air_components=len([1 for c in air.decompose() if c.volume() > 1]), body_components=len([1 for c in body.decompose() if c.volume() > 1]), body_cc=round(body.volume() * 1e-3, 1), air_cc=round(air.volume() * 1e-3, 1), size_mm=[RO * 2, RO * 2, H], pla_g=round(body.volume() * 1.24e-3))
     G = lambda A, C: round(A.min_gap(C, 6.), 2); rep["gap_bore_c0_c1"] = [G(bore, c0), G(bore, c1)]; rep["gap_bore_tubes"] = [G(bore, q) for q in tin]; rep["gap_tubes"] = [G(x, y) for i, x in enumerate(tin) for y in tin[i + 1:]]; rep["gap_c0_c1"] = G(c0, c1); rep["gap_hole_c1"] = [G(q, c1) for q in hole]; rep["gap_t2_c0"] = G(tin[0], c0)
     return body, air, rep
@@ -137,4 +167,5 @@ def save(M, fn):
 if __name__ == "__main__":
     f = sys.argv[1]; d = json.load(open(f if os.path.exists(f) else os.path.join(ROOT, "sim/results", f)))["tv"]; lay = json.load(open(sys.argv[2])); body, air, rep = build(d, lay); os.makedirs(sys.argv[3], exist_ok=True)
     if body is None: print(json.dumps(rep, indent=0)); sys.exit(1)
+    for q in rep.get("drains", []): save(plug(q, .1), os.path.join(sys.argv[3], f"plug_{q['name']}.stl"))
     json.dump(lay, open(os.path.join(sys.argv[3], "layout.json"), "w")); lo, cap, zs, pins = split(body, d, lay); rep.update(split_z=round(zs, 1), dowels_xy=pins, parts=[[len([1 for c in q.decompose() if c.volume() > 1]), round(q.volume() * 1e-3, 1)] for q in (lo, cap)]); save(lo, os.path.join(sys.argv[3], "part_lower.stl")); save(cap, os.path.join(sys.argv[3], "part_cap_upside_down.stl")); save(body, os.path.join(sys.argv[3], "body.stl")); save(air, os.path.join(sys.argv[3], "air.stl")); json.dump(rep, open(os.path.join(sys.argv[3], "report.json"), "w"), indent=1); print(json.dumps(rep, indent=0))
